@@ -70,7 +70,7 @@ int main(int argc,char**argv){
  assert(return_surface.zone==2&&return_surface.story==7&&return_surface.inventory.items[23]==1);
  assert(change_vita_zone(return_surface,vita_zone_exits[4],again));
  assert(again.zone==3&&again.story==7&&again.inventory.items[23]==1&&again.guards[0]==0);
- const auto record=encode(again,42);assert(record.size()==23232);
+ const auto record=encode(again,42);assert(record.size()==27556);
  auto damaged=record;damaged[22000]^=1;uint64_t generation=0;
  assert(!decode_record(damaged,restored,generation));
  assert(decode_record(record,restored,generation)&&generation==42&&restored.inventory.items[23]==1);

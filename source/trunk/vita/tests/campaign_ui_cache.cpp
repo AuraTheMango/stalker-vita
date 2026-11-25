@@ -21,6 +21,7 @@ constexpr unsigned prompt_width=398,prompt_height=40;
 class VitaTraderUI{public:
  bool set_campaign_page(const std::string&,const std::string&);bool set_campaign_objective(const char*);
  VitaUiPageCache<4> m_campaign_page_cache,m_campaign_objective_cache;
+ int campaign_population=-1;std::array<VitaUiPageCache<8>,2>m_population_page_cache;
  std::array<unsigned,vita_zone_exits.size()>m_zone_prompts{};std::array<unsigned,3>m_stash_prompts{};
  unsigned m_campaign_dialog=0,m_campaign_name=0,m_campaign_prompt=0,m_zone_locked=0,m_campaign_objective=0;
 };
@@ -40,7 +41,17 @@ int main(){
  assert(ui.set_campaign_page("Mole","page5")); // LRU drops page0, with exactly three textures.
  const auto now=uploads;assert(ui.set_campaign_page("PDA",pages[1]));assert(uploads==now);
  assert(ui.set_campaign_page("PDA",pages[0]));assert(uploads==now+3);
+ // Bes and Duty have independent budgets; reading either never evicts the other or the main quest.
+ for(unsigned npc=0;npc<2;++npc){ui.campaign_population=npc;
+  for(unsigned i=0;i<8;++i)assert(ui.set_campaign_page(npc?"Prapor":"Bes",std::to_string(i)));
+ }
+ const auto pop_fonts=fonts,pop_uploads=uploads;fail_font=true;
+ for(unsigned npc=0;npc<2;++npc){ui.campaign_population=npc;
+  for(unsigned i=0;i<8;++i)assert(ui.set_campaign_page(npc?"Prapor":"Bes",std::to_string(i)));
+ }
+ assert(fonts==pop_fonts&&uploads==pop_uploads);fail_font=false;ui.campaign_population=-1;
  auto free=[](const std::array<unsigned,3>&ids){glDeleteTextures(ids.size(),ids.data());};
+ for(auto&cache:ui.m_population_page_cache)cache.clear(free);
  ui.m_campaign_page_cache.clear(free);ui.m_campaign_objective_cache.clear(free);
  glDeleteTextures(ui.m_zone_prompts.size(),ui.m_zone_prompts.data());glDeleteTextures(ui.m_stash_prompts.size(),ui.m_stash_prompts.data());
  glDeleteTextures(1,&ui.m_zone_locked);assert(deleted.size()==next_texture-1);

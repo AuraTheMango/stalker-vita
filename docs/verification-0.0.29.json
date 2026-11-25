@@ -1,0 +1,16 @@
+{
+  "snapshot": "0.0.29",
+  "verification_date": "2026-11-25",
+  "title_id": "STLK00001",
+  "app_ver": "01.35",
+  "source_manifest_files": 616,
+  "asset_free_host_checks": 18,
+  "host_sanitizers": "ASan/UBSan",
+  "clean_vita_build": "passed",
+  "verification_audio_samples": 76,
+  "verification_audio": "all silent",
+  "verification_artwork": "generated placeholders",
+  "retail_media_in_source": false,
+  "latest_pda_and_ladder_hardware_validation": "pending",
+  "ci": "example only"
+}

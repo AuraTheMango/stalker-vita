@@ -8,10 +8,21 @@
 std::vector<uint8_t> read(const std::string&p){std::ifstream f(p,std::ios::binary);assert(f);return {std::istreambuf_iterator<char>(f),{}};}
 int main(int argc,char**argv){
  assert(argc==2);std::string root=argv[1];
- const char*paths[]={"bm_16/wpn_bm-16_hud.ogf","ak74/wpn_ak74_hud.ogf","grenade/wpn_rgd_5_hud.ogf","grenade/wpn_f_1_hud.ogf","pm/wpn_pm_hud.ogf"};
- for(unsigned i=0;i<5;++i){auto data=read(root+"/"+paths[i]);std::vector<VitaWeaponHudMesh> parts;VitaWeaponClips clips{};
-  assert(read_vita_weapon_hud(data.data(),data.size(),i<2||i==4,parts,clips,i==0?2:i==1?3:i==4?0:4,i<2||i==4));
-  size_t bytes=0,addon=0;for(auto&p:parts){assert(p.positions.size()>=p.vertices.size()*3);bytes+=p.positions.size()*4;
+ const char*paths[]={"bm_16/wpn_bm-16_hud.ogf","ak74/wpn_ak74_hud.ogf","grenade/wpn_rgd_5_hud.ogf","grenade/wpn_f_1_hud.ogf","pm/wpn_pm_hud.ogf","knife/wpn_knife_hud.ogf"};
+ for(unsigned i=0;i<6;++i){auto data=read(root+"/"+paths[i]);std::vector<VitaWeaponHudMesh> parts;VitaWeaponClips clips{};
+  assert(read_vita_weapon_hud(data.data(),data.size(),i<2||i==4,parts,clips,i==0?2:i==1?3:(i==4||i==5)?0:4,i<2||i==4));
+  assert(clips[size_t(VitaWeaponClip::Draw)].source_frames);
+  assert(clips[size_t(VitaWeaponClip::Holster)].source_frames);
+  if(i<2||i>=4)assert(clips[size_t(VitaWeaponClip::Sprint)].source_frames);
+  assert((clips[0].source_frames+clips[0].step-1)/clips[0].step>1);
+  assert(clips[size_t(VitaWeaponClip::DrawEmpty)].source_frames);
+  if(i==4)assert(clips[size_t(VitaWeaponClip::DrawEmpty)].first!=clips[size_t(VitaWeaponClip::Draw)].first);
+  for(const auto&range:clips)for(uint64_t t:{uint64_t(0),range.duration_us()/2,range.duration_us()+100000}){
+   const auto sample=range.sample(t);assert(sample.blend>=0&&sample.blend<=1);
+   for(const auto&part:parts){const auto frames=part.positions.size()/(part.vertices.size()*3);
+    assert(sample.first<frames&&sample.next<frames);}
+  }
+  size_t bytes=0,addon=0;for(auto&p:parts){assert(p.positions.size()>=p.vertices.size()*3);assert(p.positions.size()==p.positions.capacity());bytes+=p.positions.size()*4;
    for(auto type:p.triangle_addons)addon+=type!=0;for(float value:p.positions)assert(std::isfinite(value));}
   assert(clips[0].source_frames);assert(parts.size()<=8);assert(bytes<=48u*1024*1024);
   if(i<2)assert(clips[size_t(VitaWeaponClip::Reload)].source_frames&&clips[size_t(VitaWeaponClip::Shoot)].source_frames);

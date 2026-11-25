@@ -56,3 +56,52 @@ Pour la 0.0.18 :
 - prepare_save_browser_fixture.py extrait les vraies méthodes VitaSaveUI et le helper de préparation. Compiler save_browser.cpp avec xrGame et le dossier généré ; ASan/UBSan recommandés.
 - Vérifie préparation/réouvertures sans recharger les images ni créer de font/texture, bascule Sauvegarder/Charger, liste revérifiée à chaque ouverture, reconstruction de l'emplacement modifié seulement, suppression/corruption/autosauvegarde, échec d'allocation atomique, PGF absent/échec puis récupération, aperçus,144dessins et nettoyage des alias sans double libération.
 - Le test gameplay existant exerce les lectures/écritures et migrations du backend, inchangé. Les métadonnées d'affichage sont comparées champ par champ ; le contenu d'une sauvegarde n'est jamais chargé depuis le cache UI.
+
+
+## Cinématiques originales — 0.0.29
+CMake3.19 minimum pour le dossier third_party. Construire les codecs hôtes avec cmake -S source/trunk/vita/third_party -B build/codecs-host puis cmake --build build/codecs-host.
+- theora_original.cpp : code réel vita_ogg_decoder.cpp, bibliothèques statiques stalker_theora/stalker_vorbis/stalker_ogg et libm. Arguments : TSV de13lignes (nom, puis cheminArchive/offset/taille pour vidéo, gauche, droite), dossier de sortie. Les39plages doivent venir des données originales de l'utilisateur ; aucune donnée de jeu fournie. Vérifie toutes les images, pistes et timestamps, sortiesYUV/PCM, lectures32Ko et fermetures ; rejette une plage tronquée.
+- prepare_cinematic_fixture.py DOSSIER extrait les fonctions réelles du lecteur et du dessin. cinematic_player.cpp se lie avec vita_ogg_decoder.cpp, les trois codecs, pthread et les dossiers d'inclusion ogg/theora/vorbis. Argument : dossier de ressources originales extraites (textures/intro/intro_gsc.ogm et sons scenario/video/intro_gsc_l/r.ogg). GL, audioout et ordonnanceur Vita simulés, codecs réels ; EOF/réouverture/pause/passage/absence/corruption et échecs shader/thread/audio avec nettoyage. Le stub GL reproduit le rejet de GL_UNPACK_ALIGNMENT par vitaGL ; l'échec d'upload injecté doit être journalisé séparément de Theora.
+- cinematic_state.cpp : politiques de lancement, boutons maintenus, pause/timeouts et phases Sidorovitch ; inclure xrGame.
+- cinematic_ui.cpp : galerie et ressources/bornes/UV/échecs ; inclure xrGame et le dossier généré.
+- cinematic_queue.cpp : file SPSC bornée,100000images concurrentes, capacité, ordre et réutilisation des buffers ; inclure xrGame et lier pthread.
+- graphics.py vérifie aussi le shader réel YUV420 avec3textures LUMINANCE et pixelsBT.601 noir/blanc/rouge/gris.
+Activer ASan/UBSan pour les testsC++. Ils ne remplacent pas les essais de débit et de synchronisation sur Vita. Plus aucun lecteurAvPlayer ni MP4 requis.
+
+Le stub audio du lecteur conserve aussi le pointeur PCM après le retour de sortie jusqu'à l'appel suivant/drain : il vérifie l'absence de réécriture et sa validité après arrêt des threads. Les lectures complètes/pause/reprise/réouverture comparent l'intégralité des blocs envoyés à une référence décodée séparément, remplissage final compris. Les blocs courants contiennent2048frames et alternent entre deux buffers détenus par Playback.
+
+
+Mémoire de la scène Sidorovitch : trader_cinematic_memory.cpp se compile avec vita_trader_model.cpp, model_stubs et xrGame, sous ASan/UBSan. Arguments : dossier original extrait, budget enMio, sortie binaire des poses. Les allocations du parseur sont comptées via new/delete instrumentés, hors données d'entrée ;32Mio doit suffire avec pic<26Mio et capacité égale à la taille utile. La sortie binaire peut être comparée à l'ancienne implémentation pour garantir toutes les poses inchangées. trader_cinematic.cpp exerce aussi un clip optionnel incohérent après préallocation et un clip surdimensionné avant préallocation, avec retour à l'idle sans conserver la grande banque.
+
+
+Rendu et matériaux — correctifs0.0.29 :
+- trader_bind_pose.cpp inclut directement le fichier de production vita_trader_model.cpp (ne pas le lier une deuxième fois). Avec model_stubs et xrGame en inclusion, argument = dossier original extrait. Chaque clip de la banque doit correspondre exactement à un calcul indépendant depuis le mesh d'origine, overlay tête compris.
+- prepare_mobile_selection_fixture.py DOSSIER extrait select_mobile_view. mobile_vehicle.cpp se compile avec xrGame et ce dossier ; teste le camion original instancié de l'entrée chez Allegro sous pression du quota de feuillage, priorité/réouvertures/budgets. Projection/spatialisation simulées, logique de sélection réelle.
+- zone_textures.cpp et vita_gl_texture.cpp : stubs GL/Vita hôtes existants requis ; dossier de données originales en argument avec cartes escape/garbage/agroprom et textures ston/ston_walls1_1.dds, veh/veh_kamaz_u_br.dds. Compare les mipmaps128/256 et les plafonds de qualité. Aucun média inclus.
+- cinematic_player.cpp vérifie maintenant les dimensions recadrées du logoGSC (800x352 et chroma400x176). cinematic_queue.cpp vérifie aussi crop_bottom : rejet des tailles invalides, préservation des pixels et des capacités des plans.
+Ne pas nommer un binaire de test memory dans un dossier ajouté avec -I : il masquerait l'en-tête standard C++.
+
+
+Animations d'armes — ajout0.0.29 :
+- weapon_motion.cpp : inclure xrGame, ASan/UBSan ; fractions de poses, durée native avec échantillonnage15Hz, sortie/visée0,25s, pause/reprise, inversion, changement de modèle/type, repli et reset, alternance grenade après gel du lancer.
+- player_weapons.cpp couvre désormais aussi le couteau et les clips Draw/DrawEmpty des6modèles ; argument = meshes/weapons original extrait. Vérifie tous les indices de samples par rapport aux banques réelles, capacités exactes, variante PM vide, accessoires et régressions d'actions.
+- weapon_bank_memory.cpp + vita_trader_model.cpp avec model_stubs et xrGame ; argument = meshes/weapons original. Allocation globale instrumentée uniquement pendant le parseur, plafond32Mio, capacités exactes et nettoyage des six banques. Les sources et données d'entrée restent hors mesure ; aucune prédiction automatique de la VRAM Vita.
+- graphics.py compile le shader utilisé pour interpoler les HUD et vérifie le déplacement progressif par lecture des pixels.
+
+Rangement/repos/sprint/échelle (0.0.29) :
+- build/test-0.0.29-locomotion.sh : argument optionnel = racine des données originales extraites (par défaut build/review-assets). Quatre tests C++ puis shaders réels ; aucune ressource privée fournie.
+- weapon_motion.cpp : pause, ADS/sprint avant holster, changements d’identité et raccords de boucles ; ASan/UBSan.
+- player_weapons.cpp : six modèles, holster/sprint, bornes, accessoires et munitions.
+- weapon_bank_memory.cpp : capacités exactes, libérations et budget32Mio. Sans ASan, car il remplace l’allocateur global.
+- ladder_motion.cpp : avec vita_cform_ground.cpp, racine des ressources et dossier de slots ; CFORM original, 1809 échantillons, montée/descente18/30/60FPS simulés, pause/inversion/retour et véritable sauvegarde v9 au palier sûr.
+- graphics.py : shader4poses avec deux paires de poses distinctes, contrôle des centroïdes par pixels. FPS et compilateur Vita à vérifier sur matériel.
+
+Onglets du PDA (0.0.29) :
+- build/test-0.0.29-pda.sh compile et exécute les trois tests ASan/UBSan sans données propriétaires.
+- pda.cpp vérifie progression/contacts/mission Bes, informations verrouillées, statistiques, bornes de pagination et navigation/cadrage de carte.
+- prepare_pda_fixture.py extrait les vraies méthodes de vita_trader_ui.cpp et vita_hud.cpp. pda_ui.cpp les contrôle avec allocateur graphique/police factices : sept onglets, limites dans le cadre, cache de quatre pages, absence d’upload/police pendant draw, échecs atomiques, changement de langue et nettoyage.
+- pda_map.cpp vérifie proportions et zoom, clipping des marqueurs, restauration du scissor, carte absente ou invalide. La validation PGF/compilateurGL et les FPS exigent encore une Vita.
+
+Marqueur du joueur PDA :
+- pda_map.cpp contrôle aussi les deux sprites de position/orientation, leur taille36, les UVs de découpe exacte60x60 dans les régions alignées64x64, l’ordre après l’objectif, les quatre orientations, les replis et le recentrage.
+- pda_marker_assets.cpp se compile avec vita_gl_texture.cpp et les stubsGL/horloge, puis prend la racine des ressources originales en argument. Il vérifie les vrais crops ui_common, leurs pixels visibles et le repli généré, ainsi que les libérations de textures. ASan/UBSan, aucune donnée propriétaire à publier.

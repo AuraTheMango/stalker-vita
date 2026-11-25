@@ -38,6 +38,10 @@ public:
 		VitaTerrainSample sample = VitaTerrainSample::Shaded, GLuint detail = 0,
 		VitaGeometryDrawTiming* timing = nullptr, bool foliage = false) const;
 	bool initialize_npc(char* error_log,size_t capacity);
+    bool weapon_interpolation_ready()const{return m_weapon_program.handle()!=0;}
+    bool draw_weapon(const VitaGLVertexBuffer&,const VitaGLIndexBuffer&,
+        size_t,size_t,float,size_t,size_t,float,float,GLuint)const;
+
 	bool draw_npc(const VitaGLVertexBuffer& vertices,const VitaGLIndexBuffer& indices,
 		size_t frame,size_t next,float blend,GLuint texture)const;
 	bool initialize_foliage(char* error_log, size_t capacity);
@@ -54,7 +58,7 @@ private:
 	void set_view_rows(const GLfloat rows[3][4], bool foliage = false) const;
 
 	VitaGLProgram m_program;
-	VitaGLProgram m_npc_program;
+	VitaGLProgram m_npc_program,m_weapon_program;
 	VitaGLProgram m_foliage_program;
 	GLint m_foliage_rows[3] = {-1, -1, -1};
 	GLint m_foliage_texture = -1;

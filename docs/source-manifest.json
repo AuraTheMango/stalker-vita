@@ -6,8 +6,8 @@
   },
   {
     "path": "source/trunk/vita/tests/README.md",
-    "source_sha256": "62ec37a6aba19bfa2f5306f860352f74fdbd4267d42143b90eb9e54e90e015cf",
-    "export_sha256": "62ec37a6aba19bfa2f5306f860352f74fdbd4267d42143b90eb9e54e90e015cf"
+    "source_sha256": "4ea6f1ac2a9888d034b5ae3358bc6e252fe6eaebd36440ac39d9faee429c21eb",
+    "export_sha256": "4ea6f1ac2a9888d034b5ae3358bc6e252fe6eaebd36440ac39d9faee429c21eb"
   },
   {
     "path": "source/trunk/vita/tests/assault_advance.cpp",
@@ -46,8 +46,8 @@
   },
   {
     "path": "source/trunk/vita/tests/campaign.cpp",
-    "source_sha256": "7685a5b8ddfda1baf1115d05c288ff7816e9dc3707898a44ae103bd74cd8c982",
-    "export_sha256": "7685a5b8ddfda1baf1115d05c288ff7816e9dc3707898a44ae103bd74cd8c982"
+    "source_sha256": "60c05178d5f08d1cd9ebf8a70d4a6b8470232dd7d513fcb36e9e610dc92fc13b",
+    "export_sha256": "60c05178d5f08d1cd9ebf8a70d4a6b8470232dd7d513fcb36e9e610dc92fc13b"
   },
   {
     "path": "source/trunk/vita/tests/campaign_assets.py",
@@ -61,8 +61,8 @@
   },
   {
     "path": "source/trunk/vita/tests/campaign_interaction.cpp",
-    "source_sha256": "6933c1128daff8ffbfb91c410760c32adf09e700ee4226bba062e939abe4c159",
-    "export_sha256": "6933c1128daff8ffbfb91c410760c32adf09e700ee4226bba062e939abe4c159"
+    "source_sha256": "b3d3f1f97c4de4a1fdb69f1f42c045282cdd561f6d2b1310d8bd60d05da07a13",
+    "export_sha256": "b3d3f1f97c4de4a1fdb69f1f42c045282cdd561f6d2b1310d8bd60d05da07a13"
   },
   {
     "path": "source/trunk/vita/tests/campaign_maps.cpp",
@@ -76,8 +76,28 @@
   },
   {
     "path": "source/trunk/vita/tests/campaign_ui_cache.cpp",
-    "source_sha256": "4f57dfb5c4223629c12a90c1a49a1dcb7c2d4f5c1e89b644985333b92f6cb6b0",
-    "export_sha256": "4f57dfb5c4223629c12a90c1a49a1dcb7c2d4f5c1e89b644985333b92f6cb6b0"
+    "source_sha256": "f9d6024b41a5b1845886832213c14994a4cf64dfdf2d22c376f2ee8dc9ab8c29",
+    "export_sha256": "f9d6024b41a5b1845886832213c14994a4cf64dfdf2d22c376f2ee8dc9ab8c29"
+  },
+  {
+    "path": "source/trunk/vita/tests/cinematic_player.cpp",
+    "source_sha256": "a9de24f97a0224f1afd37d21878074de91c7b195a201313cdac06bcd2d777069",
+    "export_sha256": "a9de24f97a0224f1afd37d21878074de91c7b195a201313cdac06bcd2d777069"
+  },
+  {
+    "path": "source/trunk/vita/tests/cinematic_queue.cpp",
+    "source_sha256": "2025bea3daeff1eecb38fdcf35f75408d326d1c6215aba0ee68ad0d13a2f383c",
+    "export_sha256": "2025bea3daeff1eecb38fdcf35f75408d326d1c6215aba0ee68ad0d13a2f383c"
+  },
+  {
+    "path": "source/trunk/vita/tests/cinematic_state.cpp",
+    "source_sha256": "0b423beefc84d159d15d81142f74b126bbcf0ef242c3a447dcd1a00a0bde9aeb",
+    "export_sha256": "0b423beefc84d159d15d81142f74b126bbcf0ef242c3a447dcd1a00a0bde9aeb"
+  },
+  {
+    "path": "source/trunk/vita/tests/cinematic_ui.cpp",
+    "source_sha256": "9f07bc2b3b3ab19f61c7be9fefe0fd0f9ea5c7ab923b921e8e1119d590ebffe2",
+    "export_sha256": "9f07bc2b3b3ab19f61c7be9fefe0fd0f9ea5c7ab923b921e8e1119d590ebffe2"
   },
   {
     "path": "source/trunk/vita/tests/collision_storage.cpp",
@@ -91,8 +111,8 @@
   },
   {
     "path": "source/trunk/vita/tests/dialogue_ui.cpp",
-    "source_sha256": "0e2d3d04538f4a9ad753ca914e9dd045bf4995b1d80c0f266548915220308f88",
-    "export_sha256": "0e2d3d04538f4a9ad753ca914e9dd045bf4995b1d80c0f266548915220308f88"
+    "source_sha256": "21f26a84126fb1e433e69bd26aad0d3f6771cf1a774a72616d62deba08c7eec7",
+    "export_sha256": "21f26a84126fb1e433e69bd26aad0d3f6771cf1a774a72616d62deba08c7eec7"
   },
   {
     "path": "source/trunk/vita/tests/economy.cpp",
@@ -106,8 +126,13 @@
   },
   {
     "path": "source/trunk/vita/tests/gameplay.cpp",
-    "source_sha256": "d2045e23a85119cb1588f95498706d298b47120ad38ad2e7be2295dc5ae49832",
-    "export_sha256": "d2045e23a85119cb1588f95498706d298b47120ad38ad2e7be2295dc5ae49832"
+    "source_sha256": "3ea9c2cbc967dace18eb40bdf928f1be0216f9375862b0476da99d7237859c42",
+    "export_sha256": "3ea9c2cbc967dace18eb40bdf928f1be0216f9375862b0476da99d7237859c42"
+  },
+  {
+    "path": "source/trunk/vita/tests/garbage_population.cpp",
+    "source_sha256": "769781f0b6e67adf829ea106f618139a8901ad7c2ef30184416cc7ab672f5484",
+    "export_sha256": "769781f0b6e67adf829ea106f618139a8901ad7c2ef30184416cc7ab672f5484"
   },
   {
     "path": "source/trunk/vita/tests/garbage_road.cpp",
@@ -116,8 +141,8 @@
   },
   {
     "path": "source/trunk/vita/tests/graphics.py",
-    "source_sha256": "3a5065175f59613254b1de38679f09b05984e27f67e1b522ad45086a73ddfc6b",
-    "export_sha256": "3a5065175f59613254b1de38679f09b05984e27f67e1b522ad45086a73ddfc6b"
+    "source_sha256": "b3eee47319d44f1ad2bebccd53037ccfc270b9faeb64419a0dee07ba686017d3",
+    "export_sha256": "b3eee47319d44f1ad2bebccd53037ccfc270b9faeb64419a0dee07ba686017d3"
   },
   {
     "path": "source/trunk/vita/tests/hud_layout.cpp",
@@ -135,9 +160,19 @@
     "export_sha256": "3ebef79fa45c5428a9fc4ad3904d57cfe9b0146d102a35f0092208b7e0263120"
   },
   {
+    "path": "source/trunk/vita/tests/ladder_motion.cpp",
+    "source_sha256": "1591d973b690809632e4bf87f95444f85aef58cc96351c1434f6849e21693bcb",
+    "export_sha256": "1591d973b690809632e4bf87f95444f85aef58cc96351c1434f6849e21693bcb"
+  },
+  {
     "path": "source/trunk/vita/tests/menus.cpp",
     "source_sha256": "d7808666e149942ddb42c5a237a5690c906ee8f6d28d1641c4aabbd823045a43",
     "export_sha256": "d7808666e149942ddb42c5a237a5690c906ee8f6d28d1641c4aabbd823045a43"
+  },
+  {
+    "path": "source/trunk/vita/tests/mobile_vehicle.cpp",
+    "source_sha256": "883842f27219799d15a2a56beb886e0f506d827efde521e3bfd05cc21d2dc249",
+    "export_sha256": "883842f27219799d15a2a56beb886e0f506d827efde521e3bfd05cc21d2dc249"
   },
   {
     "path": "source/trunk/vita/tests/model_stubs/xrCore.h",
@@ -150,14 +185,49 @@
     "export_sha256": "7ad2aae388e19ea334c57ff4ec7e836108734809fa869524baab1055643a78bd"
   },
   {
+    "path": "source/trunk/vita/tests/npc_tactics.cpp",
+    "source_sha256": "ddc1a69fbd164fb2a02372b36580ee1b65178494f755f9f4218d7edf9804b7a8",
+    "export_sha256": "ddc1a69fbd164fb2a02372b36580ee1b65178494f755f9f4218d7edf9804b7a8"
+  },
+  {
     "path": "source/trunk/vita/tests/pause_cache.cpp",
     "source_sha256": "11f1466ff22380eda4b14093e814af631ef3626099a89a525d129976c0309022",
     "export_sha256": "11f1466ff22380eda4b14093e814af631ef3626099a89a525d129976c0309022"
   },
   {
+    "path": "source/trunk/vita/tests/pda.cpp",
+    "source_sha256": "2910e727a0e5c6884176af4b79f3c95bb0c8ade0e7758d2ec5213e5832000450",
+    "export_sha256": "2910e727a0e5c6884176af4b79f3c95bb0c8ade0e7758d2ec5213e5832000450"
+  },
+  {
+    "path": "source/trunk/vita/tests/pda_map.cpp",
+    "source_sha256": "4ea17b0511270369577f215ab2bd1a1a778f6f3467139a8878b3bc8f4af9c860",
+    "export_sha256": "4ea17b0511270369577f215ab2bd1a1a778f6f3467139a8878b3bc8f4af9c860"
+  },
+  {
+    "path": "source/trunk/vita/tests/pda_marker_assets.cpp",
+    "source_sha256": "f86118a6acbe3efea78793ba7d4baba45f681c476fcc6ba0e2f08a9eb2d27fe9",
+    "export_sha256": "f86118a6acbe3efea78793ba7d4baba45f681c476fcc6ba0e2f08a9eb2d27fe9"
+  },
+  {
+    "path": "source/trunk/vita/tests/pda_ui.cpp",
+    "source_sha256": "023d4932bb63119d92e04f69be525ca7f498be2c67bbe9b456dcae6c609af957",
+    "export_sha256": "023d4932bb63119d92e04f69be525ca7f498be2c67bbe9b456dcae6c609af957"
+  },
+  {
     "path": "source/trunk/vita/tests/player_weapons.cpp",
-    "source_sha256": "8879e309d3193193d3e9f7846645fbf4410347ab1846cd853f210b9620893b30",
-    "export_sha256": "8879e309d3193193d3e9f7846645fbf4410347ab1846cd853f210b9620893b30"
+    "source_sha256": "18e0d67a70e43c52e17a766f9df8921ccd0bbf3f058e61007b102bbf129b8b27",
+    "export_sha256": "18e0d67a70e43c52e17a766f9df8921ccd0bbf3f058e61007b102bbf129b8b27"
+  },
+  {
+    "path": "source/trunk/vita/tests/population_dialogues.cpp",
+    "source_sha256": "1c4cac5574dbbfddbfc190cf8c1be21d9ce5dceb5601d80f3461f916e5a9934b",
+    "export_sha256": "1c4cac5574dbbfddbfc190cf8c1be21d9ce5dceb5601d80f3461f916e5a9934b"
+  },
+  {
+    "path": "source/trunk/vita/tests/population_models.cpp",
+    "source_sha256": "a221e5445ffa5c2bb23bb45bc1628efda5465693dc49af3252ba358d84e5286b",
+    "export_sha256": "a221e5445ffa5c2bb23bb45bc1628efda5465693dc49af3252ba358d84e5286b"
   },
   {
     "path": "source/trunk/vita/tests/prepare_campaign_cache_fixture.py",
@@ -175,6 +245,11 @@
     "export_sha256": "2dcf5220312597d6b7d78d1ce4627bc9a79e3a7df76dbfcce257a2c90311eed6"
   },
   {
+    "path": "source/trunk/vita/tests/prepare_cinematic_fixture.py",
+    "source_sha256": "dd3b39dbeb5bd66d8c4147fe6f5bfff7b925a1d7155fd365c83ff981ecb46764",
+    "export_sha256": "dd3b39dbeb5bd66d8c4147fe6f5bfff7b925a1d7155fd365c83ff981ecb46764"
+  },
+  {
     "path": "source/trunk/vita/tests/prepare_hud_fixture.py",
     "source_sha256": "343688baf196caa5974ce71be6dfb8bde80d2725c6e684d848342befb75bd568",
     "export_sha256": "343688baf196caa5974ce71be6dfb8bde80d2725c6e684d848342befb75bd568"
@@ -190,9 +265,19 @@
     "export_sha256": "dc2b9406fde21a0862e684e65875a8e5e5d2258142ffccf6b4b1448120a13d87"
   },
   {
+    "path": "source/trunk/vita/tests/prepare_mobile_selection_fixture.py",
+    "source_sha256": "5a2e654ebf150dd5c3c4e3dbb5562dcf5c4ffe646a0f061b92eb10949856922a",
+    "export_sha256": "5a2e654ebf150dd5c3c4e3dbb5562dcf5c4ffe646a0f061b92eb10949856922a"
+  },
+  {
     "path": "source/trunk/vita/tests/prepare_npc_fixtures.py",
     "source_sha256": "e7b3f8bbb8aaebc178afe00d571438999bd73923d4cd3fc33b6509fc5d339f17",
     "export_sha256": "e7b3f8bbb8aaebc178afe00d571438999bd73923d4cd3fc33b6509fc5d339f17"
+  },
+  {
+    "path": "source/trunk/vita/tests/prepare_pda_fixture.py",
+    "source_sha256": "70bb65e83d043f60ba6be27d0046dd149eec9359808f664f427de4d26cc29752",
+    "export_sha256": "70bb65e83d043f60ba6be27d0046dd149eec9359808f664f427de4d26cc29752"
   },
   {
     "path": "source/trunk/vita/tests/prepare_save_browser_fixture.py",
@@ -206,8 +291,8 @@
   },
   {
     "path": "source/trunk/vita/tests/prepare_zone_confirmation_fixture.py",
-    "source_sha256": "67248ecc6972a46db9cd674b9e62e4b09fecc9d9ee61d433c59d082a4a59a512",
-    "export_sha256": "67248ecc6972a46db9cd674b9e62e4b09fecc9d9ee61d433c59d082a4a59a512"
+    "source_sha256": "ffa046da0fc20ab9de2e115ec009ed1d1970253023ae80db3af166a155458f9e",
+    "export_sha256": "ffa046da0fc20ab9de2e115ec009ed1d1970253023ae80db3af166a155458f9e"
   },
   {
     "path": "source/trunk/vita/tests/save_browser.cpp",
@@ -251,8 +336,38 @@
   },
   {
     "path": "source/trunk/vita/tests/strelok.cpp",
-    "source_sha256": "445abaaeaec71993a1fbad4b04aae4260278a16bb427707af2c6d7f78cdb5822",
-    "export_sha256": "445abaaeaec71993a1fbad4b04aae4260278a16bb427707af2c6d7f78cdb5822"
+    "source_sha256": "5dbca51e0ded078f48b3d220da1ef6838b27ffa0a689c0f048946918680b5921",
+    "export_sha256": "5dbca51e0ded078f48b3d220da1ef6838b27ffa0a689c0f048946918680b5921"
+  },
+  {
+    "path": "source/trunk/vita/tests/theora_original.cpp",
+    "source_sha256": "ebab8925fd19e5b42ba031346bf742f66b128a42e17b72f6bdc735946a47c6d1",
+    "export_sha256": "ebab8925fd19e5b42ba031346bf742f66b128a42e17b72f6bdc735946a47c6d1"
+  },
+  {
+    "path": "source/trunk/vita/tests/trader_bind_pose.cpp",
+    "source_sha256": "683826dfc10c2077e1fb0b69802bc119868f871ffba92b0e235ff949e163d130",
+    "export_sha256": "683826dfc10c2077e1fb0b69802bc119868f871ffba92b0e235ff949e163d130"
+  },
+  {
+    "path": "source/trunk/vita/tests/trader_cinematic.cpp",
+    "source_sha256": "20ebe6d1be93ebc6757bac81bcf1a9f6bb2ef9ba6c82c8442c63fc29301e4d85",
+    "export_sha256": "20ebe6d1be93ebc6757bac81bcf1a9f6bb2ef9ba6c82c8442c63fc29301e4d85"
+  },
+  {
+    "path": "source/trunk/vita/tests/trader_cinematic_memory.cpp",
+    "source_sha256": "a297b6f15a05fab9843cac2202d00589714ea15c5711a4f79fe78c2049d5a629",
+    "export_sha256": "a297b6f15a05fab9843cac2202d00589714ea15c5711a4f79fe78c2049d5a629"
+  },
+  {
+    "path": "source/trunk/vita/tests/weapon_bank_memory.cpp",
+    "source_sha256": "f3fee5e82cf7ddef26493bc55e04f1a9f2b49baacc5670e9c14b89e7b413805e",
+    "export_sha256": "f3fee5e82cf7ddef26493bc55e04f1a9f2b49baacc5670e9c14b89e7b413805e"
+  },
+  {
+    "path": "source/trunk/vita/tests/weapon_motion.cpp",
+    "source_sha256": "5f8bfbe86e31a390c8890135c3ed534f97cceedf8a689c8dddd7d98c20560c38",
+    "export_sha256": "5f8bfbe86e31a390c8890135c3ed534f97cceedf8a689c8dddd7d98c20560c38"
   },
   {
     "path": "source/trunk/vita/tests/zone_confirmation.cpp",
@@ -266,8 +381,1503 @@
   },
   {
     "path": "source/trunk/vita/tests/zone_textures.cpp",
-    "source_sha256": "3a6389bd2be25ba21d95b083476aaf3e483cb216f9dab151f8dde3d878dd3d1e",
-    "export_sha256": "3a6389bd2be25ba21d95b083476aaf3e483cb216f9dab151f8dde3d878dd3d1e"
+    "source_sha256": "2b8533b41f2ab128b31b83e5bf4943d525f424b54e882d60194ae0b31c41db1f",
+    "export_sha256": "2b8533b41f2ab128b31b83e5bf4943d525f424b54e882d60194ae0b31c41db1f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/CMakeLists.txt",
+    "source_sha256": "0730bbcd5e4da6e70cbcbedde547d217d79f735b4c6c720d3145af33e7302f38",
+    "export_sha256": "0730bbcd5e4da6e70cbcbedde547d217d79f735b4c6c720d3145af33e7302f38"
+  },
+  {
+    "path": "source/trunk/vita/third_party/README.stalker.md",
+    "source_sha256": "a2b4689ee2e60b7ef597db398a1f091ede2091a971d5d67c98091076de40ff99",
+    "export_sha256": "a2b4689ee2e60b7ef597db398a1f091ede2091a971d5d67c98091076de40ff99"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/AUTHORS",
+    "source_sha256": "6fcb33d0cdd60b5054e7df820916388b590427514288c2bab01c626bb8ae9506",
+    "export_sha256": "6fcb33d0cdd60b5054e7df820916388b590427514288c2bab01c626bb8ae9506"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/CMakeLists.txt",
+    "source_sha256": "8c93534d189b52c26c66ae4e59d9999cf4284e19ff82f28e5f370b28c55e5a79",
+    "export_sha256": "8c93534d189b52c26c66ae4e59d9999cf4284e19ff82f28e5f370b28c55e5a79"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/COPYING",
+    "source_sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814",
+    "export_sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/Makefile.in",
+    "source_sha256": "df21f8fdf8f32b28934f8e88b99a9052dd46b1826f8021d4dc5d834b13adafce",
+    "export_sha256": "df21f8fdf8f32b28934f8e88b99a9052dd46b1826f8021d4dc5d834b13adafce"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/cmake/OggConfig.cmake.in",
+    "source_sha256": "9c77c757889b7df6a00334780fffcd4d1ef8ff88ec66699a066cda24f58f1268",
+    "export_sha256": "9c77c757889b7df6a00334780fffcd4d1ef8ff88ec66699a066cda24f58f1268"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/config.h.in",
+    "source_sha256": "26055a73cc8b578bd727a9b33fd26415eca12fad581269ee2a02fb1e1768cb10",
+    "export_sha256": "26055a73cc8b578bd727a9b33fd26415eca12fad581269ee2a02fb1e1768cb10"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/doc/Makefile.in",
+    "source_sha256": "3c22ef1e8a80f0dfebcccdcc1ce5227e28a01bd48ae4c85f026551d096ed49cf",
+    "export_sha256": "3c22ef1e8a80f0dfebcccdcc1ce5227e28a01bd48ae4c85f026551d096ed49cf"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/doc/libogg/Makefile.in",
+    "source_sha256": "0b04359a9216e4465f6837ebb02fd9763323925ac307eaf7f82456de2db46435",
+    "export_sha256": "0b04359a9216e4465f6837ebb02fd9763323925ac307eaf7f82456de2db46435"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/include/Makefile.in",
+    "source_sha256": "34dd284c4c628f3a96e70d203e048b5a2527d39625b0a732b42771460eade3fa",
+    "export_sha256": "34dd284c4c628f3a96e70d203e048b5a2527d39625b0a732b42771460eade3fa"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/include/ogg/Makefile.in",
+    "source_sha256": "1d914e6494cfd3a8f54d215028db3d75dba3189f6c7803e3d4a196b9a6339ddd",
+    "export_sha256": "1d914e6494cfd3a8f54d215028db3d75dba3189f6c7803e3d4a196b9a6339ddd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/include/ogg/config_types.h",
+    "source_sha256": "b286cc87bb08ed3735c43a891b9c99a5f8038bc1bc53cf894f691dbcc3f2dc05",
+    "export_sha256": "b286cc87bb08ed3735c43a891b9c99a5f8038bc1bc53cf894f691dbcc3f2dc05"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/include/ogg/config_types.h.in",
+    "source_sha256": "11523f85a371cfeef5f6945df9eabc9a2d845b9434c108e8b2411f868d0c6022",
+    "export_sha256": "11523f85a371cfeef5f6945df9eabc9a2d845b9434c108e8b2411f868d0c6022"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/include/ogg/ogg.h",
+    "source_sha256": "aad86109c1fdb377738675a63e0b19859e06ada25ae5c59c290ca7263d1dc4ca",
+    "export_sha256": "aad86109c1fdb377738675a63e0b19859e06ada25ae5c59c290ca7263d1dc4ca"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/include/ogg/os_types.h",
+    "source_sha256": "3bbab6a5d31e3c25c6080252b042afb87028e3ffff100e3e0285648b250b70f4",
+    "export_sha256": "3bbab6a5d31e3c25c6080252b042afb87028e3ffff100e3e0285648b250b70f4"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/libogg.spec.in",
+    "source_sha256": "533636d78b969b46709f7686e1ee422f7a97ea33462609f3fbcb09430f511c90",
+    "export_sha256": "533636d78b969b46709f7686e1ee422f7a97ea33462609f3fbcb09430f511c90"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/ogg-uninstalled.pc.in",
+    "source_sha256": "8f59679cfb2f35ea9bd24589d83d2d85f3a7c997d551ab38221ab88a7f1acb0f",
+    "export_sha256": "8f59679cfb2f35ea9bd24589d83d2d85f3a7c997d551ab38221ab88a7f1acb0f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/ogg.pc.in",
+    "source_sha256": "17045c2e6b9cb04d011b15147495f5672fdcc33f9a440f2fa479f54766391159",
+    "export_sha256": "17045c2e6b9cb04d011b15147495f5672fdcc33f9a440f2fa479f54766391159"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/src/Makefile.in",
+    "source_sha256": "b591ce501c9b58456bc31c5a4883dd2dc6128bf47464c7a755a63c84b11727b5",
+    "export_sha256": "b591ce501c9b58456bc31c5a4883dd2dc6128bf47464c7a755a63c84b11727b5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/src/bitwise.c",
+    "source_sha256": "753d2ace9337bcb8c9ef23f42d630186f55f75a0d962ee79b3e7d87a614c147c",
+    "export_sha256": "753d2ace9337bcb8c9ef23f42d630186f55f75a0d962ee79b3e7d87a614c147c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/src/crctable.h",
+    "source_sha256": "bbeb9f7e2ef15925400943a16ea9e3ce6aaf2f84a1e74b69b33e53a5c4693023",
+    "export_sha256": "bbeb9f7e2ef15925400943a16ea9e3ce6aaf2f84a1e74b69b33e53a5c4693023"
+  },
+  {
+    "path": "source/trunk/vita/third_party/ogg/src/framing.c",
+    "source_sha256": "04373c7f155e0f6d8a5f355108b2908002a6ffe3895da89796619090a3313bdc",
+    "export_sha256": "04373c7f155e0f6d8a5f355108b2908002a6ffe3895da89796619090a3313bdc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/sources.json",
+    "source_sha256": "4d1654985539ae5df8cda46d7bf123327383dbf75afde658e59123398a17c8d1",
+    "export_sha256": "4d1654985539ae5df8cda46d7bf123327383dbf75afde658e59123398a17c8d1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/AUTHORS",
+    "source_sha256": "ef0ba8da05924cf4e2f9acf782076892ed477c01a6d4cc9f5d107652cf84da8c",
+    "export_sha256": "ef0ba8da05924cf4e2f9acf782076892ed477c01a6d4cc9f5d107652cf84da8c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/COPYING",
+    "source_sha256": "8417fad7da775735564e209484a2e011e0fa201e94f01fdbee6e4977e478e6fc",
+    "export_sha256": "8417fad7da775735564e209484a2e011e0fa201e94f01fdbee6e4977e478e6fc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/LICENSE",
+    "source_sha256": "2c902950c73a63cd285dc0c36573de9c5fefe66d49312949c51d941f33e92932",
+    "export_sha256": "2c902950c73a63cd285dc0c36573de9c5fefe66d49312949c51d941f33e92932"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/Makefile.in",
+    "source_sha256": "265d07a2d107d93f656149b2bed3f5363c61b08f9a3bb4156cce8f58539e917e",
+    "export_sha256": "265d07a2d107d93f656149b2bed3f5363c61b08f9a3bb4156cce8f58539e917e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/config.h.in",
+    "source_sha256": "27c6368f548554a71958cd6a79caf4cf6b9c005122a7596305b372e8790643b3",
+    "export_sha256": "27c6368f548554a71958cd6a79caf4cf6b9c005122a7596305b372e8790643b3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/doc/Doxyfile.in",
+    "source_sha256": "f3c0175ff5b5b68012cc27c4c48d8267247bdf07e02c824ed7770f33e6dc161a",
+    "export_sha256": "f3c0175ff5b5b68012cc27c4c48d8267247bdf07e02c824ed7770f33e6dc161a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/doc/Makefile.in",
+    "source_sha256": "275c4eb67861710687991b39f117b6d9ccad63acb5da45b64d29f632bfc3f5f1",
+    "export_sha256": "275c4eb67861710687991b39f117b6d9ccad63acb5da45b64d29f632bfc3f5f1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/doc/spec/Makefile.in",
+    "source_sha256": "342f033d7fd3d98529611f2b0491c5a1e3fce9b598dea785015e9a7f6807bd32",
+    "export_sha256": "342f033d7fd3d98529611f2b0491c5a1e3fce9b598dea785015e9a7f6807bd32"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/doc/spec/vp3huff.c",
+    "source_sha256": "1460cdf374c684af5c9721f17e970cc82505b2d3b394e5a0b17f590f484a9be1",
+    "export_sha256": "1460cdf374c684af5c9721f17e970cc82505b2d3b394e5a0b17f590f484a9be1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/Makefile.in",
+    "source_sha256": "9e110e3e54b1db7e8c8a9e8cc0f059f0fe5d7ee8ee4db08be535bee2b193047a",
+    "export_sha256": "9e110e3e54b1db7e8c8a9e8cc0f059f0fe5d7ee8ee4db08be535bee2b193047a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/dump_psnr.c",
+    "source_sha256": "8054d1048657029c413e5a4436a8a9e0e7613db4701c00dc405c3a52db82fd94",
+    "export_sha256": "8054d1048657029c413e5a4436a8a9e0e7613db4701c00dc405c3a52db82fd94"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/dump_video.c",
+    "source_sha256": "d53c645a7410c706e225a374c7103b754196e8823a745db132d0a03f34fa148d",
+    "export_sha256": "d53c645a7410c706e225a374c7103b754196e8823a745db132d0a03f34fa148d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/encoder_example.c",
+    "source_sha256": "1cbb566037f4925e84bda59affed79cc64f7b4ea1b4a6cfa17505fba5163e642",
+    "export_sha256": "1cbb566037f4925e84bda59affed79cc64f7b4ea1b4a6cfa17505fba5163e642"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/getopt.c",
+    "source_sha256": "863147b68081f033970332be6e5efab9a06844fa87f7ab76508dcce8c091e174",
+    "export_sha256": "863147b68081f033970332be6e5efab9a06844fa87f7ab76508dcce8c091e174"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/getopt.h",
+    "source_sha256": "1e15f8e70323d7da5fc5d7f03416f9113d57694e4b93a0b77233ed72b6ee4aff",
+    "export_sha256": "1e15f8e70323d7da5fc5d7f03416f9113d57694e4b93a0b77233ed72b6ee4aff"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/getopt1.c",
+    "source_sha256": "92d1f8b2c63a5f590be8a33f8a2657769e435f351f4ad6152333687eb0492d36",
+    "export_sha256": "92d1f8b2c63a5f590be8a33f8a2657769e435f351f4ad6152333687eb0492d36"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/libtheora_info.c",
+    "source_sha256": "a0c63c83eb13f80c188f4bbe240264403eb8eac920010d7207bf02dabe9a7f15",
+    "export_sha256": "a0c63c83eb13f80c188f4bbe240264403eb8eac920010d7207bf02dabe9a7f15"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/player_example.c",
+    "source_sha256": "97c5f725aaec96c355713dc2bf5783c29873a2db929d69e28fb45d446a9699bb",
+    "export_sha256": "97c5f725aaec96c355713dc2bf5783c29873a2db929d69e28fb45d446a9699bb"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/png2theora.c",
+    "source_sha256": "6bbbf80aeebc7f116e75faf5652ec9352dd6e186739dffc97348e89ef4a19c5c",
+    "export_sha256": "6bbbf80aeebc7f116e75faf5652ec9352dd6e186739dffc97348e89ef4a19c5c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/examples/tiff2theora.c",
+    "source_sha256": "7ff84bb827e2823a9201e1f087da96f4484b8ed9f58f4887728e3e7046be204e",
+    "export_sha256": "7ff84bb827e2823a9201e1f087da96f4484b8ed9f58f4887728e3e7046be204e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/include/Makefile.in",
+    "source_sha256": "391be0f3b41ca7ee908fb271bb28835da32b9bd99f90332a328338060d04dc20",
+    "export_sha256": "391be0f3b41ca7ee908fb271bb28835da32b9bd99f90332a328338060d04dc20"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/include/theora/Makefile.in",
+    "source_sha256": "da9dbaf345fde371337f8ba24b7ea8bccba077e6135afa975a99a09b69f07495",
+    "export_sha256": "da9dbaf345fde371337f8ba24b7ea8bccba077e6135afa975a99a09b69f07495"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/include/theora/codec.h",
+    "source_sha256": "9d55acfd9a46ccbd0f2c3e95c5fcc68595442e0b6317ef95c6d3488396841155",
+    "export_sha256": "9d55acfd9a46ccbd0f2c3e95c5fcc68595442e0b6317ef95c6d3488396841155"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/include/theora/theora.h",
+    "source_sha256": "6ab9415acebc2021934ac8513ce57af278961068bf1873090baf3092d10e475e",
+    "export_sha256": "6ab9415acebc2021934ac8513ce57af278961068bf1873090baf3092d10e475e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/include/theora/theoradec.h",
+    "source_sha256": "f7d8da45d904978d7200a868d4b7a941bd8a8d6c535709265c82dc6bf4faba10",
+    "export_sha256": "f7d8da45d904978d7200a868d4b7a941bd8a8d6c535709265c82dc6bf4faba10"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/include/theora/theoraenc.h",
+    "source_sha256": "925d17994dab723b99262ef06c5adfc9c3d39a81ba83b0faa76ed1f3fbdf3e41",
+    "export_sha256": "925d17994dab723b99262ef06c5adfc9c3d39a81ba83b0faa76ed1f3fbdf3e41"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/Makefile.in",
+    "source_sha256": "8c34abfb93036d2645008678c94e3eac0b81fceed304ea9de511fa5916dfb17a",
+    "export_sha256": "8c34abfb93036d2645008678c94e3eac0b81fceed304ea9de511fa5916dfb17a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/analyze.c",
+    "source_sha256": "ab00727e0c24b572cd841243d099d065da792eb8cd2e7cef1a135dc285206bda",
+    "export_sha256": "ab00727e0c24b572cd841243d099d065da792eb8cd2e7cef1a135dc285206bda"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/apiwrapper.c",
+    "source_sha256": "b3cc16d7ecf7bc9864f6c0652493ba5250184aea78a7ee7a2c6da32305503148",
+    "export_sha256": "b3cc16d7ecf7bc9864f6c0652493ba5250184aea78a7ee7a2c6da32305503148"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/apiwrapper.h",
+    "source_sha256": "8b3d279271bbb24320e6987341e57ccfaa98c6fc03ad8162feb7ebddec975a94",
+    "export_sha256": "8b3d279271bbb24320e6987341e57ccfaa98c6fc03ad8162feb7ebddec975a94"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/arm2gnu.pl",
+    "source_sha256": "9ca8aa2b8b4aa4796cffd1fed0311fa894c90c8e1f353c5fb4da3cdc8edddd27",
+    "export_sha256": "9ca8aa2b8b4aa4796cffd1fed0311fa894c90c8e1f353c5fb4da3cdc8edddd27"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armbits.h",
+    "source_sha256": "cb33368f5f128eb1d125e6763aea36257c220751c8a40ba205b9981118de5588",
+    "export_sha256": "cb33368f5f128eb1d125e6763aea36257c220751c8a40ba205b9981118de5588"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armbits.s",
+    "source_sha256": "a9f2a7e073a9195d50f45fcc91eb3cd761404718866940e3d6b76fe800b05135",
+    "export_sha256": "a9f2a7e073a9195d50f45fcc91eb3cd761404718866940e3d6b76fe800b05135"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armcpu.c",
+    "source_sha256": "4dc9c6c8cbb3e258516fc1e5696b917e5674a600a396a11c21045b82a61cdfcc",
+    "export_sha256": "4dc9c6c8cbb3e258516fc1e5696b917e5674a600a396a11c21045b82a61cdfcc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armcpu.h",
+    "source_sha256": "74bba03b0c4a0d795cacac78bdd4fef14ee5b83d96e9cddb2a4d8b93be902775",
+    "export_sha256": "74bba03b0c4a0d795cacac78bdd4fef14ee5b83d96e9cddb2a4d8b93be902775"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armenc.h",
+    "source_sha256": "b05561f5ba50849cecfede2a6ee6587230e322f50b57ef0c2254529b3463b8d7",
+    "export_sha256": "b05561f5ba50849cecfede2a6ee6587230e322f50b57ef0c2254529b3463b8d7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armencfrag.s",
+    "source_sha256": "6fcb1355b8349910b8da4d964e17e48ae192ba6c9c94850246d0df65f186d8e3",
+    "export_sha256": "6fcb1355b8349910b8da4d964e17e48ae192ba6c9c94850246d0df65f186d8e3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armenquant.s",
+    "source_sha256": "58a98a0b002f6a2715b3e6963a6fa5519b43e8029ae273f278b4f712c8e34740",
+    "export_sha256": "58a98a0b002f6a2715b3e6963a6fa5519b43e8029ae273f278b4f712c8e34740"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armfrag.s",
+    "source_sha256": "fd64d2644a9324f3ad1ad5ba161cc49a1835f996f1d7859db6ba4a380d9af490",
+    "export_sha256": "fd64d2644a9324f3ad1ad5ba161cc49a1835f996f1d7859db6ba4a380d9af490"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armidct.s",
+    "source_sha256": "c0b3f7a0440a6ee90911656d66e3f169364047ed32622c061ce252357aa16dcd",
+    "export_sha256": "c0b3f7a0440a6ee90911656d66e3f169364047ed32622c061ce252357aa16dcd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armint.h",
+    "source_sha256": "00a77933a1a19bd82a4ee26fb4e36b660932a0cf8d7c893b75f86e816591af39",
+    "export_sha256": "00a77933a1a19bd82a4ee26fb4e36b660932a0cf8d7c893b75f86e816591af39"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armloop.s",
+    "source_sha256": "72dc77094e8935648de98562d52526a96404e5928d3ad6efdf07a6a81b89718a",
+    "export_sha256": "72dc77094e8935648de98562d52526a96404e5928d3ad6efdf07a6a81b89718a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armopts.s.in",
+    "source_sha256": "3e9ea24d99d94c150a132a50172297e9f03a668223e7f46423a9c62b11d379fa",
+    "export_sha256": "3e9ea24d99d94c150a132a50172297e9f03a668223e7f46423a9c62b11d379fa"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/arm/armstate.c",
+    "source_sha256": "569da2ca25585f898925f4c5002626daebb266c4313bab027d9bdeae8102023b",
+    "export_sha256": "569da2ca25585f898925f4c5002626daebb266c4313bab027d9bdeae8102023b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/bitpack.c",
+    "source_sha256": "d51c46536efe420ad2907c370f0a12e5390aa685cb0c2c107ed217c1332339a4",
+    "export_sha256": "d51c46536efe420ad2907c370f0a12e5390aa685cb0c2c107ed217c1332339a4"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/bitpack.h",
+    "source_sha256": "179e27cff08f4b786f67ff4de17a28746fc0aa0bcf8b6e4f0e6c3ba5fb85fdfe",
+    "export_sha256": "179e27cff08f4b786f67ff4de17a28746fc0aa0bcf8b6e4f0e6c3ba5fb85fdfe"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/c64x/c64xdec.c",
+    "source_sha256": "ef5d5268f161b9fa9d3054d4f22e87968b7be60fd9bb84e1a005d0ca2b88601c",
+    "export_sha256": "ef5d5268f161b9fa9d3054d4f22e87968b7be60fd9bb84e1a005d0ca2b88601c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/c64x/c64xdec.h",
+    "source_sha256": "b4ecbd041ccf0f1214bcf1dffc7e8e59cec446a002f0790a011c7d470196241d",
+    "export_sha256": "b4ecbd041ccf0f1214bcf1dffc7e8e59cec446a002f0790a011c7d470196241d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/c64x/c64xfrag.c",
+    "source_sha256": "9e3674cbaab3221dbba30502e7eed578c116d2afa081ff8d6794ac3676dbee3b",
+    "export_sha256": "9e3674cbaab3221dbba30502e7eed578c116d2afa081ff8d6794ac3676dbee3b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/c64x/c64xidct.c",
+    "source_sha256": "646a0567067c3b902c5f0d1ab7cdd630cc1a6cc5698c9d08b8202569385d03c2",
+    "export_sha256": "646a0567067c3b902c5f0d1ab7cdd630cc1a6cc5698c9d08b8202569385d03c2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/c64x/c64xint.h",
+    "source_sha256": "dcda1b3158768dbb6659842bfc85b646413f44097712adbc0f3cd36885ed3a10",
+    "export_sha256": "dcda1b3158768dbb6659842bfc85b646413f44097712adbc0f3cd36885ed3a10"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/c64x/c64xstate.c",
+    "source_sha256": "fe07b5be037fb6d1eb4b6df51aae8ee13bbfdd5a1b23de56e70a1020ba638452",
+    "export_sha256": "fe07b5be037fb6d1eb4b6df51aae8ee13bbfdd5a1b23de56e70a1020ba638452"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/dct.h",
+    "source_sha256": "5ef30d66f71a31d3d02c0b6287e5803700dd746c047cc0b76069eb6f45f4f4fb",
+    "export_sha256": "5ef30d66f71a31d3d02c0b6287e5803700dd746c047cc0b76069eb6f45f4f4fb"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/decapiwrapper.c",
+    "source_sha256": "1f339ca9437b36cf1ad6b28722dbf6fbb770a71d4acc1ab34aaeb78b729f8bc0",
+    "export_sha256": "1f339ca9437b36cf1ad6b28722dbf6fbb770a71d4acc1ab34aaeb78b729f8bc0"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/decinfo.c",
+    "source_sha256": "d61b938df8b4b9fc0535593335c5cfe85e35f6371a1b5a1eb81919b575b8d8e5",
+    "export_sha256": "d61b938df8b4b9fc0535593335c5cfe85e35f6371a1b5a1eb81919b575b8d8e5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/decint.h",
+    "source_sha256": "ccb7edbaad04dcb7ae6c95869df1b7a1914091d8f17499684115d57fd297b658",
+    "export_sha256": "ccb7edbaad04dcb7ae6c95869df1b7a1914091d8f17499684115d57fd297b658"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/decode.c",
+    "source_sha256": "2fd8ee8dd18985b383baed9e69f666dc9920aa91b77374a8361262273ae570a5",
+    "export_sha256": "2fd8ee8dd18985b383baed9e69f666dc9920aa91b77374a8361262273ae570a5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/dequant.c",
+    "source_sha256": "8b73d14fad161c55041de6bd7b9a09b0b42bc8401a2b443d7070f6c76890c39f",
+    "export_sha256": "8b73d14fad161c55041de6bd7b9a09b0b42bc8401a2b443d7070f6c76890c39f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/dequant.h",
+    "source_sha256": "6c00807cca952a208a70381c775e4ce93da0287031e6532488efa8b50cdafe15",
+    "export_sha256": "6c00807cca952a208a70381c775e4ce93da0287031e6532488efa8b50cdafe15"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/encapiwrapper.c",
+    "source_sha256": "20eec1e157d280b3cf119598ba8c529a5ea192882d338894a6070a86b0ae1384",
+    "export_sha256": "20eec1e157d280b3cf119598ba8c529a5ea192882d338894a6070a86b0ae1384"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/encfrag.c",
+    "source_sha256": "515b1be48a50bf1cdbd5ab590dc79ee9aadc87e282975ce9630ebbc3f52bcedb",
+    "export_sha256": "515b1be48a50bf1cdbd5ab590dc79ee9aadc87e282975ce9630ebbc3f52bcedb"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/encinfo.c",
+    "source_sha256": "b66ff9a92a0979fc9e8af2a944955a912ebc17de666c41de72014fed42f5adc5",
+    "export_sha256": "b66ff9a92a0979fc9e8af2a944955a912ebc17de666c41de72014fed42f5adc5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/encint.h",
+    "source_sha256": "6b97d0dcb05913711018deaf1bcf42bdb65e85c363e5b5d37ff0fb1825c1869f",
+    "export_sha256": "6b97d0dcb05913711018deaf1bcf42bdb65e85c363e5b5d37ff0fb1825c1869f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/encode.c",
+    "source_sha256": "cead6436364cb6fa4617ee6dd48266aa80b5cc8f7f8518003db4d6e9a10948b2",
+    "export_sha256": "cead6436364cb6fa4617ee6dd48266aa80b5cc8f7f8518003db4d6e9a10948b2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/encoder_disabled.c",
+    "source_sha256": "630279a2586a1c38dba7498564e2740ca875d7c95ce6cb1f66ee7aa43daa2c34",
+    "export_sha256": "630279a2586a1c38dba7498564e2740ca875d7c95ce6cb1f66ee7aa43daa2c34"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/enquant.c",
+    "source_sha256": "0ddef28fd845283a5dee83651d2b56b76d23d610c81ff2c793fb3dc615c9c642",
+    "export_sha256": "0ddef28fd845283a5dee83651d2b56b76d23d610c81ff2c793fb3dc615c9c642"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/enquant.h",
+    "source_sha256": "c8b30b73edfb3b7d645d07b40188a7627c2f3b03ba3afd3762f085abb99000e2",
+    "export_sha256": "c8b30b73edfb3b7d645d07b40188a7627c2f3b03ba3afd3762f085abb99000e2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/fdct.c",
+    "source_sha256": "2754b379f4a29e3c3c5738da43d0e5babee805dc479b77cc0bd45892f06a9bb5",
+    "export_sha256": "2754b379f4a29e3c3c5738da43d0e5babee805dc479b77cc0bd45892f06a9bb5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/fragment.c",
+    "source_sha256": "8040a2b9776c1b558cb5adb998d8683dba96d6a124ff5a111c0986fcbf42130f",
+    "export_sha256": "8040a2b9776c1b558cb5adb998d8683dba96d6a124ff5a111c0986fcbf42130f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/huffdec.c",
+    "source_sha256": "340e29290d95317df4e1c2826ae5e86f4bdd12fb209e7b5cffbd1f055f561559",
+    "export_sha256": "340e29290d95317df4e1c2826ae5e86f4bdd12fb209e7b5cffbd1f055f561559"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/huffdec.h",
+    "source_sha256": "42095569c12d7704dfee0a9ef872067e2389284108595fb70875cae80f2da0bf",
+    "export_sha256": "42095569c12d7704dfee0a9ef872067e2389284108595fb70875cae80f2da0bf"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/huffenc.c",
+    "source_sha256": "de46839296d20c9e9f59f1d6d21663606eddd7933fb4e7b1f5b38780fcebe461",
+    "export_sha256": "de46839296d20c9e9f59f1d6d21663606eddd7933fb4e7b1f5b38780fcebe461"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/huffenc.h",
+    "source_sha256": "d99a36dca80863b62aa7630543b9f9c1674db96454ce138413a7079bbc640de0",
+    "export_sha256": "d99a36dca80863b62aa7630543b9f9c1674db96454ce138413a7079bbc640de0"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/huffman.h",
+    "source_sha256": "fe60b970c9b8da63d7a0a28f06cc1ad70e0c6ae02a2918fad410ab97a09d7dc1",
+    "export_sha256": "fe60b970c9b8da63d7a0a28f06cc1ad70e0c6ae02a2918fad410ab97a09d7dc1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/idct.c",
+    "source_sha256": "498d7f59cfef25f3debe7ed4fe94b58149aa40543b5e54a346e0fbd15f0d577c",
+    "export_sha256": "498d7f59cfef25f3debe7ed4fe94b58149aa40543b5e54a346e0fbd15f0d577c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/info.c",
+    "source_sha256": "e9843458c6781a4533c773bf858140888247a0db7a0c1787838891e0a14a56dd",
+    "export_sha256": "e9843458c6781a4533c773bf858140888247a0db7a0c1787838891e0a14a56dd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/internal.c",
+    "source_sha256": "24ab5243b44358554ff146de88a39e90cc35787740a3036f9316268e6d88ccfe",
+    "export_sha256": "24ab5243b44358554ff146de88a39e90cc35787740a3036f9316268e6d88ccfe"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/internal.h",
+    "source_sha256": "4d4ef1f1cfd20872b38da58e53fa388961e4ea4c97330efb92a7f6779308d59f",
+    "export_sha256": "4d4ef1f1cfd20872b38da58e53fa388961e4ea4c97330efb92a7f6779308d59f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/mathops.c",
+    "source_sha256": "9c9c72c18bd4f78e19c7cc28657815c528fb0f74998de6f7dd77f95bca7a41af",
+    "export_sha256": "9c9c72c18bd4f78e19c7cc28657815c528fb0f74998de6f7dd77f95bca7a41af"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/mathops.h",
+    "source_sha256": "d597b37517f1e91058940bd9f328c46a7a795f24154cca4fa0bb431b9b02cbc7",
+    "export_sha256": "d597b37517f1e91058940bd9f328c46a7a795f24154cca4fa0bb431b9b02cbc7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/mcenc.c",
+    "source_sha256": "8afab5677af1f6f15df9d36a235bfa817b892663a4559f04577c46af08ea87ae",
+    "export_sha256": "8afab5677af1f6f15df9d36a235bfa817b892663a4559f04577c46af08ea87ae"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/modedec.h",
+    "source_sha256": "f67e0acdaff5bc935a8f1f36d548d45563b235dad044e65920524b9eb170a99f",
+    "export_sha256": "f67e0acdaff5bc935a8f1f36d548d45563b235dad044e65920524b9eb170a99f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/ocintrin.h",
+    "source_sha256": "089a0cfb3d68c1388d0ad0484b7affd70aad270655d0877b968fff9b99687ded",
+    "export_sha256": "089a0cfb3d68c1388d0ad0484b7affd70aad270655d0877b968fff9b99687ded"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/quant.c",
+    "source_sha256": "680e60ae1f75d9aa4590c4f929fb7ab892094c81b9dccce6b090c666ee2d1799",
+    "export_sha256": "680e60ae1f75d9aa4590c4f929fb7ab892094c81b9dccce6b090c666ee2d1799"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/quant.h",
+    "source_sha256": "2005b24f76e0bab42a6af8ae8e565a5704d1d608280117540371f9d2f15ab2e2",
+    "export_sha256": "2005b24f76e0bab42a6af8ae8e565a5704d1d608280117540371f9d2f15ab2e2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/rate.c",
+    "source_sha256": "79a4328eed97a88af7cdcde31df65621998591509ad77e29fae873d831c626c6",
+    "export_sha256": "79a4328eed97a88af7cdcde31df65621998591509ad77e29fae873d831c626c6"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/state.c",
+    "source_sha256": "091b935eabc6f6bb6f337c87a0d7deee15fe24fedc7028a2aa1181eb53c4f12a",
+    "export_sha256": "091b935eabc6f6bb6f337c87a0d7deee15fe24fedc7028a2aa1181eb53c4f12a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/state.h",
+    "source_sha256": "de79578d92ec8c5e2f143e01ec0cdf8ab46b416ec5ea9925c2af5d190b944509",
+    "export_sha256": "de79578d92ec8c5e2f143e01ec0cdf8ab46b416ec5ea9925c2af5d190b944509"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/tokenize.c",
+    "source_sha256": "3983de68bb48a5fcccf30a680be3633401a4eef7f0024a99c0ebe7b7296618ea",
+    "export_sha256": "3983de68bb48a5fcccf30a680be3633401a4eef7f0024a99c0ebe7b7296618ea"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/mmxencfrag.c",
+    "source_sha256": "d3b81992468329e19d0663e0795202c89dcaa65cae427d8be11df2af6632eff5",
+    "export_sha256": "d3b81992468329e19d0663e0795202c89dcaa65cae427d8be11df2af6632eff5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/mmxfdct.c",
+    "source_sha256": "04b1e29606f7d1e00106f0400a6d54ccf80eadc16ccd29eb7c992a4e4ca30ecd",
+    "export_sha256": "04b1e29606f7d1e00106f0400a6d54ccf80eadc16ccd29eb7c992a4e4ca30ecd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/mmxfrag.c",
+    "source_sha256": "c6c6462dc4c8515eb1b28ca74cf1d330ad357da222948bb7d0714147f353b010",
+    "export_sha256": "c6c6462dc4c8515eb1b28ca74cf1d330ad357da222948bb7d0714147f353b010"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/mmxidct.c",
+    "source_sha256": "5e89bcee8c31b395b7f183a349882ae5283a1ce1ebd1acffc5fe690bb4f111f0",
+    "export_sha256": "5e89bcee8c31b395b7f183a349882ae5283a1ce1ebd1acffc5fe690bb4f111f0"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/mmxloop.h",
+    "source_sha256": "e6e92cabd0ceed74a99117f834bb0db510349331294e2329b04ed4388f006531",
+    "export_sha256": "e6e92cabd0ceed74a99117f834bb0db510349331294e2329b04ed4388f006531"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/mmxstate.c",
+    "source_sha256": "2b13c6ab6b0e4e90f6f95ba75a0b904c7f122acf892fff6f1de7b57112689c9c",
+    "export_sha256": "2b13c6ab6b0e4e90f6f95ba75a0b904c7f122acf892fff6f1de7b57112689c9c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/sse2encfrag.c",
+    "source_sha256": "1805b5659992caf5ad62e4007602d1aa62b47644afecdddb3866dc9f850ef9c1",
+    "export_sha256": "1805b5659992caf5ad62e4007602d1aa62b47644afecdddb3866dc9f850ef9c1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/sse2fdct.c",
+    "source_sha256": "c37b083c83bb19a605c5c08a05eee330c2c62e3cc5e7adef742ce9f2b9dc6480",
+    "export_sha256": "c37b083c83bb19a605c5c08a05eee330c2c62e3cc5e7adef742ce9f2b9dc6480"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/sse2idct.c",
+    "source_sha256": "6826d3a253c52f21371bae27f407a2b9319d1b38dcdb903a33c4df0eab7a12bf",
+    "export_sha256": "6826d3a253c52f21371bae27f407a2b9319d1b38dcdb903a33c4df0eab7a12bf"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/sse2trans.h",
+    "source_sha256": "a3522af5519e5d640fe3c1a1a6e63e70ce67c10386d9f26edceff811f1980a64",
+    "export_sha256": "a3522af5519e5d640fe3c1a1a6e63e70ce67c10386d9f26edceff811f1980a64"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86cpu.c",
+    "source_sha256": "e09f6a2de6c92f7ab65961574a53b8c9a051b94c54affa31c98dec725862ae95",
+    "export_sha256": "e09f6a2de6c92f7ab65961574a53b8c9a051b94c54affa31c98dec725862ae95"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86cpu.h",
+    "source_sha256": "c7ffeb74871efd479da280b88b701d051c695e1a692a3be232c2911b7e0b15eb",
+    "export_sha256": "c7ffeb74871efd479da280b88b701d051c695e1a692a3be232c2911b7e0b15eb"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86enc.c",
+    "source_sha256": "8ec95d98f4589e13a9729915592f6fc9918d0e581b50b732d15755a60e43d720",
+    "export_sha256": "8ec95d98f4589e13a9729915592f6fc9918d0e581b50b732d15755a60e43d720"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86enc.h",
+    "source_sha256": "30d97a4e310087cca859477f2e50efbe7b6b26eaf9d7c3ee74755127bdbf4fa8",
+    "export_sha256": "30d97a4e310087cca859477f2e50efbe7b6b26eaf9d7c3ee74755127bdbf4fa8"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86enquant.c",
+    "source_sha256": "5a3a994737aa941fd71e6248e18ff334ea57ac83909d885267f7f9baab23dac9",
+    "export_sha256": "5a3a994737aa941fd71e6248e18ff334ea57ac83909d885267f7f9baab23dac9"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86int.h",
+    "source_sha256": "bf2dd055371d62ccc3dea282d3368df87a41d16fbbb1922bd7e3efd2b7d686c7",
+    "export_sha256": "bf2dd055371d62ccc3dea282d3368df87a41d16fbbb1922bd7e3efd2b7d686c7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86state.c",
+    "source_sha256": "e5d3d75df6084889a65989e817fe0f3dbd6991e31a176e634ecaf562b2c12f59",
+    "export_sha256": "e5d3d75df6084889a65989e817fe0f3dbd6991e31a176e634ecaf562b2c12f59"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86/x86zigzag.h",
+    "source_sha256": "b5a7f6c13f1c743190750c390ec0a994016e4dbb85a5b4085b0167805a8b0920",
+    "export_sha256": "b5a7f6c13f1c743190750c390ec0a994016e4dbb85a5b4085b0167805a8b0920"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/mmxencfrag.c",
+    "source_sha256": "b78359b3cdb38684ae0faf1d9222a3a6fc0cc3188011a9db3b0242a7923a82e8",
+    "export_sha256": "b78359b3cdb38684ae0faf1d9222a3a6fc0cc3188011a9db3b0242a7923a82e8"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/mmxfdct.c",
+    "source_sha256": "276b5310495f58716f8a83e3b809566686121af05da51209f5e1d31cf628deab",
+    "export_sha256": "276b5310495f58716f8a83e3b809566686121af05da51209f5e1d31cf628deab"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/mmxfrag.c",
+    "source_sha256": "6c174eca6aa967170e60f035835e2a0a07a82a7f74a4f098ceeb5290bfbf8f66",
+    "export_sha256": "6c174eca6aa967170e60f035835e2a0a07a82a7f74a4f098ceeb5290bfbf8f66"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/mmxidct.c",
+    "source_sha256": "da6a1786c8a9306b7a6b06792384832ddeab18f48cd803af2e5e69314d363edf",
+    "export_sha256": "da6a1786c8a9306b7a6b06792384832ddeab18f48cd803af2e5e69314d363edf"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/mmxloop.h",
+    "source_sha256": "b077efa3e4ee0ac2e596dab17499c0fca06dd20c1ebeb09127384ffb63635792",
+    "export_sha256": "b077efa3e4ee0ac2e596dab17499c0fca06dd20c1ebeb09127384ffb63635792"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/mmxstate.c",
+    "source_sha256": "cdc1d05a0c9ec3faad5b1f7892f4b743728f6479922c2ca797498f6dff534790",
+    "export_sha256": "cdc1d05a0c9ec3faad5b1f7892f4b743728f6479922c2ca797498f6dff534790"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86cpu.c",
+    "source_sha256": "fc3690010c4c9e63015403e4e342f968c37d53bc5bc76adda3c74de9afadf2e2",
+    "export_sha256": "fc3690010c4c9e63015403e4e342f968c37d53bc5bc76adda3c74de9afadf2e2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86cpu.h",
+    "source_sha256": "e88566621f7902128d869a6b3677c9d2934ae231d9842622f0eb5ba9fea36e3b",
+    "export_sha256": "e88566621f7902128d869a6b3677c9d2934ae231d9842622f0eb5ba9fea36e3b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86enc.c",
+    "source_sha256": "53cdab247a2f840ec76ac9a5760e90b5a8a4710a4a30d863204f5e63e3d16432",
+    "export_sha256": "53cdab247a2f840ec76ac9a5760e90b5a8a4710a4a30d863204f5e63e3d16432"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86enc.h",
+    "source_sha256": "ff6da4baf28b957d1b58983cb1194a6b1b94a643d0a350aa8b1435b6047d5876",
+    "export_sha256": "ff6da4baf28b957d1b58983cb1194a6b1b94a643d0a350aa8b1435b6047d5876"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86int.h",
+    "source_sha256": "f7adff86e00b201dd6c443c7829b116c01ff482ce7eef72d66a3f735c0b43490",
+    "export_sha256": "f7adff86e00b201dd6c443c7829b116c01ff482ce7eef72d66a3f735c0b43490"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86state.c",
+    "source_sha256": "fc569daefb15d8117e7681fc702d315cd4a6eff4c217c11e5d9d0e9401833527",
+    "export_sha256": "fc569daefb15d8117e7681fc702d315cd4a6eff4c217c11e5d9d0e9401833527"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/lib/x86_vc/x86zigzag.h",
+    "source_sha256": "828b383a94143aee98f85882f18c0b269742f1bd056c755d7a4e8acd84a2dd00",
+    "export_sha256": "828b383a94143aee98f85882f18c0b269742f1bd056c755d7a4e8acd84a2dd00"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/libtheora.spec.in",
+    "source_sha256": "78f8ef2bd4163827a936321e914d5aef4912ad0d1a91a5c254e7879424fe5d75",
+    "export_sha256": "78f8ef2bd4163827a936321e914d5aef4912ad0d1a91a5c254e7879424fe5d75"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/m4/Makefile.in",
+    "source_sha256": "52529fceffe2009f3397930cc234c9a0098e1ff58cda14bd81eea5a853f62716",
+    "export_sha256": "52529fceffe2009f3397930cc234c9a0098e1ff58cda14bd81eea5a853f62716"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/symbian/config.h",
+    "source_sha256": "7d2491720bde47d80fce8f752caa981931bb1ae68e819c5ab79a9b9cd7efb47b",
+    "export_sha256": "7d2491720bde47d80fce8f752caa981931bb1ae68e819c5ab79a9b9cd7efb47b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/Makefile.in",
+    "source_sha256": "d69fc5673ada9cd199ba2d869d5c62c36d5c5378af9694049855a8d491f0edbc",
+    "export_sha256": "d69fc5673ada9cd199ba2d869d5c62c36d5c5378af9694049855a8d491f0edbc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/comment.c",
+    "source_sha256": "b7ad1d88dcf602f11f82e8da19d59ee8f5a1b09e347ba5fb8abae4d70364e4b2",
+    "export_sha256": "b7ad1d88dcf602f11f82e8da19d59ee8f5a1b09e347ba5fb8abae4d70364e4b2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/comment_theora.c",
+    "source_sha256": "d75ec514eea870ace3ba29fbeeafd41625d105ac8c424a7d662d031176821332",
+    "export_sha256": "d75ec514eea870ace3ba29fbeeafd41625d105ac8c424a7d662d031176821332"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/granulepos.c",
+    "source_sha256": "543a8111f54320d055d9f7931ddd0c85b792ef690d2700b621b98b189c3aa2fd",
+    "export_sha256": "543a8111f54320d055d9f7931ddd0c85b792ef690d2700b621b98b189c3aa2fd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/granulepos_theora.c",
+    "source_sha256": "c6c70e72c78cf86d8ef7af9e59efa1eefa4a3c782b3148da85ca0516d825fe27",
+    "export_sha256": "c6c70e72c78cf86d8ef7af9e59efa1eefa4a3c782b3148da85ca0516d825fe27"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/noop.c",
+    "source_sha256": "9be40eb662392821ba598829e71ee170269811d09cad62bb7f9d956e5e7c23c9",
+    "export_sha256": "9be40eb662392821ba598829e71ee170269811d09cad62bb7f9d956e5e7c23c9"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/noop_theora.c",
+    "source_sha256": "3514d228a55b5fa9c5405fc1ede222baa91c2576a70891b9de54071d27e73388",
+    "export_sha256": "3514d228a55b5fa9c5405fc1ede222baa91c2576a70891b9de54071d27e73388"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/tests/tests.h",
+    "source_sha256": "b609bf62935dcea20d98ad847fca87fd9316aad1cbaafb8fb728b5a56c2e6383",
+    "export_sha256": "b609bf62935dcea20d98ad847fca87fd9316aad1cbaafb8fb728b5a56c2e6383"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/theora-uninstalled.pc.in",
+    "source_sha256": "26be87980588649f5b29ed168e9fd4a59e6fe8c466d7581ca3647dda1981433f",
+    "export_sha256": "26be87980588649f5b29ed168e9fd4a59e6fe8c466d7581ca3647dda1981433f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/theora.pc.in",
+    "source_sha256": "4460200de81da70d44b5c4e578d323a627717b6852dfe23886643d76c8a2c4a1",
+    "export_sha256": "4460200de81da70d44b5c4e578d323a627717b6852dfe23886643d76c8a2c4a1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/theoradec-uninstalled.pc.in",
+    "source_sha256": "8673f3e3210fb2dd934358de3b80939b1589f6f2820d6d747bd0a664c70ce079",
+    "export_sha256": "8673f3e3210fb2dd934358de3b80939b1589f6f2820d6d747bd0a664c70ce079"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/theoradec.pc.in",
+    "source_sha256": "8040434f18b46c4ccd74baa490dbed0cb75e66e0d69e05e315bd6f50419660ec",
+    "export_sha256": "8040434f18b46c4ccd74baa490dbed0cb75e66e0d69e05e315bd6f50419660ec"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/theoraenc-uninstalled.pc.in",
+    "source_sha256": "bc6057b61dec5111cbcb587679be292966f87e86049f85bad1e93440fb3bbc44",
+    "export_sha256": "bc6057b61dec5111cbcb587679be292966f87e86049f85bad1e93440fb3bbc44"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/theoraenc.pc.in",
+    "source_sha256": "fef8ff670be60fca525c4a2cd295c73582a9af3bbf77563a8a8a65a63e3a86f0",
+    "export_sha256": "fef8ff670be60fca525c4a2cd295c73582a9af3bbf77563a8a8a65a63e3a86f0"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/transcoder/avi2vp3/avi2vp3.c",
+    "source_sha256": "f087790ae861412660b0f4d143f2eb8d05deb596b9d1b33e8d5f392358909fc2",
+    "export_sha256": "f087790ae861412660b0f4d143f2eb8d05deb596b9d1b33e8d5f392358909fc2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/transcoder/avi2vp3/avilib.c",
+    "source_sha256": "cf80648d211e82a53b25133e26063b2ef00d0f41782bd067eecf51426dde66ef",
+    "export_sha256": "cf80648d211e82a53b25133e26063b2ef00d0f41782bd067eecf51426dde66ef"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/transcoder/avi2vp3/avilib.h",
+    "source_sha256": "b9af7e434fbae04293b05690c6c1fe3092f44fa2ac52d1a9f1237ce3c9b98f47",
+    "export_sha256": "b9af7e434fbae04293b05690c6c1fe3092f44fa2ac52d1a9f1237ce3c9b98f47"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/transcoder/transcoder_example.c",
+    "source_sha256": "fa58362566d039a2f8a403bd8b500ef9b65333c3d72c4397e5545469be9879b5",
+    "export_sha256": "fa58362566d039a2f8a403bd8b500ef9b65333c3d72c4397e5545469be9879b5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/wincompat/getopt.c",
+    "source_sha256": "12cd678c76e0728f4c1ad952eb858d4e0a61b77028eed27abcfa6075bc2bac5a",
+    "export_sha256": "12cd678c76e0728f4c1ad952eb858d4e0a61b77028eed27abcfa6075bc2bac5a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/wincompat/getopt.h",
+    "source_sha256": "47f11d98b4135dda60766f1099fdaea06a132485c8f50cdbfe0583aed11db34a",
+    "export_sha256": "47f11d98b4135dda60766f1099fdaea06a132485c8f50cdbfe0583aed11db34a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/wincompat/getopt_long.c",
+    "source_sha256": "bfd2870bca216050fd150a62fb8048af7a3852e6c1d7d128febb1626c8ab4d9b",
+    "export_sha256": "bfd2870bca216050fd150a62fb8048af7a3852e6c1d7d128febb1626c8ab4d9b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/experimental/wincompat/unistd.h",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/getopt.c",
+    "source_sha256": "1c4d5b130b92b669d1867cb16e45bea3fb3b3a990ca0c3b090966e1a53aad115",
+    "export_sha256": "1c4d5b130b92b669d1867cb16e45bea3fb3b3a990ca0c3b090966e1a53aad115"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/getopt1.c",
+    "source_sha256": "71ed173bb11d4843754c765dd3ba0b969578fdfbadf8c31eb06b167b62e4fc19",
+    "export_sha256": "71ed173bb11d4843754c765dd3ba0b969578fdfbadf8c31eb06b167b62e4fc19"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora/win32/getopt_win.h",
+    "source_sha256": "cd05e82437c58cf0ae5bcb5326d28a90d13ba6742ad899227020ecfd33edb6fe",
+    "export_sha256": "cd05e82437c58cf0ae5bcb5326d28a90d13ba6742ad899227020ecfd33edb6fe"
+  },
+  {
+    "path": "source/trunk/vita/third_party/theora_cpu_vita.c",
+    "source_sha256": "e9c81f621150ad731a056c8bda4569d9d4ffcf0a5be3fa7a47101dd6bd59899f",
+    "export_sha256": "e9c81f621150ad731a056c8bda4569d9d4ffcf0a5be3fa7a47101dd6bd59899f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/AUTHORS",
+    "source_sha256": "f5cab9f16035f770f50299f85cf2938c06dc3a9a30425961067788102ec896d3",
+    "export_sha256": "f5cab9f16035f770f50299f85cf2938c06dc3a9a30425961067788102ec896d3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/CMakeLists.txt",
+    "source_sha256": "66083c2c545fab98a075e3c5aa3b73d113ae41dcfeb6040a5f435e58059e69d5",
+    "export_sha256": "66083c2c545fab98a075e3c5aa3b73d113ae41dcfeb6040a5f435e58059e69d5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/COPYING",
+    "source_sha256": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a",
+    "export_sha256": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/Makefile.in",
+    "source_sha256": "93026bb36469f70bdfd92ddb64dce37c96d3a04fc178fa091fc4b832bdca6a5f",
+    "export_sha256": "93026bb36469f70bdfd92ddb64dce37c96d3a04fc178fa091fc4b832bdca6a5f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/cmake/VorbisConfig.cmake.in",
+    "source_sha256": "76ae79f2a7d05142ddfdbf75a1f2230f0fb9c9d46f2d4346a6965fc015f68989",
+    "export_sha256": "76ae79f2a7d05142ddfdbf75a1f2230f0fb9c9d46f2d4346a6965fc015f68989"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/config.h.in",
+    "source_sha256": "377f43212d1bb5fece516b827b9a9820b991288c2ca4c4f3fac18eda20c52d17",
+    "export_sha256": "377f43212d1bb5fece516b827b9a9820b991288c2ca4c4f3fac18eda20c52d17"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/doc/Doxyfile.in",
+    "source_sha256": "fe565638f6b95c5bf5350ab7426748217811c57c67ce925de70cd21776527cba",
+    "export_sha256": "fe565638f6b95c5bf5350ab7426748217811c57c67ce925de70cd21776527cba"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/doc/Makefile.in",
+    "source_sha256": "798cc838aaf1809ad151b8cd71543be53b66f14eea0fb3e81b62ab5212e9ade3",
+    "export_sha256": "798cc838aaf1809ad151b8cd71543be53b66f14eea0fb3e81b62ab5212e9ade3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/doc/libvorbis/Makefile.in",
+    "source_sha256": "bd090c62334eed6f4e7dd34e445840721f1d1816cc4cefffb6e2504f0233bcd7",
+    "export_sha256": "bd090c62334eed6f4e7dd34e445840721f1d1816cc4cefffb6e2504f0233bcd7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/doc/vorbisenc/Makefile.in",
+    "source_sha256": "fb9d08def6ee339b0f4f1a8ec29f85e8f0b6aa17fbb2bf748aba0698759c6e9b",
+    "export_sha256": "fb9d08def6ee339b0f4f1a8ec29f85e8f0b6aa17fbb2bf748aba0698759c6e9b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/doc/vorbisfile/Makefile.in",
+    "source_sha256": "dfa87837c53741016d6e1ae2cd63011c3ecbf1ebfb9f9834202962b278b0a75d",
+    "export_sha256": "dfa87837c53741016d6e1ae2cd63011c3ecbf1ebfb9f9834202962b278b0a75d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/Makefile.in",
+    "source_sha256": "03307225d3bca00eeef4ef3301b81b4136c1324d1d412be1876fc9b4ef64d2cd",
+    "export_sha256": "03307225d3bca00eeef4ef3301b81b4136c1324d1d412be1876fc9b4ef64d2cd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/chaining_example.c",
+    "source_sha256": "0cf7282e75d27448fe5529c9b66a95e0e027a1244a880b654333e2e81500e9a0",
+    "export_sha256": "0cf7282e75d27448fe5529c9b66a95e0e027a1244a880b654333e2e81500e9a0"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/decoder_example.c",
+    "source_sha256": "3563090c2ae3848acb3644716ec2a5db1da5c4304c0830be9fc9418530984de7",
+    "export_sha256": "3563090c2ae3848acb3644716ec2a5db1da5c4304c0830be9fc9418530984de7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/encoder_example.c",
+    "source_sha256": "8fad3307e454a563bbf446990c710647e07a83d663e4e436a6ff80b10dea8f1f",
+    "export_sha256": "8fad3307e454a563bbf446990c710647e07a83d663e4e436a6ff80b10dea8f1f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/frameview.pl",
+    "source_sha256": "25c284bad4c7e5d437a20611366782513d4d234c0d6f64c026407e9cf1570bbe",
+    "export_sha256": "25c284bad4c7e5d437a20611366782513d4d234c0d6f64c026407e9cf1570bbe"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/seeking_example.c",
+    "source_sha256": "af5a64b6902ae4f2c34c934f9319743188118e7eb332634ecd96eba4bc827a1b",
+    "export_sha256": "af5a64b6902ae4f2c34c934f9319743188118e7eb332634ecd96eba4bc827a1b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/examples/vorbisfile_example.c",
+    "source_sha256": "a5e7e0f721a856415c563ac03754d0c7a1091df1f01e4871488b6e1bf0d6da3b",
+    "export_sha256": "a5e7e0f721a856415c563ac03754d0c7a1091df1f01e4871488b6e1bf0d6da3b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/include/Makefile.in",
+    "source_sha256": "5c06097e23e13554a95305e9c5fd75d50924f01a6acdb0bd726f8563cbd49f43",
+    "export_sha256": "5c06097e23e13554a95305e9c5fd75d50924f01a6acdb0bd726f8563cbd49f43"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/include/vorbis/Makefile.in",
+    "source_sha256": "6f6f0b8ad701fe560ea0fd9feec53cc21eeacf2d16d292ffdf418d7d9de225eb",
+    "export_sha256": "6f6f0b8ad701fe560ea0fd9feec53cc21eeacf2d16d292ffdf418d7d9de225eb"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/include/vorbis/codec.h",
+    "source_sha256": "1d031e3cbae7defe966426e33802450a56388a1323eec1ec629e6d4095c676c5",
+    "export_sha256": "1d031e3cbae7defe966426e33802450a56388a1323eec1ec629e6d4095c676c5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/include/vorbis/vorbisenc.h",
+    "source_sha256": "d2aba0527252dc265ffc40bc9b1955d5ac0dc8d5e16d9376fa366c05fa27dc7f",
+    "export_sha256": "d2aba0527252dc265ffc40bc9b1955d5ac0dc8d5e16d9376fa366c05fa27dc7f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/include/vorbis/vorbisfile.h",
+    "source_sha256": "7d98264e57b0190ef0a2701a0bea5f982e82fc1bedd93cd9408a2fff7790f803",
+    "export_sha256": "7d98264e57b0190ef0a2701a0bea5f982e82fc1bedd93cd9408a2fff7790f803"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/CMakeLists.txt",
+    "source_sha256": "10dcbd29364dafb2aaca916c0b2d4a90105d22fe4fc072ba50cefcdee45c4b6b",
+    "export_sha256": "10dcbd29364dafb2aaca916c0b2d4a90105d22fe4fc072ba50cefcdee45c4b6b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/Makefile.in",
+    "source_sha256": "4b13840535f6791cc7117b5090065898c625deda1dbc38f298fb1814c6d2af67",
+    "export_sha256": "4b13840535f6791cc7117b5090065898c625deda1dbc38f298fb1814c6d2af67"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/analysis.c",
+    "source_sha256": "cf75d75c762f27ee9f50e9be794e47551d86cbdfb00fbce962ba3280a9516e4d",
+    "export_sha256": "cf75d75c762f27ee9f50e9be794e47551d86cbdfb00fbce962ba3280a9516e4d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/backends.h",
+    "source_sha256": "1253a0cf54a10b46591bf1dac1717b3bd76abe89188217cd7fbfaa8f50745df5",
+    "export_sha256": "1253a0cf54a10b46591bf1dac1717b3bd76abe89188217cd7fbfaa8f50745df5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/barkmel.c",
+    "source_sha256": "75486bfdcb6d4360b606c400a11c5d471def82edb2d204258afa5666eaff6afd",
+    "export_sha256": "75486bfdcb6d4360b606c400a11c5d471def82edb2d204258afa5666eaff6afd"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/bitrate.c",
+    "source_sha256": "fd8940a065820c247e0e115b9a10af82c09ed419f8c9a6b88eddaaed221f52b3",
+    "export_sha256": "fd8940a065820c247e0e115b9a10af82c09ed419f8c9a6b88eddaaed221f52b3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/bitrate.h",
+    "source_sha256": "06bd012d67f97a5dc1de135371060a0c879a83b01c69d2cceee4ddc7cbef2676",
+    "export_sha256": "06bd012d67f97a5dc1de135371060a0c879a83b01c69d2cceee4ddc7cbef2676"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/block.c",
+    "source_sha256": "7f65c7031c2b94405d2c1b5f0a73cc19efe9506e95736ba0b38d86bd42170a7e",
+    "export_sha256": "7f65c7031c2b94405d2c1b5f0a73cc19efe9506e95736ba0b38d86bd42170a7e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/Makefile.in",
+    "source_sha256": "0048992f16b87389c1b8ba36bc61447fa4e8df64918e69adc2c903ce0d2ca433",
+    "export_sha256": "0048992f16b87389c1b8ba36bc61447fa4e8df64918e69adc2c903ce0d2ca433"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/coupled/Makefile.in",
+    "source_sha256": "5cb014237d85af938b15d42f4ea504ee109c47e8cf6eb6d68a7b0332057e4f4b",
+    "export_sha256": "5cb014237d85af938b15d42f4ea504ee109c47e8cf6eb6d68a7b0332057e4f4b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/coupled/res_books_51.h",
+    "source_sha256": "9e87f1929f827d6c1987d9056aadee865475f522598b2d7c1f484b43db7abfc2",
+    "export_sha256": "9e87f1929f827d6c1987d9056aadee865475f522598b2d7c1f484b43db7abfc2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/coupled/res_books_stereo.h",
+    "source_sha256": "af0a24656e4726623836f0b8af30aa8f77a80853eee52c5f761fccd2b151a35b",
+    "export_sha256": "af0a24656e4726623836f0b8af30aa8f77a80853eee52c5f761fccd2b151a35b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/floor/Makefile.in",
+    "source_sha256": "2f7aa58ea14e51be127c0b481fafb2c2b569c0761a66473a34acee6d3a652d37",
+    "export_sha256": "2f7aa58ea14e51be127c0b481fafb2c2b569c0761a66473a34acee6d3a652d37"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/floor/floor_books.h",
+    "source_sha256": "5ee30dd6f4dbab7a13e0f2975f54994034769e8061d7d8e1d56ecad6ffcf627b",
+    "export_sha256": "5ee30dd6f4dbab7a13e0f2975f54994034769e8061d7d8e1d56ecad6ffcf627b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/uncoupled/Makefile.in",
+    "source_sha256": "1d2f3d9d867d3d8011601741bdade68f4a3957c7c57be44a4927fb0ff611c2dc",
+    "export_sha256": "1d2f3d9d867d3d8011601741bdade68f4a3957c7c57be44a4927fb0ff611c2dc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/books/uncoupled/res_books_uncoupled.h",
+    "source_sha256": "2a162ca24be180c6988663164e2490d7eeaacffde984852622112223be615e51",
+    "export_sha256": "2a162ca24be180c6988663164e2490d7eeaacffde984852622112223be615e51"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/codebook.c",
+    "source_sha256": "662728ef6190968fd717af62b19578006357090814b15b2f03ddc7a98871b345",
+    "export_sha256": "662728ef6190968fd717af62b19578006357090814b15b2f03ddc7a98871b345"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/codebook.h",
+    "source_sha256": "1a0bf4ebc17645910080155a83bd39b810c7e73703e97c65c5e7ccfdcb89ec55",
+    "export_sha256": "1a0bf4ebc17645910080155a83bd39b810c7e73703e97c65c5e7ccfdcb89ec55"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/codec_internal.h",
+    "source_sha256": "3f32ac0e4e94cb0dde4800b243e1239cda9e4df1d277acf334fb48a648a08f8b",
+    "export_sha256": "3f32ac0e4e94cb0dde4800b243e1239cda9e4df1d277acf334fb48a648a08f8b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/envelope.c",
+    "source_sha256": "ae9f845d39776f7b6072543368a18037f778c56385a5cb6377dac388f44b3b51",
+    "export_sha256": "ae9f845d39776f7b6072543368a18037f778c56385a5cb6377dac388f44b3b51"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/envelope.h",
+    "source_sha256": "4bc533e8455ad005fca72274ce10e8c7cff69251f0641d98a8a71922be0ba0ce",
+    "export_sha256": "4bc533e8455ad005fca72274ce10e8c7cff69251f0641d98a8a71922be0ba0ce"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/floor0.c",
+    "source_sha256": "20185fa3bff19f7c162a113f8fb969f3961079454b3ffd2019e9e555b0bbc61c",
+    "export_sha256": "20185fa3bff19f7c162a113f8fb969f3961079454b3ffd2019e9e555b0bbc61c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/floor1.c",
+    "source_sha256": "fd4f403b56bf5538d1cc33fcf9236bca230553c143273fe17f5846ed928b6a64",
+    "export_sha256": "fd4f403b56bf5538d1cc33fcf9236bca230553c143273fe17f5846ed928b6a64"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/highlevel.h",
+    "source_sha256": "22758888e37c71831d2dca16848f03443ed5b5308247c727a58c83f23294716c",
+    "export_sha256": "22758888e37c71831d2dca16848f03443ed5b5308247c727a58c83f23294716c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/info.c",
+    "source_sha256": "03af6059fe7e50d0b37a0370707139227e6cd4cc74be56473cd22f0300739fca",
+    "export_sha256": "03af6059fe7e50d0b37a0370707139227e6cd4cc74be56473cd22f0300739fca"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lookup.c",
+    "source_sha256": "4b169c62256e13a6575aaf38eb49514d8e7825c0df2429a669768b5a6d6716fa",
+    "export_sha256": "4b169c62256e13a6575aaf38eb49514d8e7825c0df2429a669768b5a6d6716fa"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lookup.h",
+    "source_sha256": "1efc9bdd275e812a7cca384e0880ddc85ea94c4c845bcd41a4fe5a557b32ac86",
+    "export_sha256": "1efc9bdd275e812a7cca384e0880ddc85ea94c4c845bcd41a4fe5a557b32ac86"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lookup_data.h",
+    "source_sha256": "cd14d76eb3380d091bbcdda5bc361e5f2f31803e71e3a2287ac4d1435ed57bd5",
+    "export_sha256": "cd14d76eb3380d091bbcdda5bc361e5f2f31803e71e3a2287ac4d1435ed57bd5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lookups.pl",
+    "source_sha256": "d20442461647a8c64c00d2b6cd09d9bbe32238fd54c0903dad4e3b31cefbd7fa",
+    "export_sha256": "d20442461647a8c64c00d2b6cd09d9bbe32238fd54c0903dad4e3b31cefbd7fa"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lpc.c",
+    "source_sha256": "e782bd2780f354fcb0156855260c082ccdeed76dc1152ba7a6ae45b98520dfeb",
+    "export_sha256": "e782bd2780f354fcb0156855260c082ccdeed76dc1152ba7a6ae45b98520dfeb"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lpc.h",
+    "source_sha256": "90b11956f6fe25980613e1fce79d13a49e1109ad76e87c1f11891940df4f78f5",
+    "export_sha256": "90b11956f6fe25980613e1fce79d13a49e1109ad76e87c1f11891940df4f78f5"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lsp.c",
+    "source_sha256": "cf618a3be06feb94e39eb7a06ad0db4fd8462f8edac93faf4765b28516a9f5ef",
+    "export_sha256": "cf618a3be06feb94e39eb7a06ad0db4fd8462f8edac93faf4765b28516a9f5ef"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/lsp.h",
+    "source_sha256": "588111726561c1caa8a22278eb63b7b4fa84dfbeea14d99a1d9d46b77aacda0c",
+    "export_sha256": "588111726561c1caa8a22278eb63b7b4fa84dfbeea14d99a1d9d46b77aacda0c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/mapping0.c",
+    "source_sha256": "d3f26fa42c4345f36885e93650ee6da07861b37ea816b131e5fafb7a7c6d19e2",
+    "export_sha256": "d3f26fa42c4345f36885e93650ee6da07861b37ea816b131e5fafb7a7c6d19e2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/masking.h",
+    "source_sha256": "627fdc3683edda9800edffe0360807d782c1236ba4ad5d05f013517c104b9147",
+    "export_sha256": "627fdc3683edda9800edffe0360807d782c1236ba4ad5d05f013517c104b9147"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/mdct.c",
+    "source_sha256": "e32b379d7a3d9253524abae3c41c5ac2486bf166cf65996efc4e68db1b164993",
+    "export_sha256": "e32b379d7a3d9253524abae3c41c5ac2486bf166cf65996efc4e68db1b164993"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/mdct.h",
+    "source_sha256": "f8ac37e630cd3c0b8790d4de79134e1015dff3a9136beab7835ff8b2e489fe0f",
+    "export_sha256": "f8ac37e630cd3c0b8790d4de79134e1015dff3a9136beab7835ff8b2e489fe0f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/misc.h",
+    "source_sha256": "f83ebd3e0327e6b12cfe11239826691a9fad3f4870b7f8444d7ba54ace289e4a",
+    "export_sha256": "f83ebd3e0327e6b12cfe11239826691a9fad3f4870b7f8444d7ba54ace289e4a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/Makefile.in",
+    "source_sha256": "3dcc83a11ffc0ee1c559d8b15d7d798df107aec8bcb91d0fdda649922ef3ad8e",
+    "export_sha256": "3dcc83a11ffc0ee1c559d8b15d7d798df107aec8bcb91d0fdda649922ef3ad8e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/floor_all.h",
+    "source_sha256": "eee5e966bb08c94d03590a9617573ef55fde625a7f38bbac3badcd1dfea7e7a6",
+    "export_sha256": "eee5e966bb08c94d03590a9617573ef55fde625a7f38bbac3badcd1dfea7e7a6"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/psych_11.h",
+    "source_sha256": "f07afd1f4c7e3eb3bdacaa17eb7fa4f0284b4b7d566f5c4ad6ac6192c4b95c6c",
+    "export_sha256": "f07afd1f4c7e3eb3bdacaa17eb7fa4f0284b4b7d566f5c4ad6ac6192c4b95c6c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/psych_16.h",
+    "source_sha256": "7a19a41238b98b3bde37383028e9de9814236cb3ea32c762b87a9712a1c17902",
+    "export_sha256": "7a19a41238b98b3bde37383028e9de9814236cb3ea32c762b87a9712a1c17902"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/psych_44.h",
+    "source_sha256": "89b746cc218d5968534781353a68aa79fe600c70e075133ce8db6a2d1adfa247",
+    "export_sha256": "89b746cc218d5968534781353a68aa79fe600c70e075133ce8db6a2d1adfa247"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/psych_8.h",
+    "source_sha256": "038692e77d971e0e9160e7793e00b5720a884a4f814a0fc54f1ea5fb5fee0191",
+    "export_sha256": "038692e77d971e0e9160e7793e00b5720a884a4f814a0fc54f1ea5fb5fee0191"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/residue_16.h",
+    "source_sha256": "eb845bcd40b90fd9352c0e4368f3d9be0bf724436d7662f801c700c3daf78677",
+    "export_sha256": "eb845bcd40b90fd9352c0e4368f3d9be0bf724436d7662f801c700c3daf78677"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/residue_44.h",
+    "source_sha256": "682493552e7e9ab57a23a7da6e9a9cc93f0fc1c9fae14113da5017b9e4aab894",
+    "export_sha256": "682493552e7e9ab57a23a7da6e9a9cc93f0fc1c9fae14113da5017b9e4aab894"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/residue_44p51.h",
+    "source_sha256": "264449b1d7011383f25621900b1265aee68c3b08363d02c9ac4c871f65a85445",
+    "export_sha256": "264449b1d7011383f25621900b1265aee68c3b08363d02c9ac4c871f65a85445"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/residue_44u.h",
+    "source_sha256": "9333818e94293a6c4637900c8c61924046ec3f127f64620a301462448347c705",
+    "export_sha256": "9333818e94293a6c4637900c8c61924046ec3f127f64620a301462448347c705"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/residue_8.h",
+    "source_sha256": "8d9426f1a2e9875aa4415e017ee6dfd89facb74d8fc11ea2ace2303914ca1463",
+    "export_sha256": "8d9426f1a2e9875aa4415e017ee6dfd89facb74d8fc11ea2ace2303914ca1463"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_11.h",
+    "source_sha256": "e0db00caa52b067fc00bfb481520e40639b692630e12d4ad7056e63d3c9f8cf1",
+    "export_sha256": "e0db00caa52b067fc00bfb481520e40639b692630e12d4ad7056e63d3c9f8cf1"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_16.h",
+    "source_sha256": "097c0ee4897e83603d82c9502ae2d370b697d32036029b0129a8d0ae7dc5ecb4",
+    "export_sha256": "097c0ee4897e83603d82c9502ae2d370b697d32036029b0129a8d0ae7dc5ecb4"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_22.h",
+    "source_sha256": "1390300520d3fd2f8c2c982b42d99c6437a49c790ec7bb103bd4ff12fd61cc43",
+    "export_sha256": "1390300520d3fd2f8c2c982b42d99c6437a49c790ec7bb103bd4ff12fd61cc43"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_32.h",
+    "source_sha256": "a51d90d39b24dc979ea13e55162b0d3cf9bb02449b40902ec3c13edc3db04a97",
+    "export_sha256": "a51d90d39b24dc979ea13e55162b0d3cf9bb02449b40902ec3c13edc3db04a97"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_44.h",
+    "source_sha256": "ee4d6feae20e853e866d614803f8bd36f373e852f9802c5d9526ce2f102a73c9",
+    "export_sha256": "ee4d6feae20e853e866d614803f8bd36f373e852f9802c5d9526ce2f102a73c9"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_44p51.h",
+    "source_sha256": "3475d4f02e159abcab215a255d9522ef6df3a8fcd38eac9384972a71028583b9",
+    "export_sha256": "3475d4f02e159abcab215a255d9522ef6df3a8fcd38eac9384972a71028583b9"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_44u.h",
+    "source_sha256": "105188c75026efe6f7cdac5d47065334cce856f5c5ca1f5a0a3560a4415176ae",
+    "export_sha256": "105188c75026efe6f7cdac5d47065334cce856f5c5ca1f5a0a3560a4415176ae"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_8.h",
+    "source_sha256": "e90461d17349d6e7e598868ef263f543fdb2974ca120460fda166ff7d0dff0d7",
+    "export_sha256": "e90461d17349d6e7e598868ef263f543fdb2974ca120460fda166ff7d0dff0d7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/modes/setup_X.h",
+    "source_sha256": "8e34688933fc073c08590eff72d838a4af7c8748dd5c50270a18af2a67e33e32",
+    "export_sha256": "8e34688933fc073c08590eff72d838a4af7c8748dd5c50270a18af2a67e33e32"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/os.h",
+    "source_sha256": "b9e31c7a0f46d43f6788670fd63f8f3db1584a8915f696e664ec8cf0c8fe81be",
+    "export_sha256": "b9e31c7a0f46d43f6788670fd63f8f3db1584a8915f696e664ec8cf0c8fe81be"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/psy.c",
+    "source_sha256": "e8ccec1fba7d00961d5c67fec30b488c912f0ad7842ec7b1aeab987b97744b6e",
+    "export_sha256": "e8ccec1fba7d00961d5c67fec30b488c912f0ad7842ec7b1aeab987b97744b6e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/psy.h",
+    "source_sha256": "99d1f493b63185d702868d8f6616ab69bb546ffb61afb3f47a0f637c3ff5b391",
+    "export_sha256": "99d1f493b63185d702868d8f6616ab69bb546ffb61afb3f47a0f637c3ff5b391"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/psytune.c",
+    "source_sha256": "dc7a55cabd7ee6431f723f3c5923930a944562cb56aafba8a699cd22c420fb9d",
+    "export_sha256": "dc7a55cabd7ee6431f723f3c5923930a944562cb56aafba8a699cd22c420fb9d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/registry.c",
+    "source_sha256": "4259a70a4de23ab48a0af4ff08e0f68102052c6c7d3535c06bd7d7e2fdb82a65",
+    "export_sha256": "4259a70a4de23ab48a0af4ff08e0f68102052c6c7d3535c06bd7d7e2fdb82a65"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/registry.h",
+    "source_sha256": "29a25a4e34b3d41458b7a7e1757da9c63cea24322c39616b7fe16b3bf51ab55a",
+    "export_sha256": "29a25a4e34b3d41458b7a7e1757da9c63cea24322c39616b7fe16b3bf51ab55a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/res0.c",
+    "source_sha256": "0d3daf9327dbe14460d9b11df1ea0d9de709e3326d70b607d65720323d0caf62",
+    "export_sha256": "0d3daf9327dbe14460d9b11df1ea0d9de709e3326d70b607d65720323d0caf62"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/scales.h",
+    "source_sha256": "455637c2955912086613c0acf0451091dd22707bf1560ac9f964b975998fb545",
+    "export_sha256": "455637c2955912086613c0acf0451091dd22707bf1560ac9f964b975998fb545"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/sharedbook.c",
+    "source_sha256": "a883767bf16552f5cf8686b58b86e55819dcb63487c5307fee5d45820b836a40",
+    "export_sha256": "a883767bf16552f5cf8686b58b86e55819dcb63487c5307fee5d45820b836a40"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/smallft.c",
+    "source_sha256": "21b4cd38bc6d50991f4abca4d2619fe1fa27ee74a22bd935804f4cd62b77472a",
+    "export_sha256": "21b4cd38bc6d50991f4abca4d2619fe1fa27ee74a22bd935804f4cd62b77472a"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/smallft.h",
+    "source_sha256": "6df874852a7247f181e9a8e7ead541a40893cc50c0a17f1f3e799db25c5a9e61",
+    "export_sha256": "6df874852a7247f181e9a8e7ead541a40893cc50c0a17f1f3e799db25c5a9e61"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/synthesis.c",
+    "source_sha256": "d5f92aaed1e7b59f3c01e0405813009cda29a61a0e6155d60980907d93c1eeb3",
+    "export_sha256": "d5f92aaed1e7b59f3c01e0405813009cda29a61a0e6155d60980907d93c1eeb3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/tone.c",
+    "source_sha256": "07baf17ef59384c2831abfa6b46fb37ffe18fe11337cb64a152f5c637e53a842",
+    "export_sha256": "07baf17ef59384c2831abfa6b46fb37ffe18fe11337cb64a152f5c637e53a842"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/vorbisenc.c",
+    "source_sha256": "0c123e6c1ecf7fd5729b570db7ff061b2bfeff46815bd93f96ac49c2df79a45d",
+    "export_sha256": "0c123e6c1ecf7fd5729b570db7ff061b2bfeff46815bd93f96ac49c2df79a45d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/vorbisfile.c",
+    "source_sha256": "557752159e4c96e4ca339d28a4454c9d7edbf6b2bca6cbe4e8a5f8c44ef9196f",
+    "export_sha256": "557752159e4c96e4ca339d28a4454c9d7edbf6b2bca6cbe4e8a5f8c44ef9196f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/window.c",
+    "source_sha256": "bea202730509aa12bc5f0da703be1a04a7e7dd04b2ee7a2b3a6f8b133edaacbc",
+    "export_sha256": "bea202730509aa12bc5f0da703be1a04a7e7dd04b2ee7a2b3a6f8b133edaacbc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/lib/window.h",
+    "source_sha256": "9bb736d228deae67699012cc38f81d379e0b077432f162f2dcd1087f7669dc98",
+    "export_sha256": "9bb736d228deae67699012cc38f81d379e0b077432f162f2dcd1087f7669dc98"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/libvorbis.spec.in",
+    "source_sha256": "e26e72eb53c16ec911274c7cd582c911b0572d64e1574c3c4c6ec9c1b2cf656b",
+    "export_sha256": "e26e72eb53c16ec911274c7cd582c911b0572d64e1574c3c4c6ec9c1b2cf656b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/m4/Makefile.in",
+    "source_sha256": "2ab56204517f0ff45ea7d01acf61a264cffec3178481a5565d9c2590310f40a7",
+    "export_sha256": "2ab56204517f0ff45ea7d01acf61a264cffec3178481a5565d9c2590310f40a7"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/symbian/config.h",
+    "source_sha256": "7eba257b9e79c832f4bcae5a03222fdc6391ba3e41170c00d0c31470352010a3",
+    "export_sha256": "7eba257b9e79c832f4bcae5a03222fdc6391ba3e41170c00d0c31470352010a3"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/test/Makefile.in",
+    "source_sha256": "dd9b5ad8d929ae945ec648241581ee4b50a5f8f689521067eeb5d3a0564158d2",
+    "export_sha256": "dd9b5ad8d929ae945ec648241581ee4b50a5f8f689521067eeb5d3a0564158d2"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/test/test.c",
+    "source_sha256": "900545d6a99625958e3997354a264d25b93d275fb8a2ad8f969f596a6de34792",
+    "export_sha256": "900545d6a99625958e3997354a264d25b93d275fb8a2ad8f969f596a6de34792"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/test/util.c",
+    "source_sha256": "a8914b784d78dd8f8fa8eee49040b510ba471587276ec00ca653a0134829b98c",
+    "export_sha256": "a8914b784d78dd8f8fa8eee49040b510ba471587276ec00ca653a0134829b98c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/test/util.h",
+    "source_sha256": "bd6a6d3aaec6e1a0d428a128a8799c1e2b34a3d7cffeb39f46be66704f50d272",
+    "export_sha256": "bd6a6d3aaec6e1a0d428a128a8799c1e2b34a3d7cffeb39f46be66704f50d272"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/test/write_read.c",
+    "source_sha256": "b7551c8235c5fe016da2483a2ad735495d60a958d3299283cde6860876925b22",
+    "export_sha256": "b7551c8235c5fe016da2483a2ad735495d60a958d3299283cde6860876925b22"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/test/write_read.h",
+    "source_sha256": "fc94433d572d93f80804e9417ee75ff9a98232c715be7f5029e848577746febc",
+    "export_sha256": "fc94433d572d93f80804e9417ee75ff9a98232c715be7f5029e848577746febc"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vorbis-uninstalled.pc.in",
+    "source_sha256": "4cfdc2d7e4fab380e6ad7c95ac98d88238fde7f33a73ae0efe3a906f0b388efe",
+    "export_sha256": "4cfdc2d7e4fab380e6ad7c95ac98d88238fde7f33a73ae0efe3a906f0b388efe"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vorbis.pc.in",
+    "source_sha256": "d944e22d97a998ff19732da122590e77aef4dcae5214c61a5a5a73f0f593be10",
+    "export_sha256": "d944e22d97a998ff19732da122590e77aef4dcae5214c61a5a5a73f0f593be10"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vorbisenc-uninstalled.pc.in",
+    "source_sha256": "7527f0fc0b610d2b25cdf5fdfb2be9b86d6f50aef5e616be7a1582d6f9d57c38",
+    "export_sha256": "7527f0fc0b610d2b25cdf5fdfb2be9b86d6f50aef5e616be7a1582d6f9d57c38"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vorbisenc.pc.in",
+    "source_sha256": "c7618177398f1932bf72ff201f9254f0f9282d10bd4d0728f24c2079bc8f59f6",
+    "export_sha256": "c7618177398f1932bf72ff201f9254f0f9282d10bd4d0728f24c2079bc8f59f6"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vorbisfile-uninstalled.pc.in",
+    "source_sha256": "680e45eeba0524daf4161326bc2142e9604ff8d20442e7ad9b68a397aec80dfa",
+    "export_sha256": "680e45eeba0524daf4161326bc2142e9604ff8d20442e7ad9b68a397aec80dfa"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vorbisfile.pc.in",
+    "source_sha256": "6b87a037371e58801d91c3dd5109d49ba14a6a2cc8e7fae2880d35c76820a21b",
+    "export_sha256": "6b87a037371e58801d91c3dd5109d49ba14a6a2cc8e7fae2880d35c76820a21b"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/Makefile.in",
+    "source_sha256": "77d04584cde6250b8a3c6cc286c6c5c8f429fffd4469795d33523842cd2bca3d",
+    "export_sha256": "77d04584cde6250b8a3c6cc286c6c5c8f429fffd4469795d33523842cd2bca3d"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/bookutil.c",
+    "source_sha256": "7416c2978c86b2d22b03f694de27a46566167c58264ecc17eba796baa7fde136",
+    "export_sha256": "7416c2978c86b2d22b03f694de27a46566167c58264ecc17eba796baa7fde136"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/bookutil.h",
+    "source_sha256": "9fe57d728d8b7f61a9b8672c6b6f9eaa6e273c94c9d6e40d4681f208b2170daf",
+    "export_sha256": "9fe57d728d8b7f61a9b8672c6b6f9eaa6e273c94c9d6e40d4681f208b2170daf"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/distribution.c",
+    "source_sha256": "48757d8a970b2f540ff848d9a6c44707c4057e8c958864abf1265d14faacd614",
+    "export_sha256": "48757d8a970b2f540ff848d9a6c44707c4057e8c958864abf1265d14faacd614"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/huffbuild.c",
+    "source_sha256": "0c335ff4b4366ae8c2b2b41f34efd3d64e2951015303057a308faad3bce87f88",
+    "export_sha256": "0c335ff4b4366ae8c2b2b41f34efd3d64e2951015303057a308faad3bce87f88"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/latticebuild.c",
+    "source_sha256": "34c499f9a901f1bd5570addfa9eb2f66d78678ba8911ace6fe2a9c832a364236",
+    "export_sha256": "34c499f9a901f1bd5570addfa9eb2f66d78678ba8911ace6fe2a9c832a364236"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/latticetune.c",
+    "source_sha256": "b543bae946d6d85a42ac7f085b3d39181dc0c1e8f745b76921713bdb687b96ca",
+    "export_sha256": "b543bae946d6d85a42ac7f085b3d39181dc0c1e8f745b76921713bdb687b96ca"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/localcodebook.h",
+    "source_sha256": "de02f2046bcca6191a7b9fdfd1825dfe5fa987075ff613589220411c97662c1c",
+    "export_sha256": "de02f2046bcca6191a7b9fdfd1825dfe5fa987075ff613589220411c97662c1c"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/make_floor_books.pl",
+    "source_sha256": "ab96a055f81539a7521cbe3709ae5c2aca197c6c89e0a790d53680e658a3b2e9",
+    "export_sha256": "ab96a055f81539a7521cbe3709ae5c2aca197c6c89e0a790d53680e658a3b2e9"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/make_residue_books.pl",
+    "source_sha256": "9b2ff20d3354ace4b63036449e3206447691376c17ccc69c31f6eb9358860453",
+    "export_sha256": "9b2ff20d3354ace4b63036449e3206447691376c17ccc69c31f6eb9358860453"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/metrics.c",
+    "source_sha256": "27935a23aafabcaa11815cf19e12fb7ae36b49ed50f243b5e1726feac77bba5e",
+    "export_sha256": "27935a23aafabcaa11815cf19e12fb7ae36b49ed50f243b5e1726feac77bba5e"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/vqgen.c",
+    "source_sha256": "962b16e6fddb1c60c8bdc4380a760b5c91b50056643c4f157de7aca3f555203f",
+    "export_sha256": "962b16e6fddb1c60c8bdc4380a760b5c91b50056643c4f157de7aca3f555203f"
+  },
+  {
+    "path": "source/trunk/vita/third_party/vorbis/vq/vqgen.h",
+    "source_sha256": "1a81c311cac154543a02f11707a98cc52139c490e040167e5b65d67617b59428",
+    "export_sha256": "1a81c311cac154543a02f11707a98cc52139c490e040167e5b65d67617b59428"
   },
   {
     "path": "source/trunk/vita/xrCore/CMakeLists.txt",
@@ -371,13 +1981,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/CMakeLists.txt",
-    "source_sha256": "19e2abbe9ab182dce8b823380176711ee0036c58eadcb079ee990a2692414a2a",
-    "export_sha256": "0fb7d2e9b271ff31ffebb6e160f78fd907fc54632e1eb36d9f65ba771b455344"
+    "source_sha256": "3809d3061472505aae25a79e4bdac5f3eed4f1122d7b120c0be192d6bfa549ea",
+    "export_sha256": "dd594c017a6b26acf049dece579ec42763bb0e83ec871fb2e6243c559f5176aa"
   },
   {
     "path": "source/trunk/vita/xrGame/main.cpp",
-    "source_sha256": "fe81c5b5666f4ed87e19ef12e5f4d5c1de15d75ef4153c5fe27e8da02a7ecf52",
-    "export_sha256": "fe81c5b5666f4ed87e19ef12e5f4d5c1de15d75ef4153c5fe27e8da02a7ecf52"
+    "source_sha256": "1fe022039b9189764ae12e6241e504f11f3afebd497f3b6e0d3773fed91adec9",
+    "export_sha256": "1fe022039b9189764ae12e6241e504f11f3afebd497f3b6e0d3773fed91adec9"
   },
   {
     "path": "source/trunk/vita/xrGame/sce_sys/livearea/contents/template.xml",
@@ -406,8 +2016,8 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_campaign_dialogue.h",
-    "source_sha256": "d6461d84b71aeb4aae86c09efa6f458e7554160bc99ab8eec1a00498ea4ee8b0",
-    "export_sha256": "d6461d84b71aeb4aae86c09efa6f458e7554160bc99ab8eec1a00498ea4ee8b0"
+    "source_sha256": "a03741bf92aa706f50811e3b0e3a34bc7e313671f864210ec9e0859832dd3b04",
+    "export_sha256": "a03741bf92aa706f50811e3b0e3a34bc7e313671f864210ec9e0859832dd3b04"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_cform_ground.cpp",
@@ -420,6 +2030,26 @@
     "export_sha256": "6d4ce0e4ba5b377fc4a702a213ce9e5909c24d1eeb0c71bcf744b1d99b11ee3b"
   },
   {
+    "path": "source/trunk/vita/xrGame/vita_cinematic_queue.h",
+    "source_sha256": "2b4f52f23c53603f82f85f624a4b97c7da00820bedb80783f6a4dc4c78ecfb66",
+    "export_sha256": "2b4f52f23c53603f82f85f624a4b97c7da00820bedb80783f6a4dc4c78ecfb66"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_cinematic_state.h",
+    "source_sha256": "0274295da38347349a6ad3a263bce2d1e4f1522e117ba80f21a11a469d8c1c9f",
+    "export_sha256": "0274295da38347349a6ad3a263bce2d1e4f1522e117ba80f21a11a469d8c1c9f"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_cinematics.cpp",
+    "source_sha256": "5e3564e1a296558bc262e9b18bbaaf8257e1f8a269ae262fd96d50d4df0d1fe7",
+    "export_sha256": "5e3564e1a296558bc262e9b18bbaaf8257e1f8a269ae262fd96d50d4df0d1fe7"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_cinematics.h",
+    "source_sha256": "a0c41a2e1145cf740d3cc5ed433bb505de1cad6f1f9fc58a5dc8eeedae741fa7",
+    "export_sha256": "a0c41a2e1145cf740d3cc5ed433bb505de1cad6f1f9fc58a5dc8eeedae741fa7"
+  },
+  {
     "path": "source/trunk/vita/xrGame/vita_game_audio.cpp",
     "source_sha256": "08fefdf409a4b1d995c6428c31beae604389f1e85c94ad0701722fd5bc4dbf5b",
     "export_sha256": "08fefdf409a4b1d995c6428c31beae604389f1e85c94ad0701722fd5bc4dbf5b"
@@ -428,6 +2058,11 @@
     "path": "source/trunk/vita/xrGame/vita_game_audio.h",
     "source_sha256": "928ed2bb532d4d402c13cb190f2e6abdca0219a2062dc5c200a9fc41f16dadf7",
     "export_sha256": "928ed2bb532d4d402c13cb190f2e6abdca0219a2062dc5c200a9fc41f16dadf7"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_garbage_population.h",
+    "source_sha256": "5dc377edf90e0a14725022abfa7a9e479716092bf79e6659bc871af5618e05bf",
+    "export_sha256": "5dc377edf90e0a14725022abfa7a9e479716092bf79e6659bc871af5618e05bf"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_garbage_road.h",
@@ -446,13 +2081,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_hud.cpp",
-    "source_sha256": "3a2409dbf5039a7351b5538d99a104e313f6355d73b847ebfdb06bfaf4f58ea3",
-    "export_sha256": "3a2409dbf5039a7351b5538d99a104e313f6355d73b847ebfdb06bfaf4f58ea3"
+    "source_sha256": "df63ed1cf758f9010e2e23bc88027ab8ea2c8d4bdac618853a5a5c555c43f339",
+    "export_sha256": "df63ed1cf758f9010e2e23bc88027ab8ea2c8d4bdac618853a5a5c555c43f339"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_hud.h",
-    "source_sha256": "97c004a6b426d7f3c521ee111b3cc71d53eb214f7b102142fed6c6736c649bab",
-    "export_sha256": "97c004a6b426d7f3c521ee111b3cc71d53eb214f7b102142fed6c6736c649bab"
+    "source_sha256": "89076279461f098c56dbf28c9385d1789811fc0e96319e0fb3be1089b309b95f",
+    "export_sha256": "89076279461f098c56dbf28c9385d1789811fc0e96319e0fb3be1089b309b95f"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_hud_layout.h",
@@ -475,6 +2110,11 @@
     "export_sha256": "acd3fe28ed1347ef1250ec4f6348caf13013bfa451a5bfdb5b15f753357db43f"
   },
   {
+    "path": "source/trunk/vita/xrGame/vita_ladder_motion.h",
+    "source_sha256": "f9055c04bf0fe6f6a4e92cc6399bf50ea8a0531baef0a008ded1d06834d7af04",
+    "export_sha256": "f9055c04bf0fe6f6a4e92cc6399bf50ea8a0531baef0a008ded1d06834d7af04"
+  },
+  {
     "path": "source/trunk/vita/xrGame/vita_loading_screen.h",
     "source_sha256": "cb5ab23ed1752f16346d9797d0efadfd6d893f0eb534bd12aeb66ac861bcbb73",
     "export_sha256": "cb5ab23ed1752f16346d9797d0efadfd6d893f0eb534bd12aeb66ac861bcbb73"
@@ -486,8 +2126,8 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_loot_trade.h",
-    "source_sha256": "721b6ac61a9331a39d8d72ec23e14c41c027ef941b66e1e7e8bfa6854d10efca",
-    "export_sha256": "721b6ac61a9331a39d8d72ec23e14c41c027ef941b66e1e7e8bfa6854d10efca"
+    "source_sha256": "33d86bfab6f3ec60f8df3720545b8f41f4e181b34d31ad6b6a5afadf66739b70",
+    "export_sha256": "33d86bfab6f3ec60f8df3720545b8f41f4e181b34d31ad6b6a5afadf66739b70"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_main_menu.h",
@@ -496,13 +2136,38 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_npc_battle.h",
-    "source_sha256": "3d7e6897a4565631f9f68baa0da7866da08b03968eeda8eb3614e04de94e0105",
-    "export_sha256": "3d7e6897a4565631f9f68baa0da7866da08b03968eeda8eb3614e04de94e0105"
+    "source_sha256": "b8589a53be3a6474b38cd1614e6ad5acbf7e3350aebc690335b08000d14508a1",
+    "export_sha256": "b8589a53be3a6474b38cd1614e6ad5acbf7e3350aebc690335b08000d14508a1"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_ogg_decoder.cpp",
+    "source_sha256": "4e950ee2b91c74d0f172acb8d81743a35aef1476da28e1da98c3d620629a0b17",
+    "export_sha256": "4e950ee2b91c74d0f172acb8d81743a35aef1476da28e1da98c3d620629a0b17"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_ogg_decoder.h",
+    "source_sha256": "794f97438a389194d18a4293786ae23ef63239e34317b711e266b58ef29ea926",
+    "export_sha256": "794f97438a389194d18a4293786ae23ef63239e34317b711e266b58ef29ea926"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_options.h",
     "source_sha256": "9ffa64907aa9d2b414494d4b971a292b28b88e041a443ffb9718c5702b2722a6",
     "export_sha256": "9ffa64907aa9d2b414494d4b971a292b28b88e041a443ffb9718c5702b2722a6"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_pda.h",
+    "source_sha256": "8e515921009358e5e3b7e82d5fe76e57d80797dcd1659c5ff8169e7cc0905012",
+    "export_sha256": "8e515921009358e5e3b7e82d5fe76e57d80797dcd1659c5ff8169e7cc0905012"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_pda_marker.h",
+    "source_sha256": "eb0ba8edd6fb80427e9229b4d49411d500740461836304e3a5f4df6b511061a8",
+    "export_sha256": "eb0ba8edd6fb80427e9229b4d49411d500740461836304e3a5f4df6b511061a8"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_pda_ui.h",
+    "source_sha256": "72a2ae2447550fd2e41fda00df04b4240abd63482ac11507b865c6b95811ae1a",
+    "export_sha256": "72a2ae2447550fd2e41fda00df04b4240abd63482ac11507b865c6b95811ae1a"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_player_jump.h",
@@ -526,13 +2191,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_save.cpp",
-    "source_sha256": "64aad2867516d1e5f946095bc595f9d653175edb842c9b4004749ffd660d935b",
-    "export_sha256": "64aad2867516d1e5f946095bc595f9d653175edb842c9b4004749ffd660d935b"
+    "source_sha256": "31ded92f1488774e61a839fab7945f4ace81a8b4282d3c187e2894079923c9f5",
+    "export_sha256": "31ded92f1488774e61a839fab7945f4ace81a8b4282d3c187e2894079923c9f5"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_save.h",
-    "source_sha256": "9e6359b4d617923f53ee0bd39709143180eb844efc016b23f2a7685d3a10bf09",
-    "export_sha256": "9e6359b4d617923f53ee0bd39709143180eb844efc016b23f2a7685d3a10bf09"
+    "source_sha256": "d370f60051ac106a51455a9f305e059539cc8098887ff13f6ea665dcb22e8fbe",
+    "export_sha256": "d370f60051ac106a51455a9f305e059539cc8098887ff13f6ea665dcb22e8fbe"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_save_ui.h",
@@ -551,28 +2216,28 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_texture_policy.h",
-    "source_sha256": "faa901084f5bd2497435d7458215505d10d0e761098c0584f727d5ae4de42a2e",
-    "export_sha256": "faa901084f5bd2497435d7458215505d10d0e761098c0584f727d5ae4de42a2e"
+    "source_sha256": "74341b17d5800c18ad409e7948753e8f514ea6f0cfe668e702faddb6404bc583",
+    "export_sha256": "74341b17d5800c18ad409e7948753e8f514ea6f0cfe668e702faddb6404bc583"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_model.cpp",
-    "source_sha256": "8915a154b1e6bae0adf5d4d3a010b02db1477e390acdab52f2831dc800309e16",
-    "export_sha256": "8915a154b1e6bae0adf5d4d3a010b02db1477e390acdab52f2831dc800309e16"
+    "source_sha256": "125d5274f9258035f8a972969213144aba540f185c0251cf4375a8b3d35c1fe4",
+    "export_sha256": "125d5274f9258035f8a972969213144aba540f185c0251cf4375a8b3d35c1fe4"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_model.h",
-    "source_sha256": "ad8aa8042a0238031e8f3eb7f53c4f669cc5f8d1b3ef5b635e1d099318502929",
-    "export_sha256": "ad8aa8042a0238031e8f3eb7f53c4f669cc5f8d1b3ef5b635e1d099318502929"
+    "source_sha256": "2bc2aaa177f7c8c3bf59be8326977bbdb134996deb799de688be67ad60d7be3e",
+    "export_sha256": "2bc2aaa177f7c8c3bf59be8326977bbdb134996deb799de688be67ad60d7be3e"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_ui.cpp",
-    "source_sha256": "2c37f51ac40e876166291d3139fc56c517c1d5b9d6fffc414e1701cbf180c871",
-    "export_sha256": "2c37f51ac40e876166291d3139fc56c517c1d5b9d6fffc414e1701cbf180c871"
+    "source_sha256": "d961135191b15261d68dda5a81698942a1199eb6d1f9c670f860a7856ce9da77",
+    "export_sha256": "d961135191b15261d68dda5a81698942a1199eb6d1f9c670f860a7856ce9da77"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_ui.h",
-    "source_sha256": "01bdc0bc6b861d1d1f01540f63c0d359974098ebbabd9023ea76759ce96c22a5",
-    "export_sha256": "01bdc0bc6b861d1d1f01540f63c0d359974098ebbabd9023ea76759ce96c22a5"
+    "source_sha256": "b15dd0e8822bff9e98d98cba4d893b4fe389621f9c719d36f7581333a3c8de93",
+    "export_sha256": "b15dd0e8822bff9e98d98cba4d893b4fe389621f9c719d36f7581333a3c8de93"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_ui_canvas.h",
@@ -581,8 +2246,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_ui_page_cache.h",
-    "source_sha256": "c7c48c3fb8e74ef7ee74885ffcfc03faee7902c775818e1ac692bcbde9793e32",
-    "export_sha256": "c7c48c3fb8e74ef7ee74885ffcfc03faee7902c775818e1ac692bcbde9793e32"
+    "source_sha256": "6a3d6e802b659d5278a22842cf398cb2730d37a7373ab499abe04ebc2ef4772f",
+    "export_sha256": "6a3d6e802b659d5278a22842cf398cb2730d37a7373ab499abe04ebc2ef4772f"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_weapon_motion.h",
+    "source_sha256": "99f560fdba84ab02c58c9ceed744de49d3663326ddcf5be091d6f6c4e5ca30b4",
+    "export_sha256": "99f560fdba84ab02c58c9ceed744de49d3663326ddcf5be091d6f6c4e5ca30b4"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_zone_confirmation.h",
@@ -596,13 +2266,13 @@
   },
   {
     "path": "source/trunk/vita/xrRender/vita_gl_debug_renderer.cpp",
-    "source_sha256": "ebcf278fa22e9fe2c632b9ad307d3d3f9b8b76b1247e0bcce44026535b463383",
-    "export_sha256": "ebcf278fa22e9fe2c632b9ad307d3d3f9b8b76b1247e0bcce44026535b463383"
+    "source_sha256": "b531bd1f36c8009f6a7a4b0f46ed25fdcc90e670e537e6c5287ca84be47b6c4a",
+    "export_sha256": "b531bd1f36c8009f6a7a4b0f46ed25fdcc90e670e537e6c5287ca84be47b6c4a"
   },
   {
     "path": "source/trunk/vita/xrRender/vita_gl_debug_renderer.h",
-    "source_sha256": "00dee75ca525ca1d3514f46d9392bf437a9f0f856a36d4cf8ced4752fb8699d0",
-    "export_sha256": "00dee75ca525ca1d3514f46d9392bf437a9f0f856a36d4cf8ced4752fb8699d0"
+    "source_sha256": "ce8f9b85ec334868b9d0131c3e1801a2ba217115852a8a91819dbdc06e555103",
+    "export_sha256": "ce8f9b85ec334868b9d0131c3e1801a2ba217115852a8a91819dbdc06e555103"
   },
   {
     "path": "source/trunk/vita/xrRender/vita_gl_device.cpp",
@@ -1206,13 +2876,13 @@
   },
   {
     "path": "source/trunk/xrCore/stream_reader.cpp",
-    "source_sha256": "e3c31c30dd96d9bff076066c10a4d735e83f30bc9b773e5dd43a4d52663c4655",
-    "export_sha256": "e3c31c30dd96d9bff076066c10a4d735e83f30bc9b773e5dd43a4d52663c4655"
+    "source_sha256": "772059b9bc4b319735f8f3e003152136e80f7de756503f91bee47cc860e46ad3",
+    "export_sha256": "772059b9bc4b319735f8f3e003152136e80f7de756503f91bee47cc860e46ad3"
   },
   {
     "path": "source/trunk/xrCore/stream_reader.h",
-    "source_sha256": "87f6b2233fcc45a1fe5bd78eebe13c41b483e7e13f41e605dcd662e1b33cb469",
-    "export_sha256": "87f6b2233fcc45a1fe5bd78eebe13c41b483e7e13f41e605dcd662e1b33cb469"
+    "source_sha256": "ee99817752e03b8bdd1def79c93530cb364d747baa3c2f93c75d08a098db465e",
+    "export_sha256": "ee99817752e03b8bdd1def79c93530cb364d747baa3c2f93c75d08a098db465e"
   },
   {
     "path": "source/trunk/xrCore/stream_reader_inline.h",

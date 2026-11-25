@@ -50,6 +50,10 @@ public:
     void draw_zone_confirmation(unsigned destination)const;
     void draw_stash_prompt(unsigned action)const;
     VitaGLTexture campaign_face,road_face;
+    std::array<VitaGLTexture,2> population_faces;
+    int campaign_population=-1;
+    bool prepare_population_names();
+    void draw_population_target(unsigned name)const;
     bool campaign_road=false,campaign_information=false;
 
     bool show_prompts=false;
@@ -64,10 +68,12 @@ private:
 	VitaUiCanvas m_canvas;
     mutable bool m_campaign_active=false;
     std::array<GLuint,vita_zone_exits.size()> m_zone_prompts{};
-    std::array<GLuint,3> m_stash_prompts{};
+    std::array<GLuint,4> m_stash_prompts{};
     GLuint m_zone_locked=0,m_zone_white=0,m_zone_title=0,m_zone_choices=0;
     std::array<GLuint,vita_zone_count> m_zone_questions{};
     VitaUiPageCache<4> m_campaign_page_cache;
+    std::array<VitaUiPageCache<8>,2> m_population_page_cache;
+    std::array<GLuint,5> m_population_names{};
     VitaUiPageCache<4> m_campaign_objective_cache;
     GLuint m_campaign_dialog=0,m_campaign_name=0,m_campaign_objective=0,m_campaign_prompt=0;
     GLuint m_trade_dialog=0,m_continue=0,m_leave=0,m_actor_name=0;

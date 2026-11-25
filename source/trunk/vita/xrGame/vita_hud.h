@@ -17,13 +17,13 @@ class VitaHud
 public:
 	bool initialize();
 	void draw(const float eye[3], float yaw, bool show_map, const float* objective, const VitaPlayerMovement& movement, unsigned health, bool show_crosshair, int relation) const;
-	void draw_pda(const float eye[3], float yaw, const float* objective) const;
+	void draw_pda(const float eye[3], float yaw, const float* objective,bool show_map=true,float zoom=1,float center_x=.5f,float center_y=.5f) const;
 	void release();
 
 	static constexpr unsigned atlas_width = 620, atlas_height = 224;
 	static constexpr unsigned stance_width = 132, stance_height = 228;
 
-	VitaGLTexture cursor, atlas, map, compass, stance, pda_frame;
+	VitaGLTexture cursor, atlas, map, compass, stance, pda_frame, player_spot, player_heading, player_fallback;
  float hud_scale=1.f;
 	float map_bounds[4] = {}; // min X, min Z, max X, max Z
 

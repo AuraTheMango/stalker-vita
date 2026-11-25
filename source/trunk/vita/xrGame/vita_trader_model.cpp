@@ -234,7 +234,7 @@ static Chunk find_named_motion(Chunk motion, std::string_view wanted)
 
 static bool bake_animation(Chunk model, Chunk params, Chunk clip, bool static_pose,
 	const u8* source_vertices, size_t stride, std::vector<VitaTraderVertex>& vertices,
-	Fvector& head, std::vector<float>& positions, bool require_head = true, u32* source_frames = nullptr, u32 animation_step = 30 / vita_trader_idle_fps, std::vector<std::array<float, 16>>* weapon_frames = nullptr, Chunk lower_pose = {}, bool lower_walk = false, size_t max_position_bytes = 5u*1024u*1024u)
+	Fvector& head, std::vector<float>& positions, bool require_head = true, u32* source_frames = nullptr, u32 animation_step = 30 / vita_trader_idle_fps, std::vector<std::array<float, 16>>* weapon_frames = nullptr, Chunk lower_pose = {}, bool lower_walk = false, size_t max_position_bytes = 5u*1024u*1024u, const char* overlay_root = "bip01_spine",bool preserve_upper_motion=false,float* frame_output=nullptr,size_t frame_capacity=0)
 {
 	TraderBone bones[max_bones];
 	u32 count, order[max_bones];
@@ -267,7 +267,7 @@ static bool bake_animation(Chunk model, Chunk params, Chunk clip, bool static_po
 		for (u32 slot = 0; slot < count; ++slot)
 			if (!read_keys(lower_pose, lower_frames, lower_step, count, lower.data() + order[slot])) return false;
 		if (lower_pose.size) return false;
-		if (lower_walk)
+		if (lower_walk && !preserve_upper_motion)
 		{
 			std::vector<Fmatrix> upper(local.begin(), local.begin() + count);
 			sampled_frames = (lower_frames + step - 1) / step;
@@ -280,7 +280,7 @@ static bool bake_animation(Chunk model, Chunk params, Chunk clip, bool static_po
 		{
 			bool upper = false;
 			for (u32 ancestor = bone; ancestor != no_bone; ancestor = bones[ancestor].parent)
-				if (bones[ancestor].name == "bip01_spine") { upper = true; break; }
+				if (bones[ancestor].name == overlay_root) { upper = true; break; }
 			if (!upper)
 				for (u32 frame = 0; frame < sampled_frames; ++frame)
 					local[frame * count + bone] = lower[(lower_walk ? (frame * step) % lower_count : 0) * count + bone];
@@ -320,8 +320,12 @@ static bool bake_animation(Chunk model, Chunk params, Chunk clip, bool static_po
 	}
 
 	// Prepare the complete clip before changing the bind-pose fallback mesh.
-	std::vector<float> baked(frame_floats * sampled_frames);
-	float* output = baked.data();
+	const size_t required_floats=frame_floats*sampled_frames;
+	if(frame_output&&required_floats>frame_capacity)return false;
+	std::vector<float> baked;
+	if(!frame_output)baked.resize(required_floats);
+	float* const prepared=frame_output?frame_output:baked.data();
+	float* output=prepared;
 	for (u32 frame = 0; frame < sampled_frames; ++frame)
 	{
 		for (u32 i = 0; i < count; ++i)
@@ -377,8 +381,8 @@ static bool bake_animation(Chunk model, Chunk params, Chunk clip, bool static_po
 		}
 	}
 	for (size_t i = 0; i < vertices.size(); ++i)
-		memcpy(vertices[i].position, baked.data() + 3 * i, sizeof(vertices[i].position));
-	positions.swap(baked);
+		memcpy(vertices[i].position, prepared + 3 * i, sizeof(vertices[i].position));
+	if(!frame_output)positions.swap(baked);
 	if (weapon_frames) weapon_frames->swap(attachments);
 	if (source_frames)
 		*source_frames = frames;
@@ -453,7 +457,7 @@ static bool read_skin_mesh(Chunk mesh, bool two_bones, std::vector<VitaTraderVer
 
 bool read_vita_trader_model(const void* model, size_t model_size, const void* motion, size_t motion_size,
 	std::vector<VitaTraderVertex>& vertices, std::vector<uint16_t>& indices, std::string& texture,
-	float target[3], std::vector<float>& animation_positions)
+	float target[3], std::vector<float>& animation_positions,VitaTraderIntroSequence* intro)
 {
 	animation_positions.clear();
 	const Chunk root{static_cast<const u8*>(model), model_size};
@@ -462,6 +466,43 @@ bool read_vita_trader_model(const void* model, size_t model_size, const void* mo
 		return false;
 	Fvector head;
 	const Chunk animation{static_cast<const u8*>(motion), motion_size};
+ if(intro){
+  *intro={};const char*names[]={"idle_2","spinka_idle","vstuplenie","idle"};
+  std::array<Chunk,4>bodies,clips;
+  std::array<u32,4>source_frames{};
+  std::array<size_t,4>clip_floats{};
+  const size_t stride=vertices.size()*3,max_bank_floats=6u*1024u*1024u;
+  size_t total=0;bool complete=motion_size!=0;
+  // Plan the exact bank before allocating it. Repeated vector inserts used to
+  // double a 19.9MB allocation while retaining both it and the current clip.
+  for(unsigned i=0;i<4&&complete;++i){
+   bodies[i]=find_named_motion(animation,names[i]);
+   clips[i]=i==2?find_named_motion(animation,"vstuplenie_head"):bodies[i];
+   auto header=clips[i];
+   if(!header.read(source_frames[i])||!source_frames[i]||source_frames[i]>10000){complete=false;break;}
+   clip_floats[i]=((source_frames[i]+1)/2)*stride;
+   if(clip_floats[i]>16u*1024u*1024u/sizeof(float)||clip_floats[i]>max_bank_floats-total){complete=false;break;}
+   total+=clip_floats[i];
+  }
+  // Release an old bank before replacing it; do not retain its capacity on fallback.
+  std::vector<float>().swap(animation_positions);
+  if(complete)animation_positions.resize(total);
+  size_t offset=0;
+  for(unsigned i=0;i<4&&complete;++i){
+   // Skin every clip from the original bind mesh, never the previous clip's posed vertices.
+   if(i&&!read_skin_mesh(find_chunk(find_chunk(root,9),0),true,vertices,indices,texture,vertex_data)){complete=false;break;}
+   u32 frames=0;
+   complete=bake_animation(root,find_chunk(animation,15),clips[i],false,vertex_data.data+8,64,vertices,head,
+    animation_positions,true,&frames,2,nullptr,i==2?bodies[i]:Chunk{},i==2,16u*1024u*1024u,"bip01_head",true,
+    animation_positions.data()+offset,clip_floats[i]);
+   if(!complete||frames!=source_frames[i]){complete=false;break;}
+   intro->clips[i]={offset/stride,clip_floats[i]/stride,frames};offset+=clip_floats[i];
+  }
+  if(complete){intro->ready=true;target[0]=head.x;target[1]=head.y;target[2]=head.z;return true;}
+  // A missing/invalid optional track retains the existing bind/idle fallback.
+  *intro={};std::vector<float>().swap(animation_positions);
+  if(!read_skin_mesh(find_chunk(find_chunk(root,9),0),true,vertices,indices,texture,vertex_data))return false;
+ }
 	if (motion_size && bake_animation(root, find_chunk(animation, 15), find_named_motion(animation, vita_trader_idle_clip),
 		false, vertex_data.data + 8, 64, vertices, head, animation_positions))
 	{
@@ -753,44 +794,55 @@ bool read_vita_weapon_hud(const void* model, size_t model_size, bool pistol,
 		return false;
 
     const char* names[]={"idle",pistol?"idle_aim":nullptr,pistol?"reload_full":nullptr,pistol?"reload":nullptr,
-        pistol?nullptr:"shoot1_start",pistol?nullptr:"shoot1_end",pistol?"shoot1":nullptr,pistol?"shoot_last":nullptr};
+        pistol?nullptr:"shoot1_start",pistol?nullptr:"shoot1_end",pistol?"shoot1":nullptr,pistol?"shoot_last":nullptr,"draw","draw_empty",pistol?"holster":"hide","idle_sprint"};
     if(kind==2){names[1]="idle_aim";names[2]="reload_left";names[3]="reload";names[4]=names[5]=nullptr;names[6]="shoot_left";names[7]="shoot_right";}
     if(kind==3){names[1]="idle_aim";names[2]=names[3]="reload";names[4]=names[5]=nullptr;names[6]=names[7]="shoot";}
     if(kind==4){names[0]="idle_0";names[1]=names[2]=names[3]=nullptr;names[4]="attack_0_begin";names[5]="attack_0_act";names[6]=names[7]=nullptr;}
+    
+    if(kind==2)names[size_t(VitaWeaponClip::Holster)]="holster";
+    if(kind==3){names[size_t(VitaWeaponClip::Draw)]="draw_wo_gl";names[size_t(VitaWeaponClip::Holster)]="holster_wo_gl";}
+    if(kind==4){names[size_t(VitaWeaponClip::Holster)]="holster_0";names[size_t(VitaWeaponClip::Sprint)]=nullptr;}
+
+    if(!find_named_motion(root,names[size_t(VitaWeaponClip::DrawEmpty)]).size)
+        names[size_t(VitaWeaponClip::DrawEmpty)]=names[size_t(VitaWeaponClip::Draw)];
     static_assert(std::size(names)==std::tuple_size<VitaWeaponClips>::value);
 	VitaWeaponClips ranges{};
-	size_t total_frames = 0;
-	for (size_t i = 0; i < ranges.size(); ++i)
-	{
+    std::array<int,size_t(VitaWeaponClip::Count)>aliases;aliases.fill(-1);
+    size_t total_frames=0,vertex_total=0;
+    for(const auto&part:result)vertex_total+=part.vertices.size();
+    // Allocate the final bank once; bake each clip into its own slice.
+    // No geometric vector growth and no second full clip buffer beside the bank.
+    for(size_t i=0;i<ranges.size();++i){
         if(!names[i])continue;
-        bool duplicate=false;
-        for(size_t j=0;j<i;++j)if(names[j]&&strcmp(names[i],names[j])==0){ranges[i]=ranges[j];duplicate=true;break;}
-        if(duplicate)continue;
-		const bool static_pose = i <= static_cast<size_t>(VitaWeaponClip::Aim);
-		const Chunk clip = find_named_motion(root, names[i]);
-		std::vector<std::vector<float>> baked(result.size());
-		u32 source_frames = 0;
-		bool valid = clip.size != 0;
-		for (size_t j = 0; valid && j < result.size(); ++j)
-		{
-			auto bind_vertices = result[j].vertices;
-			const auto& stream = streams[j];
-			Fvector unused;
-			valid = bake_animation(root, params, clip, static_pose, stream.vertices.data + 8,
-				stream.stride, bind_vertices, unused, baked[j], false, &source_frames, 1,nullptr,{},false,24u*1024u*1024u);
-		}
-		if (!valid)
-		{
-			if (i == 0)
-				return false;
-			continue;
-		}
-		const unsigned step = static_pose ? source_frames : 1;
-		ranges[i] = {total_frames, source_frames, step};
-		total_frames += (source_frames + step - 1) / step;
-		for (size_t j = 0; j < result.size(); ++j)
-			result[j].positions.insert(result[j].positions.end(), baked[j].begin(), baked[j].end());
-	}
+        for(size_t j=0;j<i;++j)if(names[j]&&strcmp(names[i],names[j])==0){
+            aliases[i]=int(j);ranges[i]=ranges[j];break;
+        }
+        if(aliases[i]>=0)continue;
+        auto header=find_named_motion(root,names[i]);u32 frames=0;
+        if(!header.read(frames)||!frames||frames>10000){if(!i)return false;continue;}
+        // Draw poses are stored at15Hz and interpolated on GPU; keep native30Hz durations.
+        const unsigned step=i==size_t(VitaWeaponClip::Aim)?frames:
+            i==size_t(VitaWeaponClip::Idle)?std::max(1u,(frames+11)/12):
+            i>=size_t(VitaWeaponClip::Draw)?2:1;
+        const size_t count=(frames+step-1)/step;
+        if(total_frames+count>48u*1024u*1024u/sizeof(float)/3/vertex_total){if(!i)return false;continue;}
+        ranges[i]={total_frames,frames,step};total_frames+=count;
+    }
+    for(auto&part:result)part.positions.resize(total_frames*part.vertices.size()*3);
+    for(size_t i=0;i<ranges.size();++i){
+        if(aliases[i]>=0){ranges[i]=ranges[size_t(aliases[i])];continue;}
+        if(!ranges[i].source_frames)continue;
+        const bool static_pose=i==size_t(VitaWeaponClip::Aim);
+        const auto clip=find_named_motion(root,names[i]);bool valid=true;
+        for(size_t j=0;valid&&j<result.size();++j){
+            auto bind_vertices=result[j].vertices;const auto&stream=streams[j];Fvector unused;u32 frames=0;
+            const size_t stride=bind_vertices.size()*3,offset=ranges[i].first*stride;
+            valid=bake_animation(root,params,clip,static_pose,stream.vertices.data+8,stream.stride,bind_vertices,unused,
+                result[j].positions,false,&frames,ranges[i].step,nullptr,{},false,24u*1024u*1024u,"bip01_spine",false,
+                result[j].positions.data()+offset,result[j].positions.size()-offset)&&frames==ranges[i].source_frames;
+        }
+        if(!valid){if(!i)return false;ranges[i]={};}
+    }
 	for (auto& part : result)
 		for (size_t v = 0; v < part.vertices.size(); ++v)
 			memcpy(part.vertices[v].position, part.positions.data() + 3 * v, sizeof(part.vertices[v].position));

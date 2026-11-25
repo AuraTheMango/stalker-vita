@@ -97,3 +97,54 @@ def centroid(mix):
 a,b,c=centroid(0),centroid(.5),centroid(1)
 assert a<b<c and abs(b-(a+c)/2)<1,(a,b,c)
 print('NPC GPU interpolation pixel centroids',a,b,c)
+
+
+weapon_program=program(texts[2],texts[1]);use(weapon_program)
+first_next=(F*9)(-.6,-.2,0,0,-.2,0,-.3,.3,0)
+second_next=(F*9)(0,-.2,0,.6,-.2,0,.3,.3,0)
+for name,row in [(b'u_view_x',(0.1,0.,0.,0.)),(b'u_view_y',(0.,0.1,0.,0.)),(b'u_view_z',(0.,0.,0.,7.))]:
+ bind(g,'glUniform4f',None,[I,F,F,F,F])(uniform(weapon_program,name),*row)
+u1f(uniform(weapon_program,b'u_textured'),0)
+for name,data,size in [(b'a_position',first,3),(b'a_next',first_next,3),(b'a_other',second,3),(b'a_other_next',second_next,3),(b'a_texcoord',uv,2)]:
+ at=bind(g,'glGetAttribLocation',I,[U,C.c_char_p])(weapon_program,name)
+ bind(g,'glVertexAttribPointer',None,[U,I,U,U,I,P])(at,size,0x1406,0,0,data)
+ bind(g,'glEnableVertexAttribArray',None,[U])(at)
+def weapon_centroid(t):
+ u1f(uniform(weapon_program,b'u_blend'),.25)
+ u1f(uniform(weapon_program,b'u_other_blend'),.75)
+ u1f(uniform(weapon_program,b'u_motion_blend'),t)
+ bind(g,'glClear',None,[U])(0x4000);draw(4,0,3)
+ out=(C.c_ubyte*(width*height*4))();read(0,0,width,height,0x1908,0x1401,out)
+ points=[(i//4)%width for i in range(0,len(out),4) if out[i+1]>128];assert points
+ return sum(points)/len(points)
+wa,wb,wc=weapon_centroid(0),weapon_centroid(.5),weapon_centroid(1)
+assert wa<wb<wc and abs(wb-(wa+wc)/2)<1,(wa,wb,wc)
+print('Weapon idle/sprint/ADS four-pose GPU crossfade centroids',wa,wb,wc)
+
+# Direct original Theora YUV420 shader: compile actual strings and read GPU pixels.
+cinema=Path('source/trunk/vita/xrGame/vita_cinematics.cpp').read_text()
+def cinematic_shader(name):
+ text=re.search(r'const char\*'+name+r'=((?:"(?:[^"\\]|\\.)*"\s*)+);',cinema,re.S).group(1)
+ return ''.join(json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"',text))
+video_program=program(cinematic_shader('vs'),cinematic_shader('fs'));use(video_program)
+for at in range(8):bind(g,'glDisableVertexAttribArray',None,[U])(at)
+video_quad=(F*8)(0,0,0,1,1,0,1,1)
+at=bind(g,'glGetAttribLocation',I,[U,C.c_char_p])(video_program,b'a_position')
+bind(g,'glVertexAttribPointer',None,[U,I,U,U,I,P])(at,2,0x1406,0,0,video_quad)
+bind(g,'glEnableVertexAttribArray',None,[U])(at)
+bind(g,'glUniform4f',None,[I,F,F,F,F])(uniform(video_program,b'u_rect'),0,0,1,1)
+video_textures=[]
+for slot,name in enumerate([b'u_y',b'u_u',b'u_v']):
+ active(0x84c0+slot);texture=U();gen(1,C.byref(texture));video_textures.append(texture.value)
+ texbind(0x0de1,texture)
+ for key,val in [(0x2801,0x2601),(0x2800,0x2601),(0x2802,0x812f),(0x2803,0x812f)]:param(0x0de1,key,val)
+ u1i(uniform(video_program,name),slot)
+bind(g,'glPixelStorei',None,[U,I])(0x0cf5,1)
+for yuv,rgb in [((16,128,128),(0,0,0)),((235,128,128),(255,255,255)),((81,90,240),(254,0,0)),((128,128,128),(130,130,130))]:
+ for slot,value in enumerate(yuv):
+  active(0x84c0+slot);texbind(0x0de1,video_textures[slot])
+  pixel=(C.c_ubyte*1)(value);image(0x0de1,0,0x1909,1,1,0,0x1909,0x1401,pixel)
+ draw(5,0,4);out=(C.c_ubyte*4)();read(width//2,height//2,1,1,0x1908,0x1401,out)
+ assert all(abs(out[i]-rgb[i])<=2 for i in range(3)) and out[3]==255,(yuv,list(out),rgb)
+assert bind(g,'glGetError',U,[])()==0
+print('Original Theora GPU shader passed: three luminance planes, BT.601 black/white/red/gray and opaque alpha')

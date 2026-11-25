@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(stalker_vita VERSION 0.0.28 LANGUAGES CXX)
+project(stalker_vita VERSION 0.0.29 LANGUAGES C CXX)
 
 include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
+add_subdirectory("../third_party" media_codecs)
 add_subdirectory("../xrCore" xrCore)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../xrRender" xrRender)
 
@@ -10,10 +11,12 @@ set(STALKER_ASSET_DIR "${CMAKE_SOURCE_DIR}/../../../../assets" CACHE PATH "Priva
 set(VITA_APP_NAME "Stalker Vita")
 set(VITA_TITLEID "STLK00001")
 # The Vita APP_VER field uses NN.NN. The project release version names the VPK.
-set(VITA_APP_VERSION "01.34")
+set(VITA_APP_VERSION "01.35")
 
 add_executable(stalker_vita
 	main.cpp
+    vita_cinematics.cpp
+    vita_ogg_decoder.cpp
 	vita_save.cpp
  vita_postprocess.cpp
 	vita_cform_ground.cpp
@@ -42,6 +45,8 @@ target_link_options(stalker_vita PRIVATE
 target_link_libraries(stalker_vita PRIVATE
 	xrCore_vita
 	xrRender_vita_gl
+    stalker_theora
+    stalker_vorbis
 	SceAppMgr_stub
 	SceCtrl_stub
 	SceTouch_stub
@@ -53,6 +58,10 @@ vita_create_self(stalker_vita.self stalker_vita UNSAFE)
 vita_create_vpk(stalker_vita-${PROJECT_VERSION}.vpk ${VITA_TITLEID} stalker_vita.self
 	VERSION ${VITA_APP_VERSION}
 	NAME ${VITA_APP_NAME}
+    FILE ../third_party/ogg/COPYING licenses/ogg.txt
+    FILE ../third_party/vorbis/COPYING licenses/vorbis.txt
+    FILE ../third_party/theora/COPYING licenses/theora.txt
+    FILE ../third_party/theora/LICENSE licenses/theora-patents.txt
     FILE "${STALKER_ASSET_DIR}/audio/rifle_shot.pcm" audio/rifle_shot.pcm
     FILE "${STALKER_ASSET_DIR}/audio/rifle_reload.pcm" audio/rifle_reload.pcm
     FILE "${STALKER_ASSET_DIR}/audio/shotgun_reload.pcm" audio/shotgun_reload.pcm

@@ -16,8 +16,9 @@
 namespace
 {
 	constexpr uint32_t magic = 0x53565453; // STVS
-	constexpr uint32_t version = 8;
-	constexpr size_t record_bytes = 23232;
+	constexpr uint32_t version = 9;
+	constexpr size_t record_bytes = 27556;
+ constexpr size_t version8_bytes=23232;
  constexpr size_t version7_bytes=18600;
  constexpr unsigned base_item_count=23;
  constexpr size_t version6_bytes=18532;
@@ -74,7 +75,7 @@ namespace
   for(const auto&a:state.agents)
    if(!std::all_of(a.home.begin(),a.home.end(),coordinate)||!std::isfinite(a.yaw)||std::abs(a.yaw)>1000000||
     a.shots>1000000||a.target< -1||a.target>6||a.flags>7||a.next_shot_ms>60000||a.reload_ms>60000||a.shot_age_ms>60000)return false;
-  if(state.garbage_road.flags>7)return false;
+  if(state.garbage_road.flags>7||!valid_vita_population(state.population))return false;
   for(unsigned i=0;i<4;++i){
    if(state.garbage_road.health[i]>(i?2u:100u))return false;
    for(float v:state.garbage_road.position[i])if(!coordinate(v))return false;
@@ -146,7 +147,7 @@ namespace
  std::vector<uint8_t> encode(const VitaSaveState& state,uint64_t generation){
   auto bytes=encode_base(state,generation);bytes.resize(version5_bytes-4);
   const auto word=[&](uint32_t n){for(unsigned shift=0;shift<32;shift+=8)bytes.push_back(uint8_t(n>>shift));};
-  bytes[4]=8;for(unsigned i=0;i<4;++i)bytes[16+i]=uint8_t(record_bytes>>(i*8));
+  bytes[4]=9;for(unsigned i=0;i<4;++i)bytes[16+i]=uint8_t(record_bytes>>(i*8));
   word(state.zone|(state.needs_landing?256u:0u));word(state.story);
   for(const auto&memory:state.worlds){
    word(memory.empty()?0:1);
@@ -155,12 +156,18 @@ namespace
   }
   word(state.garbage_road.flags);
   for(unsigned i=0;i<4;++i){word(state.garbage_road.health[i]);for(float f:state.garbage_road.position[i]){uint32_t n;std::memcpy(&n,&f,4);word(n);}}
+  word(state.population.flags);
+  for(unsigned i=0;i<vita_garbage_population_count;++i){
+   const auto&a=state.population.actors[i];const auto&c=state.population.loot[i];
+   word(a.health);for(float f:a.position){uint32_t n;std::memcpy(&n,&f,4);word(n);}
+   word(c.kind);word(c.cash);for(unsigned n:c.items)word(n);
+  }
   word(checksum(bytes));return bytes;
  }
  bool decode_record(const std::vector<uint8_t>& input,VitaSaveState& state,uint64_t& generation,bool memory)
  {
   const size_t count=input.size();
-  if(!(count==record_bytes||count==version7_bytes||count==version6_bytes||count==version5_bytes||count==version4_bytes||count==version3_bytes||count==version2_bytes||count==legacy_bytes))return false;
+  if(!(count==record_bytes||count==version8_bytes||count==version7_bytes||count==version6_bytes||count==version5_bytes||count==version4_bytes||count==version3_bytes||count==version2_bytes||count==legacy_bytes))return false;
   auto bytes=input;
 		size_t offset = 0;
 		const auto word = [&]() {
@@ -177,7 +184,7 @@ namespace
 		};
 		if (word() != magic) return false;
 		const unsigned format=word();
-		if(!((format==version&&count==record_bytes)||(format==7&&count==version7_bytes)||(format==6&&count==version6_bytes)||(format==5&&count==version5_bytes)||(format==4&&count==version4_bytes)||(format==3&&count==version3_bytes)||(format==2&&count==version2_bytes)||(format==1&&count==legacy_bytes)))return false;
+		if(!((format==version&&count==record_bytes)||(format==8&&count==version8_bytes)||(format==7&&count==version7_bytes)||(format==6&&count==version6_bytes)||(format==5&&count==version5_bytes)||(format==4&&count==version4_bytes)||(format==3&&count==version3_bytes)||(format==2&&count==version2_bytes)||(format==1&&count==legacy_bytes)))return false;
 		if(memory&&format!=5)return false;
         const uint64_t low = word(), high = word();
 		generation = low | (high << 32);
@@ -246,6 +253,15 @@ namespace
   }
   state.garbage_road={};
   if(format>=7){state.garbage_road.flags=word();for(unsigned i=0;i<4;++i){state.garbage_road.health[i]=word();for(float&f:state.garbage_road.position[i])f=real();}}
+  state.population={};
+  if(format>=9){
+   state.population.flags=word();
+   for(unsigned i=0;i<vita_garbage_population_count;++i){
+    auto&a=state.population.actors[i];auto&c=state.population.loot[i];
+    a.health=word();for(float&f:a.position)f=real();
+    c.position=a.position;c.kind=word();c.cash=word();for(unsigned&n:c.items)n=word();
+   }
+  }
   if(format>=8)item.items[23]=state.story>=7?1:0;
   if(offset+4!=count)return false;
   const uint32_t expected = word();
@@ -397,7 +413,7 @@ bool change_vita_zone(const VitaSaveState& source,const VitaZoneExit& exit,VitaS
    for(unsigned j=0;j<3;++j)next.scouts[i][12+j]=vita_campaign_zones[exit.to].allies[i][j];
   }
  }
- next.garbage_road=source.garbage_road;
+ next.garbage_road=source.garbage_road;next.population=source.population;
  next.inventory=source.inventory;next.trader=source.trader;next.health=source.health;
  next.endurance=source.endurance;next.stance=0;next.survival_seconds=source.survival_seconds;
  next.play_seconds=source.play_seconds;next.saved_at=source.saved_at;

@@ -6,9 +6,10 @@
 #include <utility>
 
 // Texture ownership remains with this bounded cache; active UI fields only borrow handles.
+struct VitaUiCachedPage {std::string name,text;std::array<unsigned,3> textures{};uint64_t used=0;};
 template<size_t Capacity> class VitaUiPageCache {
 public:
- struct Page {std::string name,text;std::array<unsigned,3> textures{};uint64_t used=0;};
+ using Page=VitaUiCachedPage;
  const Page* find(const std::string&name,const std::string&text){
   for(auto&p:pages)if(p.used&&p.name==name&&p.text==text){p.used=++clock;return &p;}
   return nullptr;

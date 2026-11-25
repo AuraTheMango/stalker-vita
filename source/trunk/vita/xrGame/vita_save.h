@@ -7,6 +7,7 @@
 #include <vector>
 #include "vita_campaign.h"
 #include "vita_garbage_road.h"
+#include "vita_garbage_population.h"
 
 enum VitaSaveFlag : uint32_t
 {
@@ -48,6 +49,7 @@ struct VitaSaveState
  std::array<unsigned,2> voice_delay_ms{};
  std::array<VitaSavedAgent,9> agents{};
  VitaGarbageRoadState garbage_road;
+ VitaGarbagePopulationState population;
  unsigned zone=0,story=0;
  bool needs_landing=false;
  // Complete v5 snapshots, heap-backed so ordinary frame state stays small.

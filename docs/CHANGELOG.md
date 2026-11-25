@@ -1,5 +1,17 @@
 # Changes
 
+## 0.0.29 — population, cinematics, animation and PDA
+- Add Garbage population/Bes/Duty encounters, patrols, reactions, investigation and cooperative combat.
+- Extend encounter persistence to save v9, retaining legacy readers.
+- Stream original OGM movies from game archives with pinned Xiph decoders; fix audio-buffer lifetime and GSC logo padding.
+- Fix trader bind-pose accumulation and preallocate animation banks to reduce peak allocations.
+- Improve Cordon structural textures and nearby vehicle/prop selection.
+- Add native weapon draw/holster, animated idle/sprint, smooth aim and GPU pose interpolation.
+- Replace stash-ladder teleportation with controlled traversal, pause/reversal/return and safe-landing saves.
+- Add seven PDA tabs, real progression/contact/statistics pages, item descriptions, map zoom/pan/recenter and original player markers with fallback.
+- Preserve a clear distinction between host checks, earlier Vita confirmations and the newest features awaiting hardware tests.
+- Public source includes codecs and their licenses; original media remains excluded.
+
 ## 0.0.28 — save/load browser reuse
 - Share the browser between the startup menu, pause menu and loading after death.
 - Prepare both modes, static labels, artwork and level previews during loading.

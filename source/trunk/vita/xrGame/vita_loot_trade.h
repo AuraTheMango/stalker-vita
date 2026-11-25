@@ -68,32 +68,28 @@ public:
   VitaLootContainer drop;drop.kind=3;drop.position=position;drop.items[vita_item_index(item)]=amount;
   containers[slot]=drop;inventory=candidate;return true;
  }
- bool take(size_t id,VitaInventory& inventory,VitaInventoryItem item,unsigned amount)
- {
-  if(id>=capacity||vita_item_index(item)>=vita_item_count||!amount)return false;
-  auto&c=containers[id];const auto index=vita_item_index(item);
+ static bool take_from(VitaLootContainer&c,VitaInventory& inventory,VitaInventoryItem item,unsigned amount){
+  if(vita_item_index(item)>=vita_item_count||!amount)return false;
+  const auto index=vita_item_index(item);
   if(!c.kind||amount>c.items[index]||!inventory.add(item,amount))return false;
   c.items[index]-=amount;return true;
  }
- bool take_cash(size_t id,VitaInventory& inventory)
- {
-  if(id>=capacity||!containers[id].cash||!inventory.give_money(containers[id].cash))return false;
-  containers[id].cash=0;return true;
+ static bool cash_from(VitaLootContainer&c,VitaInventory&inventory){
+  if(!c.cash||!inventory.give_money(c.cash))return false;c.cash=0;return true;
  }
- unsigned take_all(size_t id,VitaInventory& inventory)
- {
-  if(id>=capacity)return 0;
-  unsigned taken=take_cash(id,inventory)?1:0;
-  for(size_t i=0;i<vita_item_count;++i)
-   while(containers[id].items[i])
-   {
-    const auto item=static_cast<VitaInventoryItem>(i);
-    const unsigned amount=std::min(containers[id].items[i],VitaInventory::lot(item));
-    if(!take(id,inventory,item,amount))break;
-    taken+=amount;
-   }
-  return taken;
+ static unsigned all_from(VitaLootContainer&c,VitaInventory&inventory){
+  unsigned taken=cash_from(c,inventory)?1:0;
+  for(size_t i=0;i<vita_item_count;++i)while(c.items[i]){
+   const auto item=static_cast<VitaInventoryItem>(i);
+   const unsigned amount=std::min(c.items[i],VitaInventory::lot(item));
+   if(!take_from(c,inventory,item,amount))break;taken+=amount;
+  }return taken;
  }
+ bool take(size_t id,VitaInventory&inventory,VitaInventoryItem item,unsigned amount){
+  return id<capacity&&take_from(containers[id],inventory,item,amount);
+ }
+ bool take_cash(size_t id,VitaInventory&inventory){return id<capacity&&cash_from(containers[id],inventory);}
+ unsigned take_all(size_t id,VitaInventory&inventory){return id<capacity?all_from(containers[id],inventory):0;}
  bool valid()const
  {
   for(size_t id=0;id<capacity;++id)

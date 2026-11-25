@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <algorithm>
 
 constexpr unsigned vita_trader_idle_fps = 15;
 constexpr char vita_trader_idle_clip[] = "idle_2";
@@ -15,10 +16,24 @@ struct VitaTraderVertex
 	float uv[2];
 };
 
+struct VitaTraderFrameSample {size_t first=0,next=0;float blend=0;};
+struct VitaTraderClipRange {
+ size_t first=0,count=0;unsigned source_frames=0;
+ uint64_t duration_us()const{return uint64_t(source_frames)*1000000/30;}
+ VitaTraderFrameSample sample(uint64_t elapsed,uint64_t duration,bool loop=false)const{
+  if(!count)return {};
+  duration=std::max(uint64_t(1),duration);
+  float frame=loop?float(elapsed%duration)/float(duration)*count:
+   std::min(float(count-1),float(elapsed)/float(std::max(uint64_t(1),duration))*float(count));
+  const auto tick=size_t(frame);return {first+tick,first+(tick+1<count?tick+1:loop?0:tick),frame-float(tick)};
+ }
+};
+struct VitaTraderIntroSequence {std::array<VitaTraderClipRange,4>clips{};bool ready=false;};
+
 // animation_positions contains consecutive XYZ streams. target is the head in frame zero.
 bool read_vita_trader_model(const void* model, size_t model_size, const void* motion, size_t motion_size,
 	std::vector<VitaTraderVertex>& vertices, std::vector<uint16_t>& indices, std::string& texture,
-	float target[3], std::vector<float>& animation_positions);
+	float target[3], std::vector<float>& animation_positions,VitaTraderIntroSequence* intro=nullptr);
 
 // Reads the original trader door's single-bone progressive mesh in its closed pose.
 bool read_vita_trader_door(const void* model, size_t model_size, std::vector<VitaTraderVertex>& vertices,
@@ -78,7 +93,9 @@ bool read_vita_stalker_model(const void* model, size_t model_size, const std::ve
 
 constexpr unsigned vita_weapon_animation_fps = 30;
 
-enum class VitaWeaponClip { Idle, Aim, Reload, ReloadEmpty, KnifeWindup, KnifeStrike, Shoot, ShootLast, Count };
+enum class VitaWeaponClip { Idle, Aim, Reload, ReloadEmpty, KnifeWindup, KnifeStrike, Shoot, ShootLast, Draw, DrawEmpty, Holster, Sprint, Count };
+
+struct VitaWeaponFrameSample {size_t first=0,next=0;float blend=0;};
 
 struct VitaWeaponClipRange
 {
@@ -96,6 +113,28 @@ struct VitaWeaponClipRange
 		const uint64_t source_frame = elapsed_us >= duration ? source_frames - 1 : elapsed_us * vita_weapon_animation_fps / 1000000;
 		return first + source_frame / step;
 	}
+ VitaWeaponFrameSample sample(uint64_t elapsed_us)const{
+  if(!source_frames||!step)return {};
+  const size_t count=(source_frames+step-1)/step;
+  const double at=std::min(double(count-1),double(elapsed_us)*vita_weapon_animation_fps/(1000000.*step));
+  const size_t tick=size_t(at);
+  return {first+tick,first+std::min(tick+1,count-1),float(at-tick)};
+ }
+
+ VitaWeaponFrameSample loop_sample(uint64_t elapsed_us)const{
+  if(!source_frames||!step)return {};
+  const size_t count=(source_frames+step-1)/step;
+  const double at=double(elapsed_us%std::max(uint64_t(1),duration_us()))/double(duration_us())*count;
+  const size_t tick=std::min(size_t(at),count-1);
+  return {first+tick,first+(tick+1)%count,float(at-tick)};
+ }
+};
+
+struct VitaWeaponPoseBlend {
+ VitaWeaponFrameSample first{},second{};float blend=0;
+ VitaWeaponPoseBlend()=default;
+ VitaWeaponPoseBlend(VitaWeaponFrameSample pose):first(pose),second(pose){}
+ VitaWeaponPoseBlend(VitaWeaponFrameSample a,VitaWeaponFrameSample b,float t):first(a),second(b),blend(t){}
 };
 
 using VitaWeaponClips = std::array<VitaWeaponClipRange, static_cast<size_t>(VitaWeaponClip::Count)>;

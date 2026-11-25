@@ -1,3 +1,4 @@
+#include "vita_pda_marker.h"
 #include <cctype>
 #include "vita_hud.h"
 #include "vita_hud_layout.h"
@@ -86,7 +87,13 @@ bool VitaHud::initialize()
 		return false;
 	glBindBuffer(GL_ARRAY_BUFFER, m_quad);
 	glBufferData(GL_ARRAY_BUFFER, sizeof(quad), quad, GL_STATIC_DRAW);
-	return glGetError() == GL_NO_ERROR;
+
+ const bool geometry_ready=glGetError()==GL_NO_ERROR;
+ if(geometry_ready){
+  VitaDecodedDDS marker;marker.width=marker.height=32;marker.rgba=vita_pda_fallback_marker();
+  player_fallback.upload_dds(marker);
+ }
+ return geometry_ready;
 }
 
 void VitaHud::sprite(GLuint texture, const Rect& rect, const float (&uv_x)[3], const float (&uv_y)[3],
@@ -201,9 +208,9 @@ void VitaHud::draw(const float eye[3], float yaw, bool show_map, const float* ob
 	glEnable(GL_DEPTH_TEST);
 }
 
-void VitaHud::draw_pda(const float eye[3], float yaw, const float* objective) const
+void VitaHud::draw_pda(const float eye[3], float yaw, const float* objective,bool show_map,float zoom,float center_x,float center_y) const
 {
-	if (!m_quad || !map.handle())
+	if (!m_quad)
 		return;
 	glDisable(GL_DEPTH_TEST);
 	m_program.use();
@@ -215,20 +222,42 @@ void VitaHud::draw_pda(const float eye[3], float yaw, const float* objective) co
 	constexpr float full_x[] = {1.f, 0.f, 0.f}, full_y[] = {0.f, 1.f, 0.f};
 	constexpr float white[] = {1.f, 1.f, 1.f, 1.f};
 	constexpr float amber[] = {1.f, 0.84f, 0.30f, 1.f};
-	constexpr Rect frame{15.f, 67.f, 930.f, 464.f};
+	constexpr Rect frame{15.f, 8.f, 930.f, 528.f};
 	sprite(pda_frame.handle(), frame, {1020.f / 1024, 0.f, 0.f}, {0.f, 702.f / 1024, 0.f}, 1.f, 0.f, white);
-	const float width = map_bounds[2] - map_bounds[0], height = map_bounds[3] - map_bounds[1];
-	const float scale = std::min(746.f / width, 367.f / height);
-	const Rect box{480.f - width * scale * 0.5f, 287.f - height * scale * 0.5f, width * scale, height * scale};
-	sprite(map.handle(), box, full_x, full_y, 1.f, 0.f, white);
-	const auto plot = [&](const float* position, GLuint texture, float angle, const float (&color)[4]) {
-		const float x = box.x + std::max(0.f, std::min(box.width, (position[0] - map_bounds[0]) * scale));
-		const float y = box.y + std::max(0.f, std::min(box.height, (map_bounds[3] - position[2]) * scale));
-		sprite(texture, {x - 10.f, y - 10.f, 20.f, 20.f}, full_x, full_y, cosf(angle), -sinf(angle), color);
-	};
-	if (objective)
-		plot(objective, cursor.handle(), 0.f, amber);
-	plot(eye, compass.handle(), yaw, white);
+
+ const float width=map_bounds[2]-map_bounds[0],height=map_bounds[3]-map_bounds[1];
+ if(!show_map||!map.handle()||!std::isfinite(width)||!std::isfinite(height)||!(width>0&&height>0)){glEnable(GL_DEPTH_TEST);return;}
+ zoom=std::isfinite(zoom)?std::clamp(zoom,1.f,4.f):1.f;
+ const float half=.5f/zoom;
+ center_x=std::isfinite(center_x)?std::clamp(center_x,half,1-half):.5f;
+ center_y=std::isfinite(center_y)?std::clamp(center_y,half,1-half):.5f;
+ const float scale=std::min(702.f/width,295.f/height)*zoom;
+ const Rect box{461.f-width*scale*center_x,287.5f-height*scale*center_y,width*scale,height*scale};
+ GLint old_box[4];glGetIntegerv(GL_SCISSOR_BOX,old_box);const bool was_scissor=glIsEnabled(GL_SCISSOR_TEST);
+ glEnable(GL_SCISSOR_TEST);glScissor(110,544-435,702,295);
+ sprite(map.handle(),box,full_x,full_y,1,0,white);
+
+ const auto plot=[&](const float*position,GLuint texture,float angle,float size,const float(&color)[4],bool original_actor=false){
+  const float x=box.x+(position[0]-map_bounds[0])*scale,y=box.y+(map_bounds[3]-position[2])*scale;
+  // Fixed north-up map: positive world yaw turns clockwise toward +X.
+
+  const Rect rect{x-size*.5f,y-size*.5f,size,size};
+  if(original_actor){
+   constexpr float actor_x[]={60.f/64,0,2.f/64},actor_y[]={0,60.f/64,2.f/64};
+   sprite(texture,rect,actor_x,actor_y,cosf(angle),sinf(angle),color);
+  }else sprite(texture,rect,full_x,full_y,cosf(angle),sinf(angle),color);
+ };
+ if(objective)plot(objective,cursor.handle(),0,16,amber);
+ if(player_spot.handle()&&player_heading.handle()){
+  plot(eye,player_spot.handle(),0,36,white,true);
+  plot(eye,player_heading.handle(),yaw,36,white,true);
+ }else if(player_fallback.handle())plot(eye,player_fallback.handle(),yaw,32,white);
+ else {
+  constexpr float cyan[]={.2f,.9f,1.f,1.f};
+  plot(eye,cursor.handle(),yaw,28,cyan);
+ }
+ glScissor(old_box[0],old_box[1],old_box[2],old_box[3]);if(!was_scissor)glDisable(GL_SCISSOR_TEST);
+
 	glEnable(GL_DEPTH_TEST);
 }
 
@@ -242,6 +271,7 @@ void VitaHud::release()
 	stance.release();
 	map.release();
 	pda_frame.release();
+    player_spot.release();player_heading.release();player_fallback.release();
 	compass.release();
 	m_program.release();
 }

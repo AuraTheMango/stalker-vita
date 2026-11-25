@@ -56,6 +56,10 @@ public:
 	virtual	void			destroy				();
 #if defined(__vita__)
 			void			construct			(const char *file_name);
+    // Recoverable streaming reads for media decoders; ordinary engine reads keep their existing contract.
+    size_t try_read(void*destination,size_t bytes);
+    bool try_seek(u32 offset);
+
 #endif
 
 public:

@@ -3,6 +3,13 @@
 
 #if defined(__vita__)
 #include <utility>
+size_t CStreamReader::try_read(void*destination,size_t bytes){
+ return m_vita_reader?m_vita_reader->read(destination,bytes):0;
+}
+bool CStreamReader::try_seek(u32 offset){
+ return m_vita_reader&&m_vita_reader->seek(offset);
+}
+
 
 void CStreamReader::construct(
 	const char *archive_path,

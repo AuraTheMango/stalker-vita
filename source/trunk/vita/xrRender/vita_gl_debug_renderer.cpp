@@ -350,6 +350,26 @@ uniform float u_textured;
 varying vec2 v_uv;
 void main(){gl_FragColor=u_textured>0.5?texture2D(u_texture,v_uv):vec4(0.3,0.85,0.5,1.0);}
 )";
+
+    const char*weapon_vertex=R"(
+attribute vec4 a_position;
+attribute vec2 a_texcoord;
+attribute vec3 a_next;
+attribute vec3 a_other;
+attribute vec3 a_other_next;
+uniform float u_blend,u_other_blend,u_motion_blend;
+uniform vec4 u_view_x,u_view_y,u_view_z;
+varying vec2 v_uv;
+void main(){
+ vec4 p=vec4(mix(mix(a_position.xyz,a_next,u_blend),mix(a_other,a_other_next,u_other_blend),u_motion_blend),1.0);
+ vec3 v=vec3(dot(u_view_x,p),dot(u_view_y,p),dot(u_view_z,p));float z=8.0-v.z;
+ gl_Position=vec4(v.x*4.53,v.y*8.0,z*1.002-0.2002,z);v_uv=a_texcoord;
+}
+)";
+    
+    if(m_weapon_program.initialize(weapon_vertex,fragment,error_log,capacity)&&
+       (m_weapon_program.attribute_location("a_position")!=m_position_location||
+        m_weapon_program.attribute_location("a_texcoord")!=m_texcoord_location))m_weapon_program.release();
 	if(!m_npc_program.initialize(vertex,fragment,error_log,capacity))return false;
 	if(m_npc_program.attribute_location("a_position")!=m_position_location||
 		m_npc_program.attribute_location("a_texcoord")!=m_texcoord_location)
@@ -374,6 +394,32 @@ bool VitaGLDebugRenderer::draw_npc(const VitaGLVertexBuffer& vertices,const Vita
 	glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,texture);
 	glUniform1i(m_npc_program.uniform_location("u_texture"),0);glUniform1f(m_npc_program.uniform_location("u_textured"),texture?1.f:0.f);
 	return indices.draw(GL_TRIANGLES,indices.index_count());
+}
+
+
+bool VitaGLDebugRenderer::draw_weapon(const VitaGLVertexBuffer&vertices,const VitaGLIndexBuffer&indices,
+ size_t a,size_t an,float at,size_t b,size_t bn,float bt,float blend,GLuint texture)const
+{
+ if(!m_weapon_program.handle())return blend<.5f?draw_npc(vertices,indices,a,an,at,texture):draw_npc(vertices,indices,b,bn,bt,texture);
+ if(blend<=0.f)return draw_npc(vertices,indices,a,an,at,texture);
+ if(blend>=1.f)return draw_npc(vertices,indices,b,bn,bt,texture);
+ m_weapon_program.use();
+ const char*rows[]={"u_view_x","u_view_y","u_view_z"};
+ for(unsigned i=0;i<3;++i)glUniform4fv(m_weapon_program.uniform_location(rows[i]),1,m_current_rows[i]);
+ vertices.bind();
+ if(!vertices.bind_position_frame(m_weapon_program.attribute_location("a_position"),a)||
+    !vertices.bind_position_frame(m_weapon_program.attribute_location("a_next"),an)||
+    !vertices.bind_position_frame(m_weapon_program.attribute_location("a_other"),b)||
+    !vertices.bind_position_frame(m_weapon_program.attribute_location("a_other_next"),bn))return false;
+ glUniform1f(m_weapon_program.uniform_location("u_blend"),at);
+ glUniform1f(m_weapon_program.uniform_location("u_other_blend"),bt);
+ glUniform1f(m_weapon_program.uniform_location("u_motion_blend"),blend);
+ glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,texture);
+ glUniform1i(m_weapon_program.uniform_location("u_texture"),0);glUniform1f(m_weapon_program.uniform_location("u_textured"),texture?1.f:0.f);
+ const bool drawn=indices.draw(GL_TRIANGLES,indices.index_count());
+ glDisableVertexAttribArray(m_weapon_program.attribute_location("a_other"));
+ glDisableVertexAttribArray(m_weapon_program.attribute_location("a_other_next"));
+ return drawn;
 }
 
 bool VitaGLDebugRenderer::initialize_foliage(char* error_log, size_t capacity)
@@ -488,7 +534,7 @@ void VitaGLDebugRenderer::release()
 		glDeleteBuffers(1, &m_vertex_buffer);
 	m_vertex_buffer = 0;
 	m_foliage_program.release();
-	m_npc_program.release();
+	m_npc_program.release();m_weapon_program.release();
 	m_lod_alpha_program.release();
 	m_program.release();
 	m_position_location = -1;

@@ -18,12 +18,26 @@ int main(int argc,char**argv){
   assert(map.width<=512&&map.height<=512&&map.rgba.size()<=1024u*1024u);
   std::cout<<zone<<" old_loaded="<<previous<<" previous_bytes="<<required<<" new="<<map.width<<"x"<<map.height<<"\n";
  }
+
+ for(const char*name:{"ston\\ston_walls1_1","veh\\veh_kamaz_u_br"}){
+  std::string path=name;for(auto&c:path)if(c=='\\')c='/';
+  auto bytes=read(root+"/textures/"+path+".dds");VitaDecodedDDS previous,current;
+  assert(vita_decode_dds(bytes.data(),bytes.size(),1048576,128,previous));
+  assert(vita_decode_dds(bytes.data(),bytes.size(),1048576,vita_level_texture_dimension(name,0,1048576,0),current));
+  assert(current.width>previous.width&&current.height>previous.height);
+  assert(current.rgba.size()==previous.rgba.size()*4);
+  std::cout<<name<<" old="<<previous.width<<"x"<<previous.height<<" current="<<current.width<<"x"<<current.height<<"\n";
+ }
  assert(vita_level_texture_dimension("terrain\\terrain_garbage_new",1,1048576,0)==512);
  assert(vita_level_texture_dimension("terrain\\terrain_escape",0,1048576,0)==512);
  assert(vita_level_texture_dimension("ston\\wall",1,1048576,0)==256);
  assert(vita_level_texture_dimension("veh\\car",1,1048576,0)==256);
  assert(vita_level_texture_dimension("ston\\wall",1,65536,0)==128);
  assert(vita_level_texture_dimension("veh\\car",1,1048576,2097152)==128);
- assert(vita_level_texture_dimension("ston\\wall",0,1048576,0)==128);
+ assert(vita_level_texture_dimension("ston\\wall",0,1048576,0)==256);
+ assert(vita_level_texture_dimension("veh\\car",0,1048576,0)==256);
+ assert(vita_level_texture_dimension("crete\\wall",0,1048576,0)==256);
+ assert(vita_level_texture_dimension("roof\\roof",0,1048576,0)==256);
+ assert(vita_level_texture_dimension("ston\\wall",0,1048576,2097152)==128);
  assert(vita_level_texture_dimension("trees\\leaf",1,1048576,0)==128);
 }

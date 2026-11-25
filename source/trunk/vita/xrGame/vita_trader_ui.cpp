@@ -3,6 +3,8 @@
 #include "vita_inventory_ui.h"
 #include "vita_main_menu.h"
 #include "vita_save_ui.h"
+#include "vita_cinematics.h"
+#include "vita_pda_ui.h"
 #include <ctime>
 #include <cstdio>
 #include "vita_locale.h"
@@ -430,7 +432,8 @@ void VitaTraderUI::draw_panel(GLuint texture, int height, float top, float botto
             q(id,r[0],r[1],r[2],r[3],u,c,mask);};
         profile_quad(profiles,actor_card.frame(),{0,0,210.f/1024,150.f/1024},white);
         profile_quad(profiles,npc_card.frame(),{813.f/1024,0,210.f/1024,150.f/1024},white);
-        profile_quad(m_campaign_active&&campaign_road&&road_face.handle()?road_face.handle():m_campaign_active&&campaign_face.handle()?campaign_face.handle():faces[m_face].handle(),npc_card.image(true),uv,white);
+        profile_quad(m_campaign_active&&campaign_population>=0&&campaign_population<2&&population_faces[campaign_population].handle()?population_faces[campaign_population].handle():
+            m_campaign_active&&campaign_road&&road_face.handle()?road_face.handle():m_campaign_active&&campaign_face.handle()?campaign_face.handle():faces[m_face].handle(),npc_card.image(true),uv,white);
         profile_quad(actor_portrait,actor_card.image(false),uv,white);
         profile_quad(m_actor_name,actor_card.name(false),uv,gold,1);
         if(m_campaign_active)profile_quad(m_campaign_name,npc_card.name(true),uv,gold,1);
@@ -483,6 +486,8 @@ void VitaTraderUI::release()
  if(m_zone_locked)glDeleteTextures(1,&m_zone_locked);m_zone_locked=0;
  const auto free_page=[](const std::array<unsigned,3>&ids){glDeleteTextures(ids.size(),ids.data());};
  m_campaign_page_cache.clear(free_page);m_campaign_objective_cache.clear(free_page);
+ for(auto&cache:m_population_page_cache)cache.clear(free_page);
+ for(auto&face:population_faces)face.release();glDeleteTextures(m_population_names.size(),m_population_names.data());m_population_names.fill(0);
  m_campaign_dialog=m_campaign_name=m_campaign_objective=m_campaign_prompt=0;
 
     m_canvas.release();talk_art.release();for(auto& face:faces)face.release();
@@ -1209,7 +1214,7 @@ bool VitaMainMenu::initialize()
 		m_messages[i] = upload_centered_label(font, messages[i], 440);
 	m_pause_hint = upload_centered_label(font, vita_text("Haut / Bas : choisir     Croix : valider     Rond : retour","Up / Down: select   X: confirm   Circle: back"), 720);
 	m_dead = upload_centered_label(font, vita_text("Vous \xea" "tes mort","You are dead"), 400);
-	m_hint = upload_centered_label(font, vita_text("Haut / Bas : choisir     Croix : valider","Up / Down: select   X: confirm"), 440);
+	m_hint = upload_centered_label(font, vita_text("Croix : valider   Triangle : cin\xe9matiques","X: confirm   Triangle: cinematics"), 440);
 	m_error = upload_centered_label(font, vita_text("Sauvegarde absente ou invalide","Missing or invalid save"), 400);
 	sceFontClose(font);
 	sceFontDoneLib(library);
@@ -1500,7 +1505,8 @@ void VitaSaveUI::release()
 bool VitaTraderUI::set_campaign_page(const std::string&name,const std::string&text)
 {
  const auto bind=[&](const auto&page){m_campaign_dialog=page.textures[0];m_campaign_name=page.textures[1];m_campaign_prompt=page.textures[2];};
- if(const auto*page=m_campaign_page_cache.find(name,text)){bind(*page);return true;}
+ const bool population=campaign_population>=0&&campaign_population<2;
+ if(const auto*page=population?m_population_page_cache[campaign_population].find(name,text):m_campaign_page_cache.find(name,text)){bind(*page);return true;}
  SceFontLibHandle library{};const auto font=open_ui_font(library);if(!font)return false;
  if(!m_zone_prompts[0]){
   for(unsigned i=0;i<vita_zone_exits.size();++i){
@@ -1515,8 +1521,9 @@ bool VitaTraderUI::set_campaign_page(const std::string&name,const std::string&te
  if(!m_stash_prompts[0]){
   const char*labels[]={vita_text("Carr\xe9 : monter vers la planque","Square: climb to the stash"),
    vita_text("Carr\xe9 : redescendre","Square: climb down"),
-   vita_text("Carr\xe9 : prendre la cl\xe9 USB","Square: take the USB drive")};
-  for(unsigned i=0;i<3;++i){TextImage label(prompt_width,prompt_height);label.line(font,labels[i],12,28,380);m_stash_prompts[i]=label.upload(true);}
+   vita_text("Carr\xe9 : prendre la cl\xe9 USB","Square: take the USB drive"),
+   vita_text("Stick haut/bas | Rond : retour","Stick up/down | Circle: return")};
+  for(unsigned i=0;i<m_stash_prompts.size();++i){TextImage label(prompt_width,prompt_height);label.line(font,labels[i],12,28,380);m_stash_prompts[i]=label.upload(true);}
  }
  TextImage body(800,360);body.line(font,text,16,32,780);
  VitaUiPageCache<4>::Page page;page.name=name;page.text=text;
@@ -1526,7 +1533,8 @@ bool VitaTraderUI::set_campaign_page(const std::string&name,const std::string&te
  sceFontClose(font);sceFontDoneLib(library);
  const auto free_page=[](const std::array<unsigned,3>&ids){glDeleteTextures(ids.size(),ids.data());};
  if(!page.textures[0]||!page.textures[1]||!page.textures[2]){free_page(page.textures);return false;}
- bind(m_campaign_page_cache.insert(std::move(page),free_page));return true;
+ if(population)bind(m_population_page_cache[campaign_population].insert(std::move(page),free_page));
+ else bind(m_campaign_page_cache.insert(std::move(page),free_page));return true;
 }
 bool VitaTraderUI::set_campaign_objective(const char*text)
 {
@@ -1595,4 +1603,129 @@ void VitaTraderUI::draw_zone_confirmation(unsigned destination)const{
  q(m_zone_questions[destination],220,226,520,65,uv,white,1);
  q(m_zone_choices,220,322,520,30,uv,gold,1);
  m_canvas.end();
+}
+
+bool VitaTraderUI::prepare_population_names(){
+ SceFontLibHandle library{};const auto font=open_ui_font(library);if(!font)return false;
+ const char*names[]={"Bes",vita_text("Stalker","Stalker"),"Prapor",vita_text("Membre du Devoir","Duty member"),"Seriy"};
+ for(unsigned i=0;i<m_population_names.size();++i)m_population_names[i]=upload_centered_label(font,names[i],250);
+ sceFontClose(font);sceFontDoneLib(library);return std::all_of(m_population_names.begin(),m_population_names.end(),[](GLuint t){return t!=0;});
+}
+void VitaTraderUI::draw_population_target(unsigned name)const{
+ if(name>=m_population_names.size())return;
+ const float uv[]={0,0,1,1},green[]={.55f,1,.3f,1};
+ m_canvas.begin();m_canvas.quad(m_population_names[name],{.41f,.55f,.18f,.045f},uv,green,1);m_canvas.end();
+}
+
+GLuint prepare_vita_movie_hint(bool scene){
+ SceFontLibHandle library{};const auto font=open_ui_font(library);if(!font)return 0;
+ const GLuint texture=upload_centered_label(font,scene?vita_text("Rond : passer","Circle: skip"):vita_text("Rond : passer    Croix : pause","Circle: skip    X: pause"),512);
+ sceFontClose(font);sceFontDoneLib(library);return texture;
+}
+bool VitaCinemaMenu::initialize(){
+ if(!m_canvas.initialize())return false;
+ SceFontLibHandle library{};const auto font=open_ui_font(library);if(!font)return false;
+ m_title=upload_centered_label(font,vita_text("Cin\xe9matiques","Cinematics"),600);
+ m_hint=upload_centered_label(font,vita_text("Directions : choisir    Croix : lire    Rond : retour","Directions: select    X: play    Circle: back"),720);
+ m_error=upload_centered_label(font,vita_text("Vid\xe9o indisponible. Voir boot.log.","Video unavailable. See boot.log."),600);
+ for(unsigned i=0;i<vita_cinematics.size();++i)m_labels[i]=upload_centered_label(font,vita_text(vita_cinematics[i].french,vita_cinematics[i].english),600);
+ sceFontClose(font);sceFontDoneLib(library);
+ return m_title&&m_hint&&m_error&&std::all_of(m_labels.begin(),m_labels.end(),[](GLuint t){return t!=0;});
+}
+void VitaCinemaMenu::release(){
+ glDeleteTextures(m_labels.size(),m_labels.data());m_labels.fill(0);
+ const GLuint textures[]={m_title,m_hint,m_error};glDeleteTextures(3,textures);m_title=m_hint=m_error=0;m_canvas.release();
+}
+void VitaCinemaMenu::draw(VitaGLDevice&graphics,const VitaGLTexture&background,unsigned choice,bool error)const{
+ graphics.begin_frame(.02f,.025f,.02f);m_canvas.begin();
+ const float uv[]={0,0,1,1},dim[]={.2f,.2f,.2f,1},gold[]={1,.72f,.2f,1},white[]={.85f,.85f,.8f,1};
+ if(background.handle())m_canvas.quad(background.handle(),{0,0,1,1},uv,dim);
+ m_canvas.quad(m_title,{.18f,.10f,.64f,.065f},uv,gold,1);
+ const unsigned start=choice/6*6;
+ for(unsigned row=0;row<6&&start+row<m_labels.size();++row)
+  m_canvas.quad(m_labels[start+row],{.18f,.23f+row*.085f,.64f,.055f},uv,start+row==choice?gold:white,1);
+ if(error)m_canvas.quad(m_error,{.18f,.79f,.64f,.045f},uv,gold,1);
+ m_canvas.quad(m_hint,{.10f,.90f,.8f,.045f},uv,white,1);m_canvas.end();graphics.present();
+}
+
+
+bool VitaPdaUI::initialize(){
+ if(m_white&&m_language==vita_language)return true;
+ release();
+ if(!m_canvas.initialize())return false;
+ SceFontLibHandle library=0;auto font=open_ui_font(library);
+ if(!font){release();return false;}
+ for(unsigned i=0;i<m_tabs.size();++i)m_tabs[i]=upload_centered_label(font,vita_pda_tab_label(i),160);
+ TextImage hint(900,36),map_hint(900,36);
+ hint.line(font,vita_text("L/R : onglets | Haut/Bas : pages | Rond : fermer","L/R: tabs | Up/Down: pages | Circle: close"),6,26,890);
+ map_hint.line(font,vita_text("L/R : onglets | X/Carr\xe9 : zoom | Triangle : centrer | Rond : fermer",
+  "L/R: tabs | X/Square: zoom | Triangle: centre | Circle: close"),6,26,890);
+ m_hint=hint.upload(true);m_map_hint=map_hint.upload(true);
+ sceFontClose(font);sceFontDoneLib(library);
+ const uint8_t white[]={255,255,255,255};glGenTextures(1,&m_white);
+ glBindTexture(GL_TEXTURE_2D,m_white);glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,1,1,0,GL_RGBA,GL_UNSIGNED_BYTE,white);
+ glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
+ glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
+ if(!m_white||!m_hint||!m_map_hint||glGetError()!=GL_NO_ERROR||
+    std::any_of(m_tabs.begin(),m_tabs.end(),[](GLuint t){return !t;})){release();return false;}
+ m_language=vita_language;return true;
+}
+bool VitaPdaUI::show(const VitaPdaNavigation&next){
+ if(next.tab>=m_document.pages.size())return false;
+ const auto&pages=m_document.pages[next.tab];if(pages.empty()||next.rows[next.tab]>=pages.size())return false;
+ const auto&entry=pages[next.rows[next.tab]];
+ const std::string key=entry.title+" #"+std::to_string(next.rows[next.tab]+1)+"/"+std::to_string(pages.size());
+ if(const auto*hit=m_cache.find(key,entry.text)){
+  m_title=hit->textures[0];m_body=hit->textures[1];m_page=hit->textures[2];navigation=next;return true;
+ }
+ SceFontLibHandle library=0;auto font=open_ui_font(library);if(!font)return false;
+ VitaUiPageCache<4>::Page page;page.name=key;page.text=entry.text;
+ TextImage title(736,36),body(736,320),number(120,36);
+ title.line(font,entry.title,4,26,730);
+ int baseline=26;std::istringstream lines(entry.text);std::string line;
+ while(std::getline(lines,line))baseline=body.line(font,line,4,baseline,730)+25;
+ number.line(font,std::to_string(next.rows[next.tab]+1)+" / "+std::to_string(pages.size()),4,26,176);
+ page.textures={title.upload(true),body.upload(true),number.upload(true)};
+ sceFontClose(font);sceFontDoneLib(library);
+ const auto free=[](const auto&ids){glDeleteTextures(ids.size(),ids.data());};
+ if(std::any_of(page.textures.begin(),page.textures.end(),[](GLuint t){return !t;})){free(page.textures);return false;}
+ const auto&stored=m_cache.insert(std::move(page),free);
+ m_title=stored.textures[0];m_body=stored.textures[1];m_page=stored.textures[2];navigation=next;return true;
+}
+bool VitaPdaUI::open(VitaPdaDocument document){
+ if(!initialize())return false;
+ auto previous=std::move(m_document);m_document=std::move(document);
+ auto next=navigation;for(unsigned i=0;i<next.rows.size();++i)next.rows[i]=0;
+ if(show(next))return true;
+ m_document=std::move(previous);return false;
+}
+bool VitaPdaUI::change_tab(int direction){auto next=navigation;next.change_tab(direction);return show(next);}
+bool VitaPdaUI::move_page(int direction){auto next=navigation;next.move(direction,m_document);return show(next);}
+void VitaPdaUI::draw(bool has_map)const{
+ if(!m_white)return;
+ m_canvas.begin();
+ constexpr float uv[]={0,0,1,1},white[]={1,1,1,1},grey[]={.63f,.64f,.67f,1},
+  amber[]={1,.70f,.08f,1},bar[]={.12f,.13f,.16f,.96f},panel[]={.055f,.065f,.075f,.95f};
+ m_canvas.quad(m_white,{110.f/960,72.f/544,702.f/960,28.f/544},uv,bar);
+ for(unsigned i=0;i<m_tabs.size();++i){
+  const float x=110.f+702.f*i/m_tabs.size(),w=702.f/m_tabs.size();
+  if(navigation.tab==i)m_canvas.quad(m_white,{x/960,98.f/544,w/960,2.f/544},uv,amber);
+  m_canvas.quad(m_tabs[i],{(x+2)/960,74.f/544,(w-4)/960,24.f/544},uv,navigation.tab==i?amber:grey,1);
+ }
+ const bool map=navigation.tab==unsigned(VitaPdaTab::Map);
+ if(!map||!has_map){
+  m_canvas.quad(m_white,{110.f/960,138.f/544,702.f/960,297.f/544},uv,panel);
+  m_canvas.quad(m_body,{118.f/960,140.f/544,686.f/960,290.f/544},uv,white,1);
+ }
+ m_canvas.quad(m_title,{118.f/960,106.f/544,600.f/960,27.f/544},uv,amber,1);
+ if(!map)m_canvas.quad(m_page,{730.f/960,106.f/544,78.f/960,27.f/544},uv,grey,1);
+ m_canvas.quad(m_white,{110.f/960,441.f/544,702.f/960,28.f/544},uv,bar);
+ m_canvas.quad(map?m_map_hint:m_hint,{114.f/960,443.f/544,694.f/960,24.f/544},uv,white,1);
+ m_canvas.end();
+}
+void VitaPdaUI::release(){
+ m_cache.clear([](const auto&ids){glDeleteTextures(ids.size(),ids.data());});
+ glDeleteTextures(m_tabs.size(),m_tabs.data());m_tabs.fill(0);
+ for(GLuint*t:{&m_white,&m_hint,&m_map_hint}){if(*t)glDeleteTextures(1,t);*t=0;}
+ m_title=m_body=m_page=0;m_language=99;m_document={};m_canvas.release();
 }

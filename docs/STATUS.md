@@ -1,17 +1,24 @@
-# Status — 0.0.28
+# Status — 0.0.29
 
-Present: initial Sidorovich/Wolf/Allegro/USB route; Cordon–Garbage–Agroprom–Agroprom Underground transitions with confirmation and original loading screens; limited Seriy/Mole encounters; four actors on the Garbage entrance road; Strelok stash discovery, its original USB item and message, and the next objective to find Ghost. Inventory/trading, weapons, audio hooks, HUD/PDA, options and saves remain available.
+The route covers the initial Sidorovich/Wolf/Nimble/USB story, Cordon, Garbage, Agroprom and Agroprom Underground through Strelok's stash and the Find Ghost objective. Area changes have confirmation and original loading screens. Inventory, trade, weapons, dialogue, HUD, options and save slots are present.
 
-Incomplete: the Ghost mission itself and the rest of the campaign; most map population, underground mutants/controller and secondary exits; Bes/checkpoints and escort to Bes; looting for the new road encounter; further animation/UI fidelity and consistent performance. The road survivor uses the existing PM world model rather than the exact PB. The stash ladder is a contextual traversal, without a physical climbing animation.
+## Latest source snapshot
+- Garbage population includes Bes's group, additional bandits and Duty checkpoint actors. NPCs have patrol, noise investigation, reactions and cooperative combat behavior. This remains a limited encounter system, not full A-Life.
+- Original OGM cinematics are decoded directly from the player's archives with Theora/Vorbis/Ogg. No movie assets or converted movies are shipped in this repository. Audio buffer ownership/draining and the GSC logo's encoded green padding have fixes.
+- Sidorovich clips start from the original bind mesh. Trader and weapon pose banks allocate their final size once to avoid large transient growth.
+- Cordon structural texture selection and visibility priority for nearby vehicles/props have improvements.
+- Weapon presentation includes native draw/holster clips, looping idle/sprint and smooth aim transitions with GPU interpolation. Grenades retain native idle where no sprint clip exists.
+- The stash ladder has progressive traversal through the pipe: attach, hide weapon, move with the left stick, stop/reverse and return with Circle. A mid-ladder save resumes at the safe entry landing.
+- PDA tabs: Tasks, Map, Diary, Contacts, Ranking, Statistics and Encyclopedia. Map supports zoom/pan/recenter and original location/heading sprites with an independent fallback. Ranking is empty until score data exists; encyclopedia descriptions come from possessed items and recovered Strelok information.
 
-Save format 8 (23232 bytes) supports four maps and reads formats 1–7. Per-map memories retain their compact v5 representation; the new quest item follows global story progress. Settings remain format 3 (60 bytes).
+## Persistence
+Save format 9 is 27556 bytes and retains readers for formats 1–8. Four maps, progression and expanded encounter state are stored. Existing per-map memories retain the compact v5 representation. Settings remain format 3 (60 bytes). Presentation caches and navigation are transient.
 
-The 0.0.25 stair fix has been confirmed in Vita testing. Version 0.0.26 added the stash route; hardware testing confirmed the ladder in both directions, USB/message, saving and return to Agroprom. Transition cancellation with Circle was also confirmed.
+## Validation and limits
+Host sanitizer tests, original-resource tests and VitaSDK builds have been run locally. The public verification build uses generated artwork and silent PCM. Private fixture tests need the player's own original data.
 
-Version 0.0.27 added conservative 3D collision bounds without changing triangle order or stair thresholds. Host comparison on original underground geometry produced identical results for 4000 scenarios with a 4.73x aggregate speedup; the existing 3000-query Cordon comparison remained identical. These are host results, not a Vita FPS measurement. Pause resources and Strelok message pages are prepared during loading.
+Prior Vita feedback confirmed the basic stash route, area cancellation, recent rendering fixes and weapon draw/aim behavior. The latest holster/idle/sprint/ladder and PDA changes still need hardware confirmation; host simulations are not Vita FPS measurements. The target remains 30 FPS, with performance depending on location.
 
-A short 0.0.27 Vita route measured a cached pause-menu activation of 40 microseconds and an actual save write of about 96 milliseconds. Save-slot browser preparation still took about 6.5 seconds. An earlier 17-second outer frame included time spent choosing a slot and was not the write duration.
+The Ghost mission, later campaign/maps, full population/A-Life, underground mutants/controller, complete ranking and encyclopedic persistence, and further animation/UI fidelity remain unfinished. Contacts and diary pages reflect implemented progression rather than a complete simulation of all original PDA systems.
 
-Version 0.0.28 shares and prewarms the save/load browser, both sets of labels and four level previews. Each opening still checks the current files; only changed rows/details are regenerated. Host tests pass, including failures and cleanup; hardware timing of this change is pending. Initial loading performs the preparation work.
-
-No original fixtures, captures, dumps, private logs, user saves or private development VPKs are published.
+Original fixtures, captures, dumps, logs, saves and private development VPKs are excluded from publication.

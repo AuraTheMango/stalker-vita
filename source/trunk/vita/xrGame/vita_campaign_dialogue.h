@@ -68,3 +68,14 @@ inline std::vector<std::string> paginate_vita_campaign_text(std::string text){
  if(!text.empty())pages.push_back(std::move(text));
  return pages;
 }
+
+inline std::vector<std::string> read_vita_population_pages(const std::string&xml,unsigned kind){
+ const std::vector<const char*>keys=kind==0?std::vector<const char*>{"gar_hellcar_start_11","gar_hellcar_start_1111","gar_hellcar_start_111111"}:
+  kind==1?std::vector<const char*>{"gar_hellcar_start_3111","gar_hellcar_start_311111"}:
+  kind==2?std::vector<const char*>{"gar_dolg_blokpost_11","gar_dolg_blokpost_1111","gar_dolg_blokpost_111111"}:
+  std::vector<const char*>{"gar_hellcar_start_311131","gar_hellcar_start_31113111"};
+ std::vector<std::string> pages;
+ for(const char*key:keys){std::string text;if(!read_dialog_line(xml,key,text,8192))return {};
+  auto part=paginate_vita_campaign_text(text);pages.insert(pages.end(),part.begin(),part.end());}
+ return pages;
+}
