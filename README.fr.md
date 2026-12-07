@@ -10,7 +10,6 @@ Ce dépôt contient le code et les tests, sans données commerciales. Archives, 
 - [Contrôles](docs/CONTROLS.md)
 - [État actuel](docs/STATUS.md)
 - [Changements jusqu’à la 0.0.29](docs/CHANGELOG.md)
-- [Reprise du développement](HANDOFF_WSL.md)
 
 Le build de vérification utilise des sons muets et des visuels LiveArea de remplacement générés localement. Les VPK de développement avec sons/images du jeu ne sont pas publiés ici. Licences d’origine conservées ; projet non affilié à GSC Game World.
 

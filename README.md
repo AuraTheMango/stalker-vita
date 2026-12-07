@@ -33,7 +33,6 @@ These checks need no retail assets. Collision/model/map tests additionally requi
 - [Controls](docs/CONTROLS.md)
 - [Status and limitations](docs/STATUS.md)
 - [Changes through 0.0.29](docs/CHANGELOG.md)
-- [Portable development handoff](HANDOFF_WSL.md)
 - [Host tests](source/trunk/vita/tests/README.md)
 
 ## Credits and licensing
