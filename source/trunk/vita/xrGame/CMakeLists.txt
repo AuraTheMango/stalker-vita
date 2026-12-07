@@ -11,7 +11,7 @@ set(STALKER_ASSET_DIR "${CMAKE_SOURCE_DIR}/../../../../assets" CACHE PATH "Priva
 set(VITA_APP_NAME "Stalker Vita")
 set(VITA_TITLEID "STLK00001")
 # The Vita APP_VER field uses NN.NN. The project release version names the VPK.
-set(VITA_APP_VERSION "01.35")
+set(VITA_APP_VERSION "01.38")
 
 add_executable(stalker_vita
 	main.cpp
@@ -29,6 +29,7 @@ add_executable(stalker_vita
 target_compile_options(stalker_vita PRIVATE
 	-fno-operator-names
 	-Os
+    -fstack-usage
 )
 
 set_property(TARGET stalker_vita APPEND PROPERTY LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/vita_sce_gap.ld")
@@ -67,6 +68,13 @@ vita_create_vpk(stalker_vita-${PROJECT_VERSION}.vpk ${VITA_TITLEID} stalker_vita
     FILE "${STALKER_ASSET_DIR}/audio/shotgun_reload.pcm" audio/shotgun_reload.pcm
     FILE "${STALKER_ASSET_DIR}/audio/grenade_explosion.pcm" audio/grenade_explosion.pcm
     FILE "${STALKER_ASSET_DIR}/audio/silenced_shot.pcm" audio/silenced_shot.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/bloodsucker_attack.pcm" audio/bloodsucker_attack.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/bloodsucker_hit.pcm" audio/bloodsucker_hit.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/bloodsucker_death.pcm" audio/bloodsucker_death.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/controller_prepare.pcm" audio/controller_prepare.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/controller_attack.pcm" audio/controller_attack.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/controller_hit.pcm" audio/controller_hit.pcm
+    FILE "${STALKER_ASSET_DIR}/audio/controller_death.pcm" audio/controller_death.pcm
 	FILE "${STALKER_ASSET_DIR}/audio/pm_shot.pcm" audio/pm_shot.pcm
 	FILE "${STALKER_ASSET_DIR}/audio/guard_shot.pcm" audio/guard_shot.pcm
 	FILE "${STALKER_ASSET_DIR}/audio/pm_reload.pcm" audio/pm_reload.pcm

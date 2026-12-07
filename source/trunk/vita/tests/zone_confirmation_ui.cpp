@@ -16,7 +16,7 @@ struct Canvas{
 struct Texture{unsigned id=20;unsigned handle()const{return id;}};
 class VitaTraderUI{public:
  void draw_zone_confirmation(unsigned)const;
- std::array<unsigned,vita_zone_count>m_zone_questions{10,11,12,13};
+ std::array<unsigned,vita_zone_count>m_zone_questions{10,11,12,13,14};
  unsigned m_zone_white=1,m_zone_title=2,m_zone_choices=3;
  Texture talk_art;Canvas m_canvas;
 };

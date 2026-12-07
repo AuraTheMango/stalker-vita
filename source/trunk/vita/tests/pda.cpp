@@ -24,9 +24,9 @@ int main(){
   s.zone=3;s.story=6;doc=build_vita_pda_document(s);
   assert(doc.pages[0][0].text.find(language?"Find Strelok's information":"Trouver les informations")==0);
   s.story=7;doc=build_vita_pda_document(s,{},"Strelok text");
-  assert(doc.pages[6][0].text=="Strelok text"&&doc.pages[0][0].text.find(language?"Find Ghost":"Trouver Spectre")==0);
+  assert(doc.pages[6][0].text=="Strelok text"&&doc.pages[0][0].text.find(language?"Recover the military":"R\xe9" "cup\xe9rer les documents")==0&&doc.pages[0][1].text.find(language?"Find Ghost":"Trouver Spectre")==0);
   // Full campaign documents stay nonempty and bounded after every saved stage.
-  for(unsigned story=0;story<=7;++story)for(unsigned zone=0;zone<4;++zone){
+  for(unsigned story=0;story<=9;++story)for(unsigned zone=0;zone<vita_zone_count;++zone){
    s.story=story;s.zone=zone;doc=build_vita_pda_document(s);
    for(const auto&pages:doc.pages){assert(!pages.empty()&&pages.size()<=48);
     for(const auto&page:pages)assert(!page.title.empty()&&!page.text.empty()&&page.text.size()<=500);}

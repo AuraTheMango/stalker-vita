@@ -850,3 +850,43 @@ bool read_vita_weapon_hud(const void* model, size_t model_size, bool pistol,
 	clips = ranges;
 	return true;
 }
+
+bool read_vita_creature_model(const void*model,size_t model_size,const void*motion,size_t motion_size,
+ unsigned kind,std::vector<VitaStalkerMesh>&parts,VitaCreatureRanges&ranges){
+ if(!model||!motion||model_size>4u*1024u*1024u||motion_size>(kind==2?24u:4u)*1024u*1024u)return false;
+ const Chunk root{static_cast<const u8*>(model),model_size},animation{static_cast<const u8*>(motion),motion_size};
+ auto children=find_chunk(root,9);const auto params=find_chunk(animation,15);
+ const char*blood[]={"stand_idle_0","stand_run_0","stand_attack_0","stand_attack_1","stand_damaged_0","death_init"};
+ const char*control[]={"stand_idle_0","stand_walk_fwd_0","stand_attack_0","control_attack_0","critical_hit_torso_0","stand_die_0"};
+ const char*bar[]={"idle_0_0","idle_0_1","idle_talk_0","idle_talk_0","idle_0_2","idle_0_3"};
+ const auto names=kind==2?bar:kind==1?control:blood;
+ VitaCreatureRanges clips{};
+ size_t total=0;
+ for(unsigned i=0;i<clips.size();++i){
+  auto c=find_named_motion(animation,names[i]);u32 frames=0;
+  if(!c.read(frames)||!frames||frames>1000)return false;
+  const unsigned step=std::max(2u,(frames+11)/12);
+  clips[i]={total,(frames+step-1)/step,30.f/step};total+=clips[i].count;
+ }
+ std::vector<VitaStalkerMesh> result;u32 id;size_t bytes=0;
+ for(Chunk child;(child=children.next(id)).data;){
+  if(result.size()>=4)return false;
+  auto raw=find_chunk(child,3);u32 format=0;if(!raw.read(format))return false;
+  const bool two=format==0x240e3300u;VitaStalkerMesh mesh;Chunk stream;
+  if(!read_skin_mesh(child,two,mesh.vertices,mesh.indices,mesh.texture,stream))return false;
+  const size_t stride=mesh.vertices.size()*3;
+  if(!stride||total>(8u*1024u*1024u-bytes)/sizeof(float)/stride)return false;
+  mesh.walk_positions.resize(total*stride);bytes+=mesh.walk_positions.size()*sizeof(float);
+  for(unsigned i=0;i<clips.size();++i){
+   const auto clip=find_named_motion(animation,names[i]);auto header=clip;u32 frames=0;
+   header.read(frames);const unsigned step=std::max(2u,(frames+11)/12);
+   auto bind=mesh.vertices;Fvector unused;
+   if(!bake_animation(root,params,clip,false,stream.data+8,two?64:60,bind,unused,mesh.walk_positions,
+    false,nullptr,step,nullptr,{},false,8u*1024u*1024u,"bip01_spine",false,
+    mesh.walk_positions.data()+clips[i].first*stride,clips[i].count*stride))return false;
+  }
+  for(size_t i=0;i<mesh.vertices.size();++i)std::memcpy(mesh.vertices[i].position,mesh.walk_positions.data()+i*3,12);
+  result.push_back(std::move(mesh));
+ }
+ if(result.empty())return false;parts=std::move(result);ranges=clips;return true;
+}

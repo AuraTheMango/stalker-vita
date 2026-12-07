@@ -6,8 +6,8 @@
   },
   {
     "path": "source/trunk/vita/tests/README.md",
-    "source_sha256": "4ea6f1ac2a9888d034b5ae3358bc6e252fe6eaebd36440ac39d9faee429c21eb",
-    "export_sha256": "4ea6f1ac2a9888d034b5ae3358bc6e252fe6eaebd36440ac39d9faee429c21eb"
+    "source_sha256": "bc29b6f81b7fcc49418b74296bd6c28f5d80d0e304b191b75b94c662c99a31bb",
+    "export_sha256": "bc29b6f81b7fcc49418b74296bd6c28f5d80d0e304b191b75b94c662c99a31bb"
   },
   {
     "path": "source/trunk/vita/tests/assault_advance.cpp",
@@ -45,9 +45,14 @@
     "export_sha256": "84d5a726c168d190ffa1ad1dd4526b100094274840c84ddc2a271c6108ffbfe5"
   },
   {
+    "path": "source/trunk/vita/tests/bitmap_font.cpp",
+    "source_sha256": "ed6edd6fbb403b0a7dde1de34ffface535a37094ef08346e66c5f1a05172a7e3",
+    "export_sha256": "ed6edd6fbb403b0a7dde1de34ffface535a37094ef08346e66c5f1a05172a7e3"
+  },
+  {
     "path": "source/trunk/vita/tests/campaign.cpp",
-    "source_sha256": "60c05178d5f08d1cd9ebf8a70d4a6b8470232dd7d513fcb36e9e610dc92fc13b",
-    "export_sha256": "60c05178d5f08d1cd9ebf8a70d4a6b8470232dd7d513fcb36e9e610dc92fc13b"
+    "source_sha256": "91bb27abf85abd38e87588d50d700f6977a61a03e14c8cbf5d7da49f28ae5103",
+    "export_sha256": "91bb27abf85abd38e87588d50d700f6977a61a03e14c8cbf5d7da49f28ae5103"
   },
   {
     "path": "source/trunk/vita/tests/campaign_assets.py",
@@ -61,13 +66,13 @@
   },
   {
     "path": "source/trunk/vita/tests/campaign_interaction.cpp",
-    "source_sha256": "b3d3f1f97c4de4a1fdb69f1f42c045282cdd561f6d2b1310d8bd60d05da07a13",
-    "export_sha256": "b3d3f1f97c4de4a1fdb69f1f42c045282cdd561f6d2b1310d8bd60d05da07a13"
+    "source_sha256": "965d5b489fd80acc53e85d79a2d6109c4fc48c5924df3d8f99d2a1763af7d6ee",
+    "export_sha256": "965d5b489fd80acc53e85d79a2d6109c4fc48c5924df3d8f99d2a1763af7d6ee"
   },
   {
     "path": "source/trunk/vita/tests/campaign_maps.cpp",
-    "source_sha256": "cb0d9bcd0962987beae2c73497fc122e4d4224322c6fe729d3ecc6ca3a554166",
-    "export_sha256": "cb0d9bcd0962987beae2c73497fc122e4d4224322c6fe729d3ecc6ca3a554166"
+    "source_sha256": "4b780c993dae181a1180f5d65168729d6ea757f9919a85c274225fdc7aebdba3",
+    "export_sha256": "4b780c993dae181a1180f5d65168729d6ea757f9919a85c274225fdc7aebdba3"
   },
   {
     "path": "source/trunk/vita/tests/campaign_models.cpp",
@@ -76,8 +81,13 @@
   },
   {
     "path": "source/trunk/vita/tests/campaign_ui_cache.cpp",
-    "source_sha256": "f9d6024b41a5b1845886832213c14994a4cf64dfdf2d22c376f2ee8dc9ab8c29",
-    "export_sha256": "f9d6024b41a5b1845886832213c14994a4cf64dfdf2d22c376f2ee8dc9ab8c29"
+    "source_sha256": "c57945e544f4d7b250a9c70087b4d1c25901d5bfe5473c4c02f83393ca7c2f86",
+    "export_sha256": "c57945e544f4d7b250a9c70087b4d1c25901d5bfe5473c4c02f83393ca7c2f86"
+  },
+  {
+    "path": "source/trunk/vita/tests/check_save_stack.py",
+    "source_sha256": "b78386107a82c7cb638142bfcf3c5da6848d730ab3bf9d16c7a6d2da8edcc231",
+    "export_sha256": "b78386107a82c7cb638142bfcf3c5da6848d730ab3bf9d16c7a6d2da8edcc231"
   },
   {
     "path": "source/trunk/vita/tests/cinematic_player.cpp",
@@ -110,14 +120,29 @@
     "export_sha256": "a37158473342aeb7e19174f569f61de7b8d9fad90d0ba32e0dabd49685252c2d"
   },
   {
+    "path": "source/trunk/vita/tests/creatures.cpp",
+    "source_sha256": "a3b5d70b2d2fa4938e64c9dc6bbbe631b39ddbdc26024dbfc9ada5ec537c8106",
+    "export_sha256": "a3b5d70b2d2fa4938e64c9dc6bbbe631b39ddbdc26024dbfc9ada5ec537c8106"
+  },
+  {
     "path": "source/trunk/vita/tests/dialogue_ui.cpp",
-    "source_sha256": "21f26a84126fb1e433e69bd26aad0d3f6771cf1a774a72616d62deba08c7eec7",
-    "export_sha256": "21f26a84126fb1e433e69bd26aad0d3f6771cf1a774a72616d62deba08c7eec7"
+    "source_sha256": "9985b8ca2a85ccdb64617517bd9a807b61972cd08e0f9231a20f4dc51d0af062",
+    "export_sha256": "9985b8ca2a85ccdb64617517bd9a807b61972cd08e0f9231a20f4dc51d0af062"
   },
   {
     "path": "source/trunk/vita/tests/economy.cpp",
     "source_sha256": "1a8a8624aec52ea531483efd9f7cd177d93951c33c7a270e707e81c22d429633",
     "export_sha256": "1a8a8624aec52ea531483efd9f7cd177d93951c33c7a270e707e81c22d429633"
+  },
+  {
+    "path": "source/trunk/vita/tests/expansion.cpp",
+    "source_sha256": "cd73e845abb7f7293b8bf1aaaded178d83db1734c7355ee86a2d20997f516790",
+    "export_sha256": "cd73e845abb7f7293b8bf1aaaded178d83db1734c7355ee86a2d20997f516790"
+  },
+  {
+    "path": "source/trunk/vita/tests/expansion_ground.cpp",
+    "source_sha256": "2103c1fa9921cefb7f561f484b9c23a04c7016bd8407ad0dfd1a3bad95a9992b",
+    "export_sha256": "2103c1fa9921cefb7f561f484b9c23a04c7016bd8407ad0dfd1a3bad95a9992b"
   },
   {
     "path": "source/trunk/vita/tests/extract_original.py",
@@ -126,8 +151,8 @@
   },
   {
     "path": "source/trunk/vita/tests/gameplay.cpp",
-    "source_sha256": "3ea9c2cbc967dace18eb40bdf928f1be0216f9375862b0476da99d7237859c42",
-    "export_sha256": "3ea9c2cbc967dace18eb40bdf928f1be0216f9375862b0476da99d7237859c42"
+    "source_sha256": "170cf598be49b7c7e6099bd7c04e46a46b57628a2ed3efd578a07df72fbef396",
+    "export_sha256": "170cf598be49b7c7e6099bd7c04e46a46b57628a2ed3efd578a07df72fbef396"
   },
   {
     "path": "source/trunk/vita/tests/garbage_population.cpp",
@@ -151,8 +176,8 @@
   },
   {
     "path": "source/trunk/vita/tests/inventory_ui.cpp",
-    "source_sha256": "9a518468efce01f729b3035d9c81c40288f3bd8a22b2138c09cc1a0be7e0073c",
-    "export_sha256": "9a518468efce01f729b3035d9c81c40288f3bd8a22b2138c09cc1a0be7e0073c"
+    "source_sha256": "f9d3866daa5175f5d078a5386cb7e0f85b3dfa41dc88c5a9c715ef885cd98d5c",
+    "export_sha256": "f9d3866daa5175f5d078a5386cb7e0f85b3dfa41dc88c5a9c715ef885cd98d5c"
   },
   {
     "path": "source/trunk/vita/tests/item_crops.cpp",
@@ -161,8 +186,13 @@
   },
   {
     "path": "source/trunk/vita/tests/ladder_motion.cpp",
-    "source_sha256": "1591d973b690809632e4bf87f95444f85aef58cc96351c1434f6849e21693bcb",
-    "export_sha256": "1591d973b690809632e4bf87f95444f85aef58cc96351c1434f6849e21693bcb"
+    "source_sha256": "2a7c656eb42c69ce9f01a8f14bc3c24918f2bae7e4e3f3ac88c1ff210654c5d0",
+    "export_sha256": "2a7c656eb42c69ce9f01a8f14bc3c24918f2bae7e4e3f3ac88c1ff210654c5d0"
+  },
+  {
+    "path": "source/trunk/vita/tests/ladder_release.cpp",
+    "source_sha256": "9aaeb710aa38ec41f2cd5026d95dd82f18dd44fea67f37daafac584adb40f75d",
+    "export_sha256": "9aaeb710aa38ec41f2cd5026d95dd82f18dd44fea67f37daafac584adb40f75d"
   },
   {
     "path": "source/trunk/vita/tests/menus.cpp",
@@ -178,6 +208,11 @@
     "path": "source/trunk/vita/tests/model_stubs/xrCore.h",
     "source_sha256": "9e279b12a026e23b7041a6a34b4c1aecd8e643480b2c4d22884b4aaf15d2a5ca",
     "export_sha256": "9e279b12a026e23b7041a6a34b4c1aecd8e643480b2c4d22884b4aaf15d2a5ca"
+  },
+  {
+    "path": "source/trunk/vita/tests/native_ui_text.cpp",
+    "source_sha256": "c4d8363baa0ba8898f3e75a7f9a09bce4ce6b8be5480359c77d1a4df1ad0b09e",
+    "export_sha256": "c4d8363baa0ba8898f3e75a7f9a09bce4ce6b8be5480359c77d1a4df1ad0b09e"
   },
   {
     "path": "source/trunk/vita/tests/npc_models.cpp",
@@ -196,8 +231,8 @@
   },
   {
     "path": "source/trunk/vita/tests/pda.cpp",
-    "source_sha256": "2910e727a0e5c6884176af4b79f3c95bb0c8ade0e7758d2ec5213e5832000450",
-    "export_sha256": "2910e727a0e5c6884176af4b79f3c95bb0c8ade0e7758d2ec5213e5832000450"
+    "source_sha256": "5a78c1c080e0a0b7235798e220d04109b90a3fbb8e2668174108c95b54086ff1",
+    "export_sha256": "5a78c1c080e0a0b7235798e220d04109b90a3fbb8e2668174108c95b54086ff1"
   },
   {
     "path": "source/trunk/vita/tests/pda_map.cpp",
@@ -295,9 +330,19 @@
     "export_sha256": "ffa046da0fc20ab9de2e115ec009ed1d1970253023ae80db3af166a155458f9e"
   },
   {
+    "path": "source/trunk/vita/tests/regional_models.cpp",
+    "source_sha256": "e68d875f5f5a8669f6b9ada3f6baa3108dac0e3cec83066919559c4cd3942419",
+    "export_sha256": "e68d875f5f5a8669f6b9ada3f6baa3108dac0e3cec83066919559c4cd3942419"
+  },
+  {
+    "path": "source/trunk/vita/tests/regional_population.cpp",
+    "source_sha256": "6b210bea474c62526caa93c2b8553548199264548a73e63aaf583b259553237b",
+    "export_sha256": "6b210bea474c62526caa93c2b8553548199264548a73e63aaf583b259553237b"
+  },
+  {
     "path": "source/trunk/vita/tests/save_browser.cpp",
-    "source_sha256": "d45ff4d7be9e7c968caefa815b0d6f5884a53df002ed3c4d0da1b023a67da1c5",
-    "export_sha256": "d45ff4d7be9e7c968caefa815b0d6f5884a53df002ed3c4d0da1b023a67da1c5"
+    "source_sha256": "473e0cb69e85d8f4ad851d8efea336cf3aa2888a092f5f99f426e4e0827a0589",
+    "export_sha256": "473e0cb69e85d8f4ad851d8efea336cf3aa2888a092f5f99f426e4e0827a0589"
   },
   {
     "path": "source/trunk/vita/tests/save_migration19.cpp",
@@ -313,6 +358,11 @@
     "path": "source/trunk/vita/tests/save_slots.cpp",
     "source_sha256": "475ba0554b4c07eb89c3b832282d413f87696d53ee85e76b98689a8f5cf2a50b",
     "export_sha256": "475ba0554b4c07eb89c3b832282d413f87696d53ee85e76b98689a8f5cf2a50b"
+  },
+  {
+    "path": "source/trunk/vita/tests/save_stack.cpp",
+    "source_sha256": "4150c87fad41e3ca53f3e08859b666c5437983a221dcc9e8b8c6a66fe6796e9f",
+    "export_sha256": "4150c87fad41e3ca53f3e08859b666c5437983a221dcc9e8b8c6a66fe6796e9f"
   },
   {
     "path": "source/trunk/vita/tests/save_ui.cpp",
@@ -336,8 +386,8 @@
   },
   {
     "path": "source/trunk/vita/tests/strelok.cpp",
-    "source_sha256": "5dbca51e0ded078f48b3d220da1ef6838b27ffa0a689c0f048946918680b5921",
-    "export_sha256": "5dbca51e0ded078f48b3d220da1ef6838b27ffa0a689c0f048946918680b5921"
+    "source_sha256": "735a649b72a06685d42faa50b0136d209b13c36f5d6783d556d3a7d8b4876ce6",
+    "export_sha256": "735a649b72a06685d42faa50b0136d209b13c36f5d6783d556d3a7d8b4876ce6"
   },
   {
     "path": "source/trunk/vita/tests/theora_original.cpp",
@@ -360,6 +410,11 @@
     "export_sha256": "a297b6f15a05fab9843cac2202d00589714ea15c5711a4f79fe78c2049d5a629"
   },
   {
+    "path": "source/trunk/vita/tests/underground.cpp",
+    "source_sha256": "ea225754c81aa867755e94fb7838581d5e9fe137d4a174173b41534145307a60",
+    "export_sha256": "ea225754c81aa867755e94fb7838581d5e9fe137d4a174173b41534145307a60"
+  },
+  {
     "path": "source/trunk/vita/tests/weapon_bank_memory.cpp",
     "source_sha256": "f3fee5e82cf7ddef26493bc55e04f1a9f2b49baacc5670e9c14b89e7b413805e",
     "export_sha256": "f3fee5e82cf7ddef26493bc55e04f1a9f2b49baacc5670e9c14b89e7b413805e"
@@ -376,8 +431,8 @@
   },
   {
     "path": "source/trunk/vita/tests/zone_confirmation_ui.cpp",
-    "source_sha256": "87272bb4b909cf99192d2614216d5fb907dc3a5a3dcf5652d13f559b3424fb96",
-    "export_sha256": "87272bb4b909cf99192d2614216d5fb907dc3a5a3dcf5652d13f559b3424fb96"
+    "source_sha256": "34c2efa134dfd38c2d5864c2a301477c435b0fda95941924e7b5d893279c09ad",
+    "export_sha256": "34c2efa134dfd38c2d5864c2a301477c435b0fda95941924e7b5d893279c09ad"
   },
   {
     "path": "source/trunk/vita/tests/zone_textures.cpp",
@@ -1981,13 +2036,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/CMakeLists.txt",
-    "source_sha256": "3809d3061472505aae25a79e4bdac5f3eed4f1122d7b120c0be192d6bfa549ea",
-    "export_sha256": "dd594c017a6b26acf049dece579ec42763bb0e83ec871fb2e6243c559f5176aa"
+    "source_sha256": "35e64c39717fd1417c73cbb2bb696b4ee4b6dead76983fd1e0fdcf1d816038bf",
+    "export_sha256": "6db5053e71f5429353cc3ae60694cc1b87fb5800246c2f64a4c2cdeb6e846e24"
   },
   {
     "path": "source/trunk/vita/xrGame/main.cpp",
-    "source_sha256": "1fe022039b9189764ae12e6241e504f11f3afebd497f3b6e0d3773fed91adec9",
-    "export_sha256": "1fe022039b9189764ae12e6241e504f11f3afebd497f3b6e0d3773fed91adec9"
+    "source_sha256": "9c27756483d6ea355efd1948e042b3da6b51a5cadfc7981d570ffb4c2cfb4974",
+    "export_sha256": "9c27756483d6ea355efd1948e042b3da6b51a5cadfc7981d570ffb4c2cfb4974"
   },
   {
     "path": "source/trunk/vita/xrGame/sce_sys/livearea/contents/template.xml",
@@ -2005,14 +2060,19 @@
     "export_sha256": "3c4b78087b235b2575a815d9d52655ee71701d9d3600b306d1bae7b2c4575785"
   },
   {
+    "path": "source/trunk/vita/xrGame/vita_bitmap_font.h",
+    "source_sha256": "eeaa4fe7a9305306a0244aa91523477735c681fdd48f9defe56591c31bc4846e",
+    "export_sha256": "eeaa4fe7a9305306a0244aa91523477735c681fdd48f9defe56591c31bc4846e"
+  },
+  {
     "path": "source/trunk/vita/xrGame/vita_button_gesture.h",
     "source_sha256": "c55ea0ba8420685ee5968029a6d953b63d2f2c7e915ed929067a59194e0fc882",
     "export_sha256": "c55ea0ba8420685ee5968029a6d953b63d2f2c7e915ed929067a59194e0fc882"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_campaign.h",
-    "source_sha256": "832806a6dd4310630975c6820aa18d66bdbb87e8e4b5fb46ae9d3a80db0e27a8",
-    "export_sha256": "832806a6dd4310630975c6820aa18d66bdbb87e8e4b5fb46ae9d3a80db0e27a8"
+    "source_sha256": "33b6a50b956707134bbb88f04341ec57e0ff38457c65b411b4c1e3e1cf65f56e",
+    "export_sha256": "33b6a50b956707134bbb88f04341ec57e0ff38457c65b411b4c1e3e1cf65f56e"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_campaign_dialogue.h",
@@ -2051,13 +2111,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_game_audio.cpp",
-    "source_sha256": "08fefdf409a4b1d995c6428c31beae604389f1e85c94ad0701722fd5bc4dbf5b",
-    "export_sha256": "08fefdf409a4b1d995c6428c31beae604389f1e85c94ad0701722fd5bc4dbf5b"
+    "source_sha256": "d52b37aed3278aac88f0d1e30627ad72c3d1d4b005ddf898eb0e87f5988e7fa6",
+    "export_sha256": "d52b37aed3278aac88f0d1e30627ad72c3d1d4b005ddf898eb0e87f5988e7fa6"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_game_audio.h",
-    "source_sha256": "928ed2bb532d4d402c13cb190f2e6abdca0219a2062dc5c200a9fc41f16dadf7",
-    "export_sha256": "928ed2bb532d4d402c13cb190f2e6abdca0219a2062dc5c200a9fc41f16dadf7"
+    "source_sha256": "229a3275d07d135afea3cc9a943d9c48893eae71ad1e0909a5121dc69e38abd0",
+    "export_sha256": "229a3275d07d135afea3cc9a943d9c48893eae71ad1e0909a5121dc69e38abd0"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_garbage_population.h",
@@ -2096,8 +2156,8 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_inventory.h",
-    "source_sha256": "e474a4bf9f8c52c884317d38f89f80e4ba0bc245b2c62e3321b0f01b55e3e026",
-    "export_sha256": "e474a4bf9f8c52c884317d38f89f80e4ba0bc245b2c62e3321b0f01b55e3e026"
+    "source_sha256": "817602756718397c3645e5c8416196645d989ed6dee4f15a50b6d5b8c8a8f4e8",
+    "export_sha256": "817602756718397c3645e5c8416196645d989ed6dee4f15a50b6d5b8c8a8f4e8"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_inventory_ui.h",
@@ -2106,13 +2166,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_item_catalog.h",
-    "source_sha256": "acd3fe28ed1347ef1250ec4f6348caf13013bfa451a5bfdb5b15f753357db43f",
-    "export_sha256": "acd3fe28ed1347ef1250ec4f6348caf13013bfa451a5bfdb5b15f753357db43f"
+    "source_sha256": "85c40fbeb03229a2ed6ea16c03b54796fbb3874cd4976b75724979f2da343650",
+    "export_sha256": "85c40fbeb03229a2ed6ea16c03b54796fbb3874cd4976b75724979f2da343650"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_ladder_motion.h",
-    "source_sha256": "f9055c04bf0fe6f6a4e92cc6399bf50ea8a0531baef0a008ded1d06834d7af04",
-    "export_sha256": "f9055c04bf0fe6f6a4e92cc6399bf50ea8a0531baef0a008ded1d06834d7af04"
+    "source_sha256": "1218c4c161b118d4161f025d74e57be6c4f546add5806b71588e62db57db3ad2",
+    "export_sha256": "1218c4c161b118d4161f025d74e57be6c4f546add5806b71588e62db57db3ad2"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_loading_screen.h",
@@ -2136,8 +2196,8 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_npc_battle.h",
-    "source_sha256": "b8589a53be3a6474b38cd1614e6ad5acbf7e3350aebc690335b08000d14508a1",
-    "export_sha256": "b8589a53be3a6474b38cd1614e6ad5acbf7e3350aebc690335b08000d14508a1"
+    "source_sha256": "cf6b3fcb6ca86732a27fd0fc171b36e5645c4276fccc91d5fff820e169029331",
+    "export_sha256": "cf6b3fcb6ca86732a27fd0fc171b36e5645c4276fccc91d5fff820e169029331"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_ogg_decoder.cpp",
@@ -2156,8 +2216,13 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_pda.h",
-    "source_sha256": "8e515921009358e5e3b7e82d5fe76e57d80797dcd1659c5ff8169e7cc0905012",
-    "export_sha256": "8e515921009358e5e3b7e82d5fe76e57d80797dcd1659c5ff8169e7cc0905012"
+    "source_sha256": "f1147a17c2d2f3369a213a2de6f3cee388f4b8b364465cf89878c66970c8e6fc",
+    "export_sha256": "f1147a17c2d2f3369a213a2de6f3cee388f4b8b364465cf89878c66970c8e6fc"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_pda_history.h",
+    "source_sha256": "181c6dc015af3f28e686328b4d66c21396b63dd6ae426a366e2513cec62214c8",
+    "export_sha256": "181c6dc015af3f28e686328b4d66c21396b63dd6ae426a366e2513cec62214c8"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_pda_marker.h",
@@ -2190,14 +2255,19 @@
     "export_sha256": "fb41ad2ada8c3a5c240a65908ee46585c16eac6990ca675441ec82c1d9108a6f"
   },
   {
+    "path": "source/trunk/vita/xrGame/vita_regional_population.h",
+    "source_sha256": "b7074f97e5ac488bf6a0abe605662ebbfa3234fd8e74c92a973144aa81cc47cb",
+    "export_sha256": "b7074f97e5ac488bf6a0abe605662ebbfa3234fd8e74c92a973144aa81cc47cb"
+  },
+  {
     "path": "source/trunk/vita/xrGame/vita_save.cpp",
-    "source_sha256": "31ded92f1488774e61a839fab7945f4ace81a8b4282d3c187e2894079923c9f5",
-    "export_sha256": "31ded92f1488774e61a839fab7945f4ace81a8b4282d3c187e2894079923c9f5"
+    "source_sha256": "9ecd7e9bd2aa2c07e701012fe050adfb2b11b891f7319076bad2148133c25b76",
+    "export_sha256": "9ecd7e9bd2aa2c07e701012fe050adfb2b11b891f7319076bad2148133c25b76"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_save.h",
-    "source_sha256": "d370f60051ac106a51455a9f305e059539cc8098887ff13f6ea665dcb22e8fbe",
-    "export_sha256": "d370f60051ac106a51455a9f305e059539cc8098887ff13f6ea665dcb22e8fbe"
+    "source_sha256": "5c25965207e90e4af385f007c2047e0ba47f138c6e11ea8ee7e0b73b6598632f",
+    "export_sha256": "5c25965207e90e4af385f007c2047e0ba47f138c6e11ea8ee7e0b73b6598632f"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_save_ui.h",
@@ -2221,23 +2291,23 @@
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_model.cpp",
-    "source_sha256": "125d5274f9258035f8a972969213144aba540f185c0251cf4375a8b3d35c1fe4",
-    "export_sha256": "125d5274f9258035f8a972969213144aba540f185c0251cf4375a8b3d35c1fe4"
+    "source_sha256": "eaca8515e5b6661956fbc4b01311cdca1bc12d5377283f8ed347efbe5217dade",
+    "export_sha256": "eaca8515e5b6661956fbc4b01311cdca1bc12d5377283f8ed347efbe5217dade"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_model.h",
-    "source_sha256": "2bc2aaa177f7c8c3bf59be8326977bbdb134996deb799de688be67ad60d7be3e",
-    "export_sha256": "2bc2aaa177f7c8c3bf59be8326977bbdb134996deb799de688be67ad60d7be3e"
+    "source_sha256": "86c7e59f868642d4938fff7ec152c67a900ac8737497f38889ae55a4c4c8739a",
+    "export_sha256": "86c7e59f868642d4938fff7ec152c67a900ac8737497f38889ae55a4c4c8739a"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_ui.cpp",
-    "source_sha256": "d961135191b15261d68dda5a81698942a1199eb6d1f9c670f860a7856ce9da77",
-    "export_sha256": "d961135191b15261d68dda5a81698942a1199eb6d1f9c670f860a7856ce9da77"
+    "source_sha256": "d5f2f1b9aef2f54e3fd86c637813a68bb66cdbbb2c09f81b9b8765d1c3d70b32",
+    "export_sha256": "d5f2f1b9aef2f54e3fd86c637813a68bb66cdbbb2c09f81b9b8765d1c3d70b32"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_trader_ui.h",
-    "source_sha256": "b15dd0e8822bff9e98d98cba4d893b4fe389621f9c719d36f7581333a3c8de93",
-    "export_sha256": "b15dd0e8822bff9e98d98cba4d893b4fe389621f9c719d36f7581333a3c8de93"
+    "source_sha256": "473b06926e28af56e64893af71c2ed2871c3b18575d3d37c395696669fee2f5c",
+    "export_sha256": "473b06926e28af56e64893af71c2ed2871c3b18575d3d37c395696669fee2f5c"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_ui_canvas.h",
@@ -2248,6 +2318,11 @@
     "path": "source/trunk/vita/xrGame/vita_ui_page_cache.h",
     "source_sha256": "6a3d6e802b659d5278a22842cf398cb2730d37a7373ab499abe04ebc2ef4772f",
     "export_sha256": "6a3d6e802b659d5278a22842cf398cb2730d37a7373ab499abe04ebc2ef4772f"
+  },
+  {
+    "path": "source/trunk/vita/xrGame/vita_underground.h",
+    "source_sha256": "48af89a4d8a4db0ba236869f3f4c0237fcdc452b77a74f45489982a81f258a4b",
+    "export_sha256": "48af89a4d8a4db0ba236869f3f4c0237fcdc452b77a74f45489982a81f258a4b"
   },
   {
     "path": "source/trunk/vita/xrGame/vita_weapon_motion.h",

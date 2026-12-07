@@ -113,7 +113,9 @@ bool VitaGameAudio::initialize(bool menu_music)
 		"app0:audio/crow1.pcm",
 		"app0:audio/crow2.pcm",
         "app0:audio/rifle_shot.pcm","app0:audio/rifle_reload.pcm","app0:audio/shotgun_reload.pcm",
-        "app0:audio/grenade_explosion.pcm","app0:audio/silenced_shot.pcm"
+        "app0:audio/grenade_explosion.pcm","app0:audio/silenced_shot.pcm",
+        "app0:audio/bloodsucker_attack.pcm","app0:audio/bloodsucker_hit.pcm","app0:audio/bloodsucker_death.pcm",
+        "app0:audio/controller_prepare.pcm","app0:audio/controller_attack.pcm","app0:audio/controller_hit.pcm","app0:audio/controller_death.pcm"
 	};
 	static_assert(sizeof(paths) / sizeof(paths[0]) == static_cast<unsigned>(VitaSound::Count));
 	for (unsigned i = 0; !menu_music && i < m_samples.size(); ++i)

@@ -2,20 +2,27 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
 
 // clmbl#5, Agroprom underground. The bends follow the original pipe, not a
 // diagonal between the two quest markers. Body clearance is 1.20m in the pipe.
 class VitaLadderMotion {
 public:
  using Point=std::array<float,3>;
- inline static constexpr std::array<Point,10> route={{
+ inline static constexpr std::array<Point,11> route={{
   {-87.f,-15.870f,-71.5f},{-85.8f,-14.67f,-71.f},{-83.4f,-14.37f,-71.f},
   {-83.15f,-14.f,-70.86f},{-83.15f,-6.8732f,-70.86f},
   {-82.10f,-5.0732f,-70.85f},{-80.75f,-4.9232f,-70.85f},
-  {-78.65f,-5.0732f,-70.85f},{-78.20f,-5.8232f,-70.85f},{-78.f,-6.8732f,-70.86f}
+  {-78.65f,-5.0732f,-70.85f},{-78.20f,-5.8232f,-70.85f},{-78.f,-6.8732f,-70.86f},
+  {-77.f,-6.8732f,-71.f}
  }};
  struct Pose{Point feet{};float eye_height=1.1f,yaw=0,pitch=1.57f;};
  static float distance(Point a,Point b){float n=0;for(unsigned i=0;i<3;++i)n+=(a[i]-b[i])*(a[i]-b[i]);return std::sqrt(n);}
+
+ static float distance_to(size_t point){float n=0;for(size_t i=1;i<=point&&i<route.size();++i)n+=distance(route[i-1],route[i]);return n;}
+ static float lower_rungs(){return distance_to(3);}
+ static float upper_rungs(){return distance_to(4);}
+ static float upper_exit_commit(){return std::max(lower_rungs(),upper_rungs()-.65f);}
  static float length(){float n=0;for(size_t i=1;i<route.size();++i)n+=distance(route[i-1],route[i]);return n;}
  // Capsule traces at five radial points. Extend segment ends past the ray's
  // 35mm origin tolerance so a thin wall cannot disappear between short steps.
@@ -51,12 +58,13 @@ public:
   for(const auto&end:{route.front(),route.back()}){
    float floor=end[1];const float pos[]={end[0],end[1]+.05f,end[2]},up[]={0,1,0};
    if(!ground.height_at(end[0],end[2],floor,.25f,.25f,floor)||
-      std::abs(floor-end[1])>.1f||ground.blocks_ray(pos,up,1.8f))return false;
+      std::abs(floor-end[1])>.1f||ground.blocks_ray(pos,up,1.8f)||!clear(ground,end,end,1.8f))return false;
   }
   // Check once when attaching; no collision search or allocation each frame.
   if(!route_verified&&!route_clear(ground))return false;
   m_stage=1;m_from_top=from_top;m_origin=feet;m_eye=eye_height;m_yaw=yaw;m_pitch=pitch;
   m_progress=from_top?length():0;m_clock=m_sway=m_look_x=m_look_y=0;m_return=false;
+  m_approach=from_top;m_exit_direction=0;
   return true;
  }
  // axis: up = positive world ascent, down = descent. No input means stop.
@@ -69,10 +77,21 @@ public:
   m_look_y=std::clamp(m_look_y+look_y*dt,-.25f,.25f);
   if(m_stage==1){m_clock=std::min(.35f,m_clock+dt);if(hidden&&m_clock>=.35f){m_stage=2;m_clock=0;}return false;}
   if(m_stage==3){m_clock+=dt;if(m_clock>=.25f){m_stage=0;return true;}return false;}
-  axis=m_return?(m_from_top?1.f:-1.f):std::isfinite(axis)?std::clamp(axis,-1.f,1.f):0;
+
+  // Only the vertical rungs are manual. Once their end is crossed, carry the
+  // player through the pipe bend to a supported landing, even if the stick is released.
+  const bool approach=m_approach&&!m_return;
+  axis=m_return?(m_from_top?1.f:-1.f):approach?-1.f:
+    m_exit_direction?float(m_exit_direction):std::isfinite(axis)?std::clamp(axis,-1.f,1.f):0;
   if(std::abs(axis)<.15f)return false;
   const float step=axis*1.4f*dt,previous=m_progress;
-  m_progress=std::clamp(m_progress+step,0.f,length());m_sway+=std::abs(m_progress-previous);
+  m_progress=std::clamp(m_progress+step,0.f,length());
+  if(approach&&m_progress<=upper_rungs()){m_progress=upper_rungs();m_approach=false;}
+  if(!m_return&&!approach&&!m_exit_direction){
+   if(axis>0&&m_progress>=upper_exit_commit())m_exit_direction=1;
+   else if(axis<0&&previous>=lower_rungs()&&m_progress<=lower_rungs())m_exit_direction=-1;
+  }
+  m_sway+=std::abs(m_progress-previous);
   if((axis>0&&m_progress>=length())||(axis<0&&m_progress<=0)){m_stage=3;m_clock=0;}
   return false;
  }
@@ -94,6 +113,17 @@ public:
   }
   return {feet,eye+bob,yaw,pitch};
  }
+
+ bool offers(bool from_top,const Point&feet,float yaw,uint64_t now)const{
+  if(active()||now<m_prompt_until)return false;
+  const auto&entry=from_top?route.back():route.front();
+  if(std::hypot(feet[0]-entry[0],feet[2]-entry[2])>=1.3f||std::abs(feet[1]-entry[1])>=.8f)return false;
+  const auto&mouth=from_top?route[9]:route[3];
+  const float dx=mouth[0]-feet[0],dz=mouth[2]-feet[2],n=std::hypot(dx,dz);
+  return n>.01f&&(std::sin(yaw)*dx+std::cos(yaw)*dz)>=n*.5f;
+ }
+ void suppress_prompt(uint64_t now){m_prompt_until=now+750000;}
+ bool automatic()const{return active()&&(m_return||m_approach||m_exit_direction||m_stage==3);}
  bool active()const{return m_stage!=0;}
  bool waiting_for_weapon()const{return m_stage==1;}
  Point checkpoint()const{return m_from_top?route.back():route.front();}
@@ -102,6 +132,6 @@ public:
  float progress()const{return m_progress;}
  void reset(){*this=VitaLadderMotion{};}
 private:
- unsigned m_stage=0;bool m_from_top=false,m_return=false;Point m_origin{};
+ unsigned m_stage=0;bool m_from_top=false,m_return=false,m_approach=false;int m_exit_direction=0;uint64_t m_prompt_until=0;Point m_origin{};
  float m_progress=0,m_clock=0,m_eye=1.7f,m_yaw=0,m_pitch=1.57f,m_sway=0,m_look_x=0,m_look_y=0;
 };

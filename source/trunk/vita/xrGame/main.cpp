@@ -13,6 +13,7 @@
 #include "vita_trader_ui.h"
 #include "vita_hud.h"
 #include "vita_pda_ui.h"
+#include "vita_bitmap_font.h"
 #include "vita_loading_screen.h"
 #include "vita_inventory_ui.h"
 #include "vita_grenades.h"
@@ -2082,7 +2083,7 @@ static bool load_trader_model(const VitaGLDebugRenderer& renderer, VitaGLVertexB
 	return true;
 }
 
-static void read_stalker_clips(std::vector<u8>& params, std::vector<u8>& keys, std::vector<u8>* walk, std::vector<u8>* unarmed, std::array<VitaNpcMotions, 3>& npc_motions)
+static void read_stalker_clips(std::vector<u8>& params, std::vector<u8>& keys, std::vector<u8>* walk, std::vector<u8>* unarmed, std::array<VitaNpcMotions, 3>& npc_motions,VitaNpcMotions* civilian=nullptr)
 {
 	string_path path;
 	const auto* asset = FS.exist(path, "$fs_root$", "gamedata\\meshes\\actors\\stalker_animation.omf");
@@ -2116,6 +2117,8 @@ static void read_stalker_clips(std::vector<u8>& params, std::vector<u8>& keys, s
 		for (unsigned actor=0;actor<3;++actor)
 			for (unsigned clip=0;clip<6;++clip)
 				read_chunk(animations->open_chunk(slots[actor][clip]), npc_motions[actor][clip], 256u * 1024u);
+        if(civilian){const unsigned ids[]={654,656,1414,1414,1414,78};
+         for(unsigned i=0;i<6;++i)read_chunk(animations->open_chunk(ids[i]),(*civilian)[i],256u*1024u);}
 		FS.r_close(animations);
 	}
 	FS.r_close(motion);
@@ -2283,6 +2286,55 @@ static bool load_stalker_model(const VitaGLDebugRenderer& renderer, const char* 
 		write_boot_log(g_boot_log,"debug_npc_animation gpu_fallback=1\n");
 	}
 	return true;
+}
+
+
+struct VitaCreatureVisual {
+ std::array<StalkerVisual,4>parts;
+ VitaCreatureRanges clips{};
+ bool ready=false;
+};
+static bool load_creature_visual(const VitaGLDebugRenderer&renderer,unsigned kind,VitaCreatureVisual&out){
+ const char*models[]={"gamedata\\meshes\\monsters\\krovosos\\krovosos.ogf",
+  "gamedata\\meshes\\monsters\\kontroler\\kontroler_2.ogf","gamedata\\meshes\\actors\\barman\\barman.ogf"};
+ const char*motions[]={"gamedata\\meshes\\monsters\\bloodsucker_animations.omf",
+  "gamedata\\meshes\\monsters\\kontroller.omf","gamedata\\meshes\\actors\\barman_animation.omf"};
+ if(kind>2)return false;
+ std::vector<u8>b,m;
+ const auto read=[&](const char*name,std::vector<u8>&bytes){
+  string_path path;const auto*f=FS.exist(path,"$fs_root$",name);
+  if(!f||f->size_real>24u*1024u*1024u)return false;
+  IReader*r=FS.r_open(path);if(!r)return false;
+  bytes.assign(static_cast<const u8*>(r->pointer()),static_cast<const u8*>(r->pointer())+r->length());FS.r_close(r);return true;
+ };
+ if(!read(models[kind],b)||!read(motions[kind],m))return false;
+ std::vector<VitaStalkerMesh>meshes;
+ if(!read_vita_creature_model(b.data(),b.size(),m.data(),m.size(),kind,meshes,out.clips))return false;
+ if(meshes.size()>out.parts.size())return false;
+ for(unsigned i=0;i<meshes.size();++i){
+  auto&v=out.parts[i];auto&mesh=meshes[i];
+  if(!upload_bunker_mesh(renderer,mesh.vertices,mesh.indices,v.vertices,v.indices)||
+   !v.vertices.upload_position_frames(GLuint(renderer.position_attribute_location()),mesh.walk_positions.data(),
+    mesh.walk_positions.size()/(mesh.vertices.size()*3)))return false;
+  bool found=false;if(!load_level_dds_texture(mesh.texture,v.texture,256u*256u*4,found,256))return false;
+ }
+ out.ready=true;return true;
+}
+
+
+static void load_original_ui_fonts(){
+ const char*names[]={"ui_font_letter_18_1024_west","ui_font_graff_22_1024_west"};
+ for(unsigned i=0;i<2;++i){
+  string_path path;const auto base=std::string("gamedata\\textures\\ui\\")+names[i];
+  const auto*f=FS.exist(path,"$fs_root$",(base+".ini").c_str());IReader*r=f&&f->size_real<32768?FS.r_open(path):nullptr;
+  std::string metrics;if(r){metrics.assign(static_cast<const char*>(r->pointer()),r->length());FS.r_close(r);}
+  f=FS.exist(path,"$fs_root$",(base+".dds").c_str());r=f&&f->size_real<1024u*1024u?FS.r_open(path):nullptr;
+  VitaDecodedDDS image;bool ready=false;
+  if(r){if(vita_decode_dds(r->pointer(),r->length(),1024u*1024u,512,image))
+   ready=vita_ui_fonts[i].install(metrics,image.rgba,image.width,image.height);
+   FS.r_close(r);}
+  char log[100];snprintf(log,sizeof(log),"debug_ui_font slot=%u original=%u\n",i,unsigned(ready));write_boot_log(g_boot_log,log);
+ }
 }
 
 static bool load_bunker_door(const VitaGLDebugRenderer& renderer, VitaGLVertexBuffer& vertices,
@@ -2561,12 +2613,20 @@ static void edit_options(VitaGLDevice& graphics,VitaMainMenu& menu,VitaGameAudio
 
 static std::vector<std::string> read_campaign_pages(unsigned zone,bool cleared,bool road=false,int population_kind=-1)
 {
- if(zone>2)return {};
- const char* files[]={"escape","garbage","agroprom"};
+ if(zone>4||zone==3)return {};
+ const char* files[]={"escape","garbage","agroprom","agroprom","bar"};
  const std::string path_name=std::string("gamedata\\config\\text\\")+(vita_language?"eng":"fra")+"\\stable_dialogs_"+files[zone]+".xml";
  string_path path;const auto*asset=FS.exist(path,"$fs_root$",path_name.c_str());
  std::string xml;
  if(asset&&asset->size_real<1024u*1024u){IReader*r=FS.r_open(path);if(r){xml.assign(static_cast<const char*>(r->pointer()),r->length());FS.r_close(r);}}
+ if(zone==4){
+  const char*keys[]={"bar_bar_barmen_start_22","bar_bar_barmen_start_221","bar_bar_barmen_start_151",
+   "bar_bar_barmen_start_15111","bar_bar_barmen_talk_info_4","bar_bar_barmen_talk_info_41"};
+  std::vector<std::string>pages;
+  for(unsigned i=cleared?0u:2u;i<6;++i){const char*key=keys[i];std::string text;if(!read_dialog_line(xml,key,text,8192))return {};
+   auto part=paginate_vita_campaign_text(text);pages.insert(pages.end(),part.begin(),part.end());}
+  return pages;
+ }
  if(population_kind>=0)return read_vita_population_pages(xml,unsigned(population_kind));
  return road?read_vita_road_pages(xml):read_vita_campaign_pages(xml,zone,cleared);
 }
@@ -2681,7 +2741,8 @@ static void cinematic_log(const char*text){write_boot_log(g_boot_log,text);}
 
 int main(int argc,char**argv)
 {
- VitaSaveState startup_state;
+ auto startup_state_owner=std::make_unique<VitaSaveState>();
+ auto&startup_state=*startup_state_owner;
  bool transition_resume=false,force_new_game=false;
  for(int i=0;i<argc;++i)if(argv&&argv[i]){
   if(strcmp(argv[i],"vita-transition")==0)transition_resume=true;
@@ -2735,6 +2796,7 @@ int main(int argc,char**argv)
 		write_boot_log(g_boot_log, "fs_init_begin\n");
 		FS._initialize(CLocatorAPI::flScanAppRoot, 0, "fsgame.ltx");
 		EFS._initialize();
+        load_original_ui_fonts();
         set_vita_cinematic_source(open_cinematic_source);
 		write_boot_log(g_boot_log, "fs_init_done\n");
 		if (dump_shader_sources_if_requested())
@@ -3330,8 +3392,9 @@ int main(int argc,char**argv)
 	loading.draw(graphics, LoadStage::Actors, 0.62f);
 	std::vector<u8> stalker_params, stalker_keys, scout_walk_keys, unarmed_keys;
 	std::array<VitaNpcMotions, 3> npc_motions;
+ VitaNpcMotions civilian_motions;
 	if (wolf_grounded || scout_waypoints)
-		read_stalker_clips(stalker_params, stalker_keys, &scout_walk_keys, &unarmed_keys, npc_motions);
+		read_stalker_clips(stalker_params, stalker_keys, &scout_walk_keys, &unarmed_keys, npc_motions,&civilian_motions);
 	const bool wolf_model_ready = wolf_grounded && load_stalker_model(debug_renderer,
 		"gamedata\\meshes\\actors\\neytral\\stalker_neytral_balon_1.ogf",
 		wolf_visuals, stalker_params, stalker_keys, wolf_local_target, wolf_posed, true, &scout_walk_keys, &npc_motions[0]);
@@ -3349,7 +3412,7 @@ int main(int argc,char**argv)
 	float scout_floor = scout_positions[0][1];
 	Fvector scout_target;
 	scout_target.set(scout_positions[0][0], scout_floor + 1.5f, scout_positions[0][2]);
-	if (scout_waypoints && ground_ready && g_zone!=3)
+	if (scout_waypoints && ground_ready && g_zone!=3 && g_zone!=4)
 	{
 		const char* const models[] = {
 			"gamedata\\meshes\\actors\\novice\\green_stalker_8.ogf",
@@ -3383,12 +3446,21 @@ int main(int argc,char**argv)
 			write_boot_log(g_boot_log, line);
 		}
 	}
+
+ VitaCreatureVisual barman_visual;
+ if(g_zone==4){
+  const bool ready=load_creature_visual(debug_renderer,2,barman_visual);
+  scout_ready[0]=ready;scout_floor=vita_campaign_zones[4].allies[0][1];
+  scout_transforms[0].identity();const auto&p=vita_campaign_zones[4].allies[0];
+  scout_transforms[0].c.set(p[0],p[1],p[2]);scout_target.set(p[0],p[1]+1.5f,p[2]);
+  write_boot_log(g_boot_log,ready?"debug_barman model=1\n":"debug_barman model=0\n");
+ }
 	std::array<std::vector<ScoutRouteSample>, 3> scout_routes;
 	StalkerVisual guard_visual[2];
 	std::array<Fmatrix, 6> guard_transforms{};
 	std::array<bool, 6> guards_placed{};
 	bool guard_model_ready = false;
-	if (assault_paths.ready && scout_waypoints && ground_ready)
+	if (assault_paths.ready && scout_waypoints && ground_ready && g_zone!=4)
 	{
 		unsigned missing_ground = 0;
 		for (size_t i = 0; i < scout_routes.size(); ++i)
@@ -3466,11 +3538,28 @@ int main(int argc,char**argv)
             unsigned(population_model_ready[0]),unsigned(population_model_ready[1]),unsigned(population_model_ready[2]),unsigned(population_model_ready[3]));
         write_boot_log(g_boot_log,log);
     }
+
+ // A small number of shared model banks represents all additional regional actors.
+ StalkerVisual regional_visual[3][2];bool regional_model_ready[3]={};
+ if(g_zone!=1){
+  const char*paths[]={"gamedata\\meshes\\actors\\soldier\\soldier_bandana_6.ogf",
+   "gamedata\\meshes\\actors\\novice\\green_stalker_2.ogf","gamedata\\meshes\\actors\\dolg\\stalker_do_balon_4.ogf"};
+  for(unsigned kind=0;kind<3;++kind){
+   bool needed=false;for(const auto&spawn:vita_region_spawns[g_zone])needed|=spawn.id&&spawn.model==kind;
+   if(!needed)continue;
+   if(kind==0&&g_zone==2){regional_model_ready[0]=guard_model_ready;continue;}
+   if(kind==1&&g_zone==0){regional_model_ready[1]=scout_ready[0]&&scout_ready[1]&&scout_ready[2];continue;}
+   const bool civil=kind==1&&g_zone==4;float head[3]={};bool posed=false;
+   regional_model_ready[kind]=load_stalker_model(debug_renderer,paths[kind],regional_visual[kind],
+    stalker_params,civil?unarmed_keys:stalker_keys,head,posed,true,&scout_walk_keys,civil?&civilian_motions:&npc_motions[0]);
+  }
+ }
     std::vector<u8>().swap(stalker_params);
 	std::vector<u8>().swap(stalker_keys);
 	std::vector<u8>().swap(scout_walk_keys);
 	std::vector<u8>().swap(unarmed_keys);
 	for(auto& set:npc_motions) for(auto& clip:set) std::vector<u8>().swap(clip);
+ for(auto& clip:civilian_motions)std::vector<u8>().swap(clip);
 
 	// Shared original world models: Wolf AKS-74U, scouts BM16, bandits PM.
 	StalkerVisual npc_weapons[3][2];
@@ -3504,6 +3593,10 @@ int main(int argc,char**argv)
 	const bool knife_hud_ready = has_game_data && load_weapon_hud(debug_renderer,
 		"gamedata\\meshes\\weapons\\knife\\wpn_knife_hud.ogf", false, knife_hud, knife_clips);
     StalkerVisual strelok_item[2];
+
+ StalkerVisual documents_visual[2];
+ const bool documents_ready=g_zone==2&&load_npc_weapon(debug_renderer,
+  "gamedata\\meshes\\equipments\\item_merger.ogf",documents_visual);
     const bool strelok_item_ready=g_zone==3&&load_npc_weapon(debug_renderer,
       "gamedata\\meshes\\equipments\\item_datchik2.ogf",strelok_item);
     if(g_zone==3)write_boot_log(g_boot_log,strelok_item_ready?"debug_strelok item_model=1\n":"debug_strelok item_model=0\n");
@@ -3617,6 +3710,17 @@ int main(int argc,char**argv)
     bool pending_weapon_cycle=false;
     VitaLadderMotion ladder_motion;
     // Validate the pipe during the loading screen, not on an interactive frame.
+
+ VitaUnderground underground;
+ std::array<VitaCreatureVisual,2>mutant_visual;
+ if(g_zone==3&&ground_ready){
+  for(unsigned i=0;i<2;++i){
+   const bool ready=load_creature_visual(debug_renderer,i,mutant_visual[i]);
+   char log[100];snprintf(log,sizeof(log),"debug_mutant model=%u ready=%u\n",i,unsigned(ready));write_boot_log(g_boot_log,log);
+  }
+  if(mutant_visual[0].ready&&mutant_visual[1].ready)
+   underground.restore(startup_load_requested?startup_state.mutants:VitaMutantState{},player_ground);
+ }
     const bool ladder_route_ready=g_zone==3&&ground_ready&&VitaLadderMotion::route_clear(player_ground);
     if(g_zone==3)write_boot_log(g_boot_log,ladder_route_ready?"debug_strelok ladder_route=1\n":"debug_strelok ladder_route=0\n");
 	constexpr float pm_aim_projection = 1.60f;
@@ -3627,8 +3731,20 @@ int main(int argc,char**argv)
 	VitaInventoryUI inventory_ui;
 	bool inventory_open = false, pda_open = false;
     VitaLootWorld loot_world;
+
+ auto regional_saved=startup_load_requested?startup_state.regions:std::array<VitaRegionState,vita_zone_count>{};
+ VitaRegionalPopulation regional;
+ bool regional_ready=g_zone!=1&&ground_ready;
+ for(const auto&spawn:vita_region_spawns[g_zone])if(spawn.id)
+  regional_ready=regional_ready&&(spawn.model==3?guard_model_ready:regional_model_ready[spawn.model]);
+ if(regional_ready)regional_ready=regional.restore(g_zone,regional_saved[g_zone],player_ground);
+ {char log[100];snprintf(log,sizeof(log),"debug_regional zone=%u ready=%u slots=18\n",g_zone,unsigned(regional_ready));write_boot_log(g_boot_log,log);}
+ const auto regional_bank=[&](unsigned kind,unsigned identity=0)->StalkerVisual(&)[2]{
+  if(kind==1&&g_zone==0)return scout_visuals[identity%3];
+  return kind==3||(kind==0&&g_zone==2)?guard_visual:regional_visual[kind];
+ };
     const auto loot_container=[&](unsigned i)->VitaLootContainer&{
-        return i<VitaLootWorld::capacity?loot_world.containers[i]:population.loot[i-VitaLootWorld::capacity];
+        return i<VitaLootWorld::capacity?loot_world.containers[i]:g_zone==1?population.loot[i-VitaLootWorld::capacity]:regional.loot[i-VitaLootWorld::capacity];
     };
     VitaGrenades grenades;
     struct ExplosionFlash{std::array<float,3> position{};SceUInt64 time=0;};
@@ -4607,7 +4723,9 @@ int main(int argc,char**argv)
 	SceUInt64 next_bandit_callout = 0, next_ally_callout=0;
 	bool trader_intro_played = false, radio_audible = false;
 	bool farm_fight_started = false, scout_attack_called = false, scout_victory_called = false;
+ VitaPdaHistory pda_history=startup_load_requested?startup_state.pda:VitaPdaHistory{};
  unsigned campaign_story=startup_load_requested?startup_state.story:0;
+ unsigned pda_observed_story=campaign_story;
  std::array<std::vector<uint8_t>,vita_zone_count> campaign_worlds=startup_load_requested?startup_state.worlds:decltype(campaign_worlds){};
  bool campaign_open=false,campaign_cleared_dialog=false,campaign_is_road=false,campaign_is_stash=false;
  bool campaign_is_population=false;unsigned population_dialog_npc=0,population_dialog_kind=0;
@@ -4622,11 +4740,23 @@ int main(int argc,char**argv)
  std::array<std::vector<std::string>,4> population_pages;
  if(g_zone==1)for(unsigned i=0;i<4;++i)population_pages[i]=read_campaign_pages(1,false,false,int(i));
  const auto strelok_pages=paginate_vita_campaign_text(inventory_ui.item_details[23].empty()?read_strelok_information():inventory_ui.item_details[23]);
+
+ std::array<unsigned,5>pda_contact_rank{};std::array<bool,5>pda_contact_rank_ready{};
+ {
+  const char*files[]={"escape","escape","garbage","agroprom","garbage"};
+  const char*ids[]={"esc_wolf","esc_shustryi","gar_seriy","agr_krot","gar_hellcar"};
+  for(unsigned i=0;i<5;++i){
+   const auto name=std::string("gamedata\\config\\gameplay\\character_desc_")+files[i]+".xml";
+   string_path path;const auto*f=FS.exist(path,"$fs_root$",name.c_str());IReader*r=f&&f->size_real<1024u*1024u?FS.r_open(path):nullptr;
+   if(r){const std::string xml(static_cast<const char*>(r->pointer()),r->length());
+    pda_contact_rank_ready[i]=vita_read_character_rank(xml,ids[i],pda_contact_rank[i]);FS.r_close(r);}
+  }
+ }
  auto north_pages=read_campaign_pages(g_zone,true);
  auto attack_pages=read_campaign_pages(g_zone,false);
  {char log[128];snprintf(log,sizeof(log),"debug_campaign zone=%u north_pages=%u attack_pages=%u\n",
      g_zone,unsigned(north_pages.size()),unsigned(attack_pages.size()));write_boot_log(g_boot_log,log);}
- const auto campaign_name=[&](){return campaign_is_population?(population_dialog_npc?"Prapor":"Bes"):campaign_is_stash?"PDA":campaign_is_road?vita_text("Yourik","Yurik"):g_zone==2?vita_text("La Taupe","Mole"):vita_campaign_zones[g_zone].leader;};
+ const auto campaign_name=[&](){return campaign_is_population?(population_dialog_npc?"Prapor":"Bes"):campaign_is_stash?"PDA":campaign_is_road?vita_text("Yourik","Yurik"):g_zone==4?vita_text("Le Barman","Barkeep"):g_zone==2?vita_text("La Taupe","Mole"):vita_campaign_zones[g_zone].leader;};
  if(trader_ui_ready&&g_zone==3){
   const auto begin=sceKernelGetProcessTimeWide();unsigned cached=0;
   for(const auto&page:strelok_pages)cached+=trader_ui.set_campaign_page("PDA",page);
@@ -4655,7 +4785,7 @@ int main(int argc,char**argv)
   trader_ui.campaign_population=-1;
  }
  if(g_zone){bool found=false;
-  const VitaDDSRegion face{1024,g_zone==1?0u:164u,g_zone==1?432u:0u,168,108,2048};
+  const VitaDDSRegion face{1024,g_zone==4?825u:g_zone==1?0u:164u,g_zone==1?432u:0u,g_zone==4?165u:168u,108,2048};
   load_level_dds_texture("ui\\ui_npc_unique",trader_ui.campaign_face,168*108*4,found,2048,nullptr,&face);
  }
 	float assault_elapsed = 0.f;
@@ -5007,8 +5137,12 @@ int main(int argc,char**argv)
 
 	const auto capture_save = [&]()
 	{
+        if(regional_ready&&(regional.flags&4))pda_history.record(96+g_zone,unsigned(played_seconds));
+        if(regional_ready&&(regional.flags&8))pda_history.record(112+g_zone,unsigned(played_seconds));
 		VitaSaveState state;
 		state.inventory = inventory.state();
+        state.regions=regional_saved;if(regional_ready)state.regions[g_zone]=regional.state();
+        state.pda=pda_history;state.mutants=g_zone==3&&underground.ready?underground.saved:startup_state.mutants;
         state.zone=g_zone;state.story=campaign_story;state.worlds=campaign_worlds;
         state.garbage_road=g_zone==1&&road_encounter.ready?road_encounter.state():road_saved;
         state.population=g_zone==1&&population.ready?population.state():population_saved;
@@ -5104,7 +5238,14 @@ int main(int argc,char**argv)
         if(g_zone==1&&!restored_road.restore(state.garbage_road,player_ground))return false;
         VitaGarbagePopulation restored_population;
         if(g_zone==1&&!restored_population.restore(state.population,player_ground))return false;
+        VitaRegionalPopulation restored_regional;
+        if(regional_ready&&!restored_regional.restore(g_zone,state.regions[g_zone],player_ground))return false;
+        VitaUnderground restored_underground;
+        if(g_zone==3&&underground.ready&&!restored_underground.restore(state.mutants,player_ground))return false;
         // Commit only after all checks pass.
+        regional_saved=state.regions;if(regional_ready)regional=std::move(restored_regional);
+        pda_history=state.pda;pda_observed_story=state.story;startup_state.mutants=state.mutants;
+        if(g_zone==3&&underground.ready)underground=restored_underground;
         population_saved=state.population;if(g_zone==1)population=std::move(restored_population);
         road_saved=state.garbage_road;if(g_zone==1)road_encounter=restored_road;
         zone_confirmation.reset();campaign_story=state.story;campaign_worlds=state.worlds;campaign_open=false;campaign_is_road=false;campaign_is_population=false;trader_ui.campaign_population=-1;campaign_is_stash=false;trader_ui.campaign_information=false;last_campaign_key=~0u;
@@ -5208,7 +5349,7 @@ int main(int argc,char**argv)
 		write_boot_log(g_boot_log, "debug_save applied=1\n");
 		return true;
 	};
-	VitaSaveState startup_save=startup_state;
+	const auto&startup_save=startup_state;
 	if (startup_load_requested)
 	{
 		const bool loaded = apply_save(startup_save);
@@ -5443,7 +5584,7 @@ int main(int argc,char**argv)
             if(grenade_throw_started)grenade_throw_started+=paused;
 			if (player_hit_time) player_hit_time += paused;
 			for (auto& guard : guard_combat) guard.pause(paused);
-			battle.pause(paused);road_encounter.battle.pause(paused);population.pause(paused);if(population_voice_after)population_voice_after+=paused;
+			regional.pause(paused);underground.pause(paused);battle.pause(paused);road_encounter.battle.pause(paused);population.pause(paused);if(population_voice_after)population_voice_after+=paused;
             if(next_bandit_callout)next_bandit_callout+=paused;
             if(next_ally_callout)next_ally_callout+=paused;
 			pause_started = 0;
@@ -5503,7 +5644,7 @@ int main(int argc,char**argv)
 			hypotf(moving_player_eye[0] - wolf_target.x, moving_player_eye[2] - wolf_target.z) < 3.f &&
 			is_looking_at(moving_player_eye, view_yaw, view_pitch, wolf_target);
 		const float scout_distance = hypotf(moving_player_eye[0] - scout_target.x, moving_player_eye[2] - scout_target.z);
-		const bool scouts_visible = g_zone!=3 && wolf_mission_accepted && scout_waypoints && player_view && (!bunker_view || bunker_surface);
+		const bool scouts_visible = g_zone!=3&&g_zone!=4 && wolf_mission_accepted && scout_waypoints && player_view && (!bunker_view || bunker_surface);
 		const bool scout_focused = scouts_visible && scout_ui_ready && !scout_met && grounded && scout_distance < 3.f &&
 			fabsf(ground_y - scout_floor) < 1.f && is_looking_at(moving_player_eye, view_yaw, view_pitch, scout_target);
  Fvector campaign_target;
@@ -5529,7 +5670,7 @@ int main(int argc,char**argv)
         int focused_loot=-1;
         float loot_distance=2.6f;
         if(inventory_ready&&player_view&&player_health&&!inventory_open&&!pda_open)
-            for(size_t i=0;i<loot_world.capacity+(g_zone==1&&population.ready?vita_garbage_population_count:0);++i)
+            for(size_t i=0;i<loot_world.capacity+(g_zone==1&&population.ready?vita_garbage_population_count:regional_ready?vita_region_slots:0);++i)
             {
                 const auto&c=loot_container(unsigned(i));if(!c.kind||(c.kind!=1&&c.empty()))continue;
                 const float dx=c.position[0]-moving_player_eye[0],dz=c.position[2]-moving_player_eye[2];
@@ -5574,9 +5715,15 @@ int main(int argc,char**argv)
 		const bool reload_held = square_context == SquareContext::World && square_action == VitaButtonAction::Hold;
 
         const std::array<float,3> stash_feet={moving_player_eye[0],ground_y,moving_player_eye[2]};
-        const bool stash_context=g_zone==3&&player_view&&player_health&&grounded&&!jump.active()&&!any_dialog&&!menu_consumed_input;
+        const bool stash_context=(g_zone==3||g_zone==2)&&player_view&&player_health&&grounded&&!jump.active()&&!any_dialog&&!menu_consumed_input;
         int stash_action=-1;
-        if(stash_context&&!ladder_motion.active()){
+        if(stash_context&&g_zone==2&&campaign_story==7&&vita_stash_near(stash_feet,vita_institute_documents,2.4f,2.f)){
+         Fvector target;target.set(vita_institute_documents[0],vita_institute_documents[1],vita_institute_documents[2]);
+         const float dx=target.x-moving_player_eye[0],dy=target.y-moving_player_eye[1],dz=target.z-moving_player_eye[2];
+         const float length=std::sqrt(dx*dx+dy*dy+dz*dz),ray[]={dx/std::max(.01f,length),dy/std::max(.01f,length),dz/std::max(.01f,length)};
+         if(is_looking_at(moving_player_eye,view_yaw,view_pitch,target)&&!player_ground.blocks_ray(moving_player_eye,ray,std::max(0.f,length-.15f)))stash_action=5;
+        }
+        if(stash_context&&g_zone==3&&!ladder_motion.active()){
          Fvector flash_target;flash_target.set(vita_strelok_flash[0],vita_strelok_flash[1],vita_strelok_flash[2]);
          if(campaign_story<7&&vita_stash_near(stash_feet,vita_strelok_flash,2.4f,2.f)&&
              is_looking_at(moving_player_eye,view_yaw,view_pitch,flash_target)){
@@ -5585,8 +5732,8 @@ int main(int argc,char**argv)
           const float ray[]={dx/std::max(length,.01f),dy/std::max(length,.01f),dz/std::max(length,.01f)};
           if(!player_ground.blocks_ray(moving_player_eye,ray,std::max(0.f,length-.15f)))stash_action=2;
          }
-         if(stash_action<0&&vita_stash_near(stash_feet,vita_strelok_ladder_bottom,1.3f,.8f))stash_action=0;
-         else if(stash_action<0&&vita_stash_near(stash_feet,vita_strelok_ladder_top,1.3f,.8f))stash_action=1;
+         if(stash_action<0&&ladder_motion.offers(false,stash_feet,view_yaw,now))stash_action=0;
+         else if(stash_action<0&&ladder_motion.offers(true,stash_feet,view_yaw,now))stash_action=1;
         }
 		bool dialog_consumed_input = menu_consumed_input;
         if(zone_dialog_active){
@@ -5605,7 +5752,12 @@ int main(int argc,char**argv)
         }
         else if(stash_action>=0&&interact_pressed&&!diagnostic_toggle){
             dialog_consumed_input=true;movement.cancel_input();
-            if(stash_action==2){
+            if(stash_action==5){
+                if(inventory.receive_institute_documents()){
+                    campaign_story=8;pda_history.discover(24);pda_history.record(9,unsigned(played_seconds));
+                    write_boot_log(g_boot_log,"debug_campaign documents_taken=1 next=barman\n");
+                }
+            }else if(stash_action==2){
                 if(inventory.receive_strelok_flash()){
                     campaign_story=7;campaign_page=0;campaign_is_population=false;trader_ui.campaign_population=-1;campaign_is_stash=true;trader_ui.campaign_information=true;campaign_is_road=false;trader_ui.campaign_road=false;
                     campaign_pages=strelok_pages;
@@ -5638,6 +5790,12 @@ int main(int argc,char**argv)
                     }
                     else if(campaign_is_stash){}
                     else if(campaign_is_road)road_encounter.flags|=4;
+                    else if(g_zone==4){
+                        if(campaign_story==8&&inventory.deliver_institute_documents()){
+                            campaign_story=9;pda_history.record(10,unsigned(played_seconds));
+                            write_boot_log(g_boot_log,"debug_campaign barman_documents=1 reward=10000 next=x18\n");
+                        }
+                    }
                     else if(!g_zone)campaign_story=std::max(campaign_story,1u);
                     else if(!campaign_is_stash&&campaign_cleared_dialog)campaign_story=std::max(campaign_story,g_zone==1?3u:5u);
                     write_boot_log(g_boot_log,"debug_campaign dialogue_completed=1\n");
@@ -5661,7 +5819,7 @@ int main(int argc,char**argv)
         }
         else if(campaign_focused&&!any_dialog&&!menu_consumed_input&&!diagnostic_toggle&&interact_pressed){
             dialog_consumed_input=true;movement.cancel_input();campaign_page=0;campaign_is_stash=false;trader_ui.campaign_information=false;campaign_is_road=false;trader_ui.campaign_road=false;campaign_is_population=false;trader_ui.campaign_population=-1;
-            campaign_cleared_dialog=!g_zone||farm_cleared;
+            campaign_cleared_dialog=g_zone==4?campaign_story==8:!g_zone||farm_cleared;
             campaign_pages=campaign_cleared_dialog?north_pages:attack_pages;
             if(!campaign_pages.empty())campaign_open=trader_ui.set_campaign_page(campaign_name(),campaign_pages[0]);
             write_boot_log(g_boot_log,campaign_open?"debug_campaign dialogue_opened=1\n":"debug_campaign dialogue_open_failed=1\n");
@@ -5733,7 +5891,8 @@ int main(int argc,char**argv)
                 if(pda_open)pda_open=false;
                 else{
                     VitaPdaSnapshot snap;
-                    snap.zone=g_zone;snap.story=campaign_story;snap.flash=unsigned(inventory.flash_status());
+                    for(unsigned i=0;i<vita_item_count;++i)if(inventory.count(VitaInventoryItem(i)))pda_history.discover(i);
+                    snap.history=pda_history;snap.zone=g_zone;snap.story=campaign_story;snap.flash=unsigned(inventory.flash_status());
                     snap.health=player_health;snap.money=inventory.money();snap.food=inventory.food();
                     snap.weight_grams=inventory.weight_grams();snap.play_seconds=unsigned(played_seconds);
                     snap.equipment=inventory.state().equipment;snap.door_open=door_open_logged;
@@ -5741,10 +5900,18 @@ int main(int argc,char**argv)
                     const unsigned population_flags=g_zone==1&&population.ready?population.flags:population_saved.flags;
                     snap.bes=population_flags&PopulationBesHelp;snap.duty=population_flags&PopulationDutyTalked;
                     snap.bes_rewarded=population_flags&PopulationRewarded;snap.bes_cleared=true;
+                    const bool met[]={snap.wolf||snap.story,snap.flash||snap.story,snap.story>=3,snap.story>=5,
+                        snap.bes&&(g_zone==1&&population.ready?population.actor(0).health:population_saved.actors[0].health)};
+                    const char*names[]={vita_text("Le Loup","Wolf"),vita_text("Allegro","Nimble"),"Seriy",vita_text("La Taupe","Mole"),"Bes"};
+                    for(unsigned i=0;i<5;++i)if(met[i]&&pda_contact_rank_ready[i])snap.ranks.push_back({names[i],pda_contact_rank[i]});
                     for(unsigned i=3;i<11;++i)if(g_zone==1&&population.ready?population.actor(i).health:population_saved.actors[i].health)
                         snap.bes_cleared=false;
                     for(unsigned i=0;i<6;++i)snap.enemies_alive+=guards_placed[i]&&guard_health[i];
+                    if(g_zone==3&&underground.ready)for(unsigned n:underground.saved.health)snap.enemies_alive+=n!=0;
                     if(g_zone!=3)for(const auto&ally:battle.scouts)snap.allies_alive+=ally.health!=0;
+                    if(regional_ready)for(unsigned i=0;i<vita_region_slots;++i)if(regional.actor(i).health){
+                     if(regional.peaceful(i))++snap.allies_alive;else ++snap.enemies_alive;
+                    }
                     if(!g_zone){snap.allies_alive+=2;if(scout_met)snap.allies_alive+=1;}
                     if(g_zone==1){
                         if(road_encounter.ready){
@@ -5757,7 +5924,7 @@ int main(int argc,char**argv)
                     }
                     std::vector<VitaPdaPage>articles;
                     for(unsigned i=0;i<inventory_ui.item_names.size();++i)
-                        if(inventory.count(VitaInventoryItem(i))&&!inventory_ui.item_details[i].empty())
+                        if(pda_history.knows(i)&&!inventory_ui.item_details[i].empty())
                             articles.push_back({inventory_ui.item_names[i],inventory_ui.item_details[i]});
                     auto document=build_vita_pda_document(snap,articles,
                         campaign_story>=7?inventory_ui.item_details[23]:std::string{});
@@ -6142,7 +6309,10 @@ int main(int argc,char**argv)
             moving_player_eye[1]+=pose.eye_height;view_yaw=pose.yaw;view_pitch=pose.pitch;grounded=finished;
             if(finished){
                 moving_player_eye[1]=ground_y+movement.eye_height();weapon_motion.reset();
-                write_boot_log(g_boot_log,"debug_strelok ladder_exit=1\n");
+                ladder_motion.suppress_prompt(now);
+                char exit_log[140];snprintf(exit_log,sizeof(exit_log),"debug_strelok ladder_exit=1 x=%.3f y=%.3f z=%.3f active=%u\n",
+                    moving_player_eye[0],ground_y,moving_player_eye[2],unsigned(ladder_motion.active()));
+                write_boot_log(g_boot_log,exit_log);
             }
         }
 		if (dialog_consumed_input || isolate_terrain || !has_input || !player_health)
@@ -6429,9 +6599,35 @@ int main(int argc,char**argv)
 			radio_audible = radio_volume > 0.f;
 			write_boot_log(g_boot_log, radio_audible ? "debug_bunker_radio audible=1\n" : "debug_bunker_radio audible=0\n");
 		}
+
+        if(g_zone==3&&underground.ready){
+            const auto events=underground.update(player_ground,now,{moving_player_eye[0],ground_y,moving_player_eye[2]},
+                player_view&&player_health&&!menu_consumed_input&&!any_dialog&&!save_menu_open&&!ladder_motion.active());
+            for(const auto&e:events)if(e.kind){
+                const auto&p=underground.saved.position[e.actor];
+                game_audio.play(e.actor?(e.kind==4?VitaSound::ControllerPrepare:VitaSound::ControllerAttack):
+                    VitaSound::BloodsuckerAttack,.7f,sound_pan(p[0],p[2]));
+                if(e.damage){
+                    const unsigned damage=e.actor?e.damage:inventory.absorb_damage(e.damage);
+                    player_health-=std::min(player_health,damage);player_hit_time=now;
+                    char log[100];snprintf(log,sizeof(log),"debug_mutant attack=%u damage=%u health=%u\n",e.actor,damage,player_health);write_boot_log(g_boot_log,log);
+                }
+            }
+        }
+
+        if(regional_ready){
+
+         for(const auto&e:regional.update(player_ground,now,{moving_player_eye[0],ground_y,moving_player_eye[2]},player_health,player_view&&player_health&&!menu_consumed_input&&!any_dialog&&!save_menu_open&&!ladder_motion.active())){
+          const auto&p=regional.actor(e.shooter).position;
+          game_audio.play(VitaSound::RifleShot,std::max(.08f,.65f*(1.f-std::hypot(p[0]-moving_player_eye[0],p[2]-moving_player_eye[2])/60.f)),sound_pan(p[0],p[2]));
+          if(e.target<0&&e.damage){const auto n=inventory.absorb_damage(e.damage);player_health-=std::min(player_health,n);player_hit_time=now;}
+         }
+         if(regional.flags&4)pda_history.record(96+g_zone,unsigned(played_seconds));
+         if(regional.flags&8)pda_history.record(112+g_zone,unsigned(played_seconds));
+        }
         unsigned shot_seed=unsigned(now);
         const auto alert_shot=[&](const std::array<float,3>&point,float radius){
-            battle.notify_noise(point,now,radius);
+            battle.notify_noise(point,now,radius);if(regional_ready)regional.battle.notify_noise(point,now,radius);
             if(g_zone==1){road_encounter.battle.notify_noise(point,now,radius);population.notify_noise(point,now,radius);}
         };
         const auto attack=[&](bool knife){
@@ -6442,7 +6638,8 @@ int main(int argc,char**argv)
             const bool shotgun=inventory.weapon()==VitaWeapon::Shotgun;
             const bool slug=inventory.current_ammo()==VitaInventoryItem::Slug;
             const unsigned pellets=knife?1:shotgun&&!slug?8:1;
-            std::array<unsigned,9+vita_garbage_population_count> hits{};
+            if(!knife)VitaPdaHistory::increment(pda_history.shots);
+            std::array<unsigned,11+vita_garbage_population_count+vita_region_slots> hits{};
             for(unsigned pellet=0;pellet<pellets;++pellet){
                 const auto random=[&](){shot_seed=shot_seed*1664525u+1013904223u;return float((shot_seed>>8)&65535)/32767.5f-1.f;};
                 const float spread=knife?0:shotgun&&!slug?.035f:.003f;
@@ -6468,11 +6665,42 @@ int main(int argc,char**argv)
                     const float hit=guard_ray_distance(moving_player_eye,direction,feet,nearest);
                     if(hit<nearest){nearest=hit;victim=9+i;}
                 }
+                if(g_zone==3&&underground.ready)for(unsigned i=0;i<2;++i){
+                    if(!underground.saved.health[i])continue;
+                    const auto&p=underground.saved.position[i];Fvector feet;feet.set(p[0],p[1],p[2]);
+                    const float hit=guard_ray_distance(moving_player_eye,direction,feet,nearest);
+                    if(hit<nearest){nearest=hit;victim=9+vita_garbage_population_count+i;}
+                }
+                if(regional_ready)for(unsigned i=0;i<vita_region_slots;++i){
+                 const auto&a=regional.actor(i);if(!a.health)continue;
+                 Fvector feet;feet.set(a.position[0],a.position[1],a.position[2]);
+                 const float hit=guard_ray_distance(moving_player_eye,direction,feet,nearest);
+                 if(hit<nearest){nearest=hit;victim=11+vita_garbage_population_count+i;}
+                }
                 if(victim<hits.size()&&!player_ground.blocks_ray(moving_player_eye,direction,nearest))
                     hits[victim]+=knife||slug||inventory.ammo_mode(inventory.active_slot())?2:1;
             }
+            if(std::any_of(hits.begin(),hits.end(),[](unsigned n){return n!=0;}))VitaPdaHistory::increment(pda_history.hits);
+
+            if(regional_ready)for(unsigned i=0;i<vita_region_slots;++i)if(hits[11+vita_garbage_population_count+i]){
+             const bool friendly=regional.friendly(i);
+             if(regional.damage(i,hits[11+vita_garbage_population_count+i]*50,now,source))pda_history.killed(friendly,false,1);
+             const auto&p=regional.actor(i).position;
+             game_audio.play(friendly?game_audio.ally_voice(i%3):game_audio.bandit_voice(i%6,regional.actor(i).health?2:3),.65f,sound_pan(p[0],p[2]));
+            }
+            if(regional_ready)regional.bodies();
+            for(unsigned i=0;i<2;++i)if(hits[9+vita_garbage_population_count+i]){
+                const bool dead=underground.damage(i,hits[9+vita_garbage_population_count+i],now);
+                if(dead){pda_history.killed(false,true,i?4u:1u);pda_history.record(64+i,unsigned(played_seconds));}
+                game_audio.play(i?(dead?VitaSound::ControllerDeath:VitaSound::ControllerHit):
+                    (dead?VitaSound::BloodsuckerDeath:VitaSound::BloodsuckerHit),.7f,
+                    sound_pan(underground.saved.position[i][0],underground.saved.position[i][2]));
+                char log[100];snprintf(log,sizeof(log),"debug_mutant hit=%u health=%u\n",i,underground.saved.health[i]);write_boot_log(g_boot_log,log);
+            }
             for(unsigned i=0;i<vita_garbage_population_count;++i)if(hits[9+i]){
+                const bool alive=population.actor(i).health!=0;
                 population.damage(i,hits[9+i]*((i<3||i>=28)?25u:1u));
+                if(alive&&!population.actor(i).health)pda_history.killed(population.friendly(i),false,i==0&&pda_contact_rank_ready[4]?VitaPdaHistory::kill_points(pda_contact_rank[4]):1);
                 population.notify_hit(i,source,now);
                 const auto&a=population.actor(i);Fvector feet;feet.set(a.position[0],a.position[1],a.position[2]);
                 if(!population.friendly(i))voice_at(game_audio.bandit_voice(i%6,a.health?2:3),feet,24.f,.8f);
@@ -6480,13 +6708,14 @@ int main(int argc,char**argv)
             if(g_zone==1&&population.ready)population.bodies();
             for(unsigned i=0;i<3;++i)if(hits[6+i]){
                 road_encounter.battle.notify_hit(false,i,source,now);
-                auto&a=road_encounter.battle.guards[i];a.health-=std::min(a.health,hits[6+i]);road_encounter.flags|=2;
+                auto&a=road_encounter.battle.guards[i];a.health-=std::min(a.health,hits[6+i]);if(!a.health)pda_history.killed(false,false,1);road_encounter.flags|=2;
                 Fvector feet;feet.set(a.position[0],a.position[1],a.position[2]);
                 voice_at(game_audio.bandit_voice(i,a.health?2:3),feet,24.f,.8f);
             }
             for(unsigned victim=0;victim<6;++victim)if(hits[victim]){
                 battle.notify_hit(false,victim,source,now);
                 farm_fight_started=true;guard_health[victim]-=std::min(guard_health[victim],hits[victim]);
+                if(!guard_health[victim])pda_history.killed(false,false,1);
                 if(g_zone!=2)voice_at(game_audio.bandit_voice(victim,guard_health[victim]?2:3),guard_transforms[victim].c,24.f,.8f);
                 char line[120];snprintf(line,sizeof(line),"debug_weapon attack=%s guard=%u hits=%u health=%u\n",
                     knife?"knife":inventory.weapon()==VitaWeapon::Shotgun?"bm16":inventory.weapon()==VitaWeapon::Rifle?"ak74":"pm",
@@ -6514,25 +6743,44 @@ int main(int argc,char**argv)
                 for(unsigned i=0;i<6;++i)if(scout_met&&guard_health[i]&&guards_placed[i]){
                     const auto&c=guard_transforms[i].c;
                     const unsigned damage=VitaGrenades::damage(player_ground,explosion,{c.x,c.y+.8f,c.z});
-                    if(damage)guard_health[i]-=std::min(guard_health[i],(damage+24)/25);
+                    if(damage){guard_health[i]-=std::min(guard_health[i],(damage+24)/25);if(!guard_health[i])pda_history.killed(false,false,1);}
                 }
-                for(unsigned i=0;i<3;++i)if(scout_met&&scout_ready[i]&&battle.scouts[i].health){
+                for(unsigned i=0;i<3;++i)if(g_zone!=4&&scout_met&&scout_ready[i]&&battle.scouts[i].health){
                     auto&a=battle.scouts[i];const auto&c=scout_transforms[i].c;
+                    const bool alive=a.health!=0;
                     a.health-=std::min(a.health,VitaGrenades::damage(player_ground,explosion,{c.x,c.y+.8f,c.z}));
                     if(g_zone&&i==0)a.health=std::max(1u,a.health);
+                    if(alive&&!a.health)pda_history.killed(true,false,1);
                 }
                 if(g_zone==1&&road_encounter.ready)for(unsigned i=0;i<4;++i){
                     auto&a=i?road_encounter.battle.guards[i-1]:road_encounter.battle.scouts[0];
                     const auto&c=a.position;const unsigned raw=VitaGrenades::damage(player_ground,explosion,{c[0],c[1]+.8f,c[2]});
-                    const unsigned damage=i?(raw+24)/25:raw;a.health-=std::min(a.health,damage);
+                    const bool alive=a.health!=0;const unsigned damage=i?(raw+24)/25:raw;a.health-=std::min(a.health,damage);
+                    if(alive&&!a.health)pda_history.killed(!i,false,1);
                     if(!i)a.health=std::max(1u,a.health);
                 }
                 if(g_zone==1&&population.ready){
                     for(unsigned i=0;i<vita_garbage_population_count;++i){
                         const auto&a=population.actor(i);if(!a.health)continue;const auto&c=a.position;
                         const unsigned raw=VitaGrenades::damage(player_ground,explosion,{c[0],c[1]+.8f,c[2]});
+                        const bool alive=a.health!=0;const bool friendly=population.friendly(i);
                         population.damage(i,(i<3||i>=28)?raw:(raw+24)/25);
+                        if(alive&&!population.actor(i).health)pda_history.killed(friendly,false,i==0&&pda_contact_rank_ready[4]?VitaPdaHistory::kill_points(pda_contact_rank[4]):1);
                     }population.bodies();
+                }
+                if(regional_ready)for(unsigned i=0;i<vita_region_slots;++i){
+                 const auto&p=regional.actor(i).position;
+                 const auto damage=VitaGrenades::damage(player_ground,explosion,{p[0],p[1]+.8f,p[2]});
+                 if(regional.damage(i,damage,now,explosion.position))pda_history.killed(regional.friendly(i),false,1);
+                }
+                if(regional_ready)regional.bodies();
+                if(g_zone==3&&underground.ready)for(unsigned i=0;i<2;++i){
+                    const auto&p=underground.saved.position[i];
+                    const unsigned raw=VitaGrenades::damage(player_ground,explosion,{p[0],p[1]+.8f,p[2]});
+                    if(raw&&underground.damage(i,(raw+24)/25,now)){
+                        pda_history.killed(false,true,i?4u:1u);pda_history.record(64+i,unsigned(played_seconds));
+                        game_audio.play(i?VitaSound::ControllerDeath:VitaSound::BloodsuckerDeath,.8f,sound_pan(p[0],p[2]));
+                    }
                 }
                 const unsigned damage=inventory.absorb_damage(VitaGrenades::damage(player_ground,explosion,
                     {moving_player_eye[0],moving_player_eye[1]-.5f,moving_player_eye[2]}));
@@ -6591,7 +6839,7 @@ int main(int argc,char**argv)
 			logged_aim = aiming;
 		}
 		std::array<bool, 3> scout_walking{};
-		if(g_zone&&((g_zone==3)||campaign_distance<80)&&!farm_cleared)farm_fight_started=true;
+		if(g_zone&&g_zone!=4&&((g_zone==3)||campaign_distance<80)&&!farm_cleared)farm_fight_started=true;
         if (outdoor_player && assault_with_group && !menu_consumed_input && player_health && (!g_zone||farm_fight_started))
 		{
 			assault_elapsed += frame_seconds;
@@ -7493,6 +7741,44 @@ int main(int argc,char**argv)
 					if(guard_health[i])draw_npc_weapon(g_zone==2?0:2, guard_visual[0].weapon_pose, guard, guard_pose);
 				}
 			}
+
+
+            if(regional_ready&&outdoor_player&&!isolate_terrain)for(unsigned i=0;i<vita_region_slots;++i){
+             const auto&spawn=vita_region_spawns[g_zone][i];const auto&a=regional.actor(i);
+             if(!spawn.id||std::hypot(a.position[0]-moving_player_eye[0],a.position[2]-moving_player_eye[2])>45.f)continue;
+             auto&visual=regional_bank(spawn.model,i);
+             Fmatrix actor;actor.setXYZ(0,a.yaw,0);actor.c.set(a.position[0],a.position[1],a.position[2]);set_render_view(actor.m[0]);
+             const auto pose=npc_pose(visual[0],i+20,a.walking,&a);
+             for(auto&part:visual){
+              part.vertices.select_position_frame(pose.first);
+              if(debug_renderer.draw_npc(part.vertices,part.indices,pose.first,pose.next,pose.blend,part.texture.handle())){
+               drew_level_geometry=true;++meshes_drawn;indices_drawn+=part.indices.index_count();
+              }
+             }
+             if(a.health&&!(g_zone==4&&i>=12))draw_npc_weapon(spawn.weapon?1:0,visual[0].weapon_pose,actor,pose);
+            }
+            const auto draw_creature=[&](VitaCreatureVisual&visual,const std::array<float,3>&p,float yaw,unsigned clip,float seconds,bool loop){
+                if(!visual.ready||std::hypot(p[0]-moving_player_eye[0],p[2]-moving_player_eye[2])>45.f)return;
+                Fmatrix actor;actor.setXYZ(0,yaw,0);actor.c.set(p[0],p[1],p[2]);set_render_view(actor.m[0]);
+                const auto sample=visual.clips[std::min(clip,5u)].sample(seconds,loop);
+                for(auto&part:visual.parts){if(!part.indices.index_count())continue;part.vertices.select_position_frame(sample.first);if(debug_renderer.draw_npc(part.vertices,part.indices,sample.first,sample.next,sample.blend,part.texture.handle())){
+                    drew_level_geometry=true;++meshes_drawn;indices_drawn+=part.indices.index_count();
+                }}
+            };
+            if(g_zone==3&&outdoor_player&&!isolate_terrain&&underground.ready)
+                for(unsigned i=0;i<2;++i){const auto&m=underground.motion[i];
+                    const unsigned clip=unsigned(m.action);
+                    const bool loop=clip<=1;const auto&range=mutant_visual[i].clips[std::min(clip,5u)];
+                    float seconds=loop?npc_animation_seconds:float(now-m.since)/1e6f;
+                    if(!underground.saved.health[i])seconds=range.count/std::max(1.f,range.fps);
+                    draw_creature(mutant_visual[i],underground.saved.position[i],m.yaw,clip,seconds,loop);
+                }
+            if(g_zone==4&&outdoor_player&&!isolate_terrain)
+                draw_creature(barman_visual,vita_campaign_zones[4].allies[0],0,campaign_open?2:unsigned(now/8000000)%2,npc_animation_seconds,true);
+            if(g_zone==2&&campaign_story==7&&documents_ready&&!isolate_terrain){
+                Fmatrix actor;actor.setXYZ(.021479f,1.5682f,.010470f);actor.c.set(vita_institute_documents[0],vita_institute_documents[1],vita_institute_documents[2]);set_render_view(actor.m[0]);
+                for(auto&part:documents_visual)if(debug_renderer.draw_geometry_range(part.vertices,part.indices,0,part.vertices.vertex_count(),0,part.indices.index_count(),part.texture.handle())){drew_level_geometry=true;++meshes_drawn;}
+            }
             if(g_zone==1&&road_encounter.ready&&outdoor_player&&!isolate_terrain)
                 for(unsigned i=0;i<4;++i){
                     const auto&a=i?road_encounter.battle.guards[i-1]:road_encounter.battle.scouts[0];
@@ -7652,6 +7938,11 @@ int main(int argc,char**argv)
         if((g_zone==1||g_zone==2)&&farm_cleared)campaign_story=std::max(campaign_story,g_zone==1?2u:4u);
 
         campaign_story=vita_stash_progress(g_zone,campaign_story,{moving_player_eye[0],ground_y,moving_player_eye[2]});
+        for(unsigned i=0;i<vita_item_count;++i)if(inventory.count(VitaInventoryItem(i)))pda_history.discover(i);
+        if(campaign_story!=pda_observed_story){pda_history.record(campaign_story+1,unsigned(played_seconds));pda_observed_story=campaign_story;}
+        pda_history.record(32+g_zone,unsigned(played_seconds));
+        if(regional_ready&&(regional.flags&4))pda_history.record(96+g_zone,unsigned(played_seconds));
+        if(regional_ready&&(regional.flags&8))pda_history.record(112+g_zone,unsigned(played_seconds));
         const VitaZoneExit*near_exit=nullptr;
         for(const auto&exit:vita_zone_exits)
             if(vita_exit_near(exit,g_zone,{moving_player_eye[0],ground_y,moving_player_eye[2]}))near_exit=&exit;
@@ -7728,6 +8019,12 @@ int main(int argc,char**argv)
             if(!g_zone&&allegro_model_ready&&scout_met)offer(allegro_transform.c,1,3);
             if(trader_nearby)offer(trader_transform.c,1,0);
             if(outdoor_player&&scout_met)for(unsigned i=0;i<6;++i)if(guards_placed[i]&&guard_health[i])offer(guard_transforms[i].c,-1,4);
+            if(regional_ready)for(unsigned i=0;i<vita_region_slots;++i)if(regional.actor(i).health){
+             const auto&p=regional.actor(i).position;Fvector target;target.set(p[0],p[1],p[2]);offer(target,regional.peaceful(i)?1:-1,200+(g_zone==4?(i<12?3:i==14?4:5):g_zone==0?1:2));
+            }
+            if(g_zone==3&&underground.ready)for(unsigned i=0;i<2;++i)if(underground.saved.health[i]){
+                const auto&p=underground.saved.position[i];Fvector target;target.set(p[0],p[1],p[2]);offer(target,-1,4);
+            }
             if(g_zone==1&&road_encounter.ready)for(unsigned i=0;i<4;++i){
                 const auto&a=i?road_encounter.battle.guards[i-1]:road_encounter.battle.scouts[0];if(!a.health)continue;
                 Fvector feet;feet.set(a.position[0],a.position[1],a.position[2]);offer(feet,i?-1:1,i?4:5);
@@ -7847,7 +8144,13 @@ int main(int argc,char**argv)
 			}
             if(campaign_story||g_zone){
                 objective=VitaHudObjective::None;marker=nullptr;
-                if(campaign_story>=7){if(g_zone==3)marker=vita_zone_exits[5].center.data();}
+                if(campaign_story>=7){
+                 if(g_zone==3)marker=vita_zone_exits[6].center.data();
+                 else if(campaign_story==7&&g_zone==2)marker=vita_institute_documents.data();
+                 else if(campaign_story>=8&&g_zone==2)marker=vita_zone_exits[3].center.data();
+                 else if(campaign_story>=8&&g_zone==1)marker=vita_zone_exits[8].center.data();
+                 else if(g_zone==4&&campaign_story==8)marker=&scout_transforms[0].c.x;
+                }
                 else if(g_zone==0)marker=vita_zone_exits[0].center.data();
                 else if(g_zone==1&&campaign_story>=3)marker=vita_zone_exits[2].center.data();
                 else if(g_zone==2&&campaign_story>=5)marker=vita_zone_exits[4].center.data();
@@ -7861,10 +8164,10 @@ int main(int argc,char**argv)
                 }
                 const unsigned key=g_zone*16+campaign_story+(farm_cleared?8:0)+(bes_objective?(population.cleared()?512u:256u):0);
                 if(key!=last_campaign_key){
-                    const char*caption=bes_objective?(population.cleared()?vita_text("Parler \xe0 Bes","Talk to Bes"):vita_text("Aider Bes","Help Bes")):campaign_story>=7?vita_text("Trouver Spectre","Find Ghost"):!g_zone?vita_text("Rejoindre la D\xe9" "charge","Reach the Garbage"):
+                    const char*caption=bes_objective?(population.cleared()?vita_text("Parler \xe0 Bes","Talk to Bes"):vita_text("Aider Bes","Help Bes")):campaign_story>=9?vita_text("Trouver la seconde cl\xe9 de X18","Find the second key to X18"):campaign_story>=8?vita_text("Apporter les documents au Barman","Bring documents to the Barkeep"):campaign_story>=7?vita_text("Trouver les documents militaires","Find the military documents"):!g_zone?vita_text("Rejoindre la D\xe9" "charge","Reach the Garbage"):
                         g_zone==1?(campaign_story>=3?vita_text("Rejoindre Agroprom","Reach Agroprom"):
                          farm_cleared?vita_text("Parler \xe0 Seriy","Talk to Seriy"):vita_text("D\xe9" "fendre le hangar","Defend the hangar")):
-                        campaign_story>=7?vita_text("Trouver Spectre","Find Ghost"):
+                        campaign_story>=9?vita_text("Trouver la seconde cl\xe9 de X18","Find the second key to X18"):campaign_story>=8?vita_text("Apporter les documents au Barman","Bring documents to the Barkeep"):campaign_story>=7?vita_text("Trouver les documents militaires","Find the military documents"):
                         campaign_story>=6?vita_text("Trouver les informations de Strelok","Find Strelok's information"):
                         campaign_story>=5?vita_text("Trouver la planque de Strelok","Find Strelok's stash"):
                          farm_cleared?vita_text("Parler \xe0 la Taupe","Talk to Mole"):vita_text("Aider la Taupe","Help Mole");
@@ -7882,7 +8185,7 @@ int main(int argc,char**argv)
                 }
 			else if (hud_ready)
 				{hud.hud_scale=settings.hud_scale/100.f;hud.draw(moving_player_eye, view_yaw, outside, marker, movement, player_health, !aiming&&!ladder_motion.active(),target_relation);}
-            if(target_relation>0&&!pda_open){if(target_name>=100)trader_ui.draw_population_target(target_name-100);else if(g_zone==1&&target_name==2)trader_ui.draw_population_target(4);else if(g_zone&&target_name==2)trader_ui.draw_campaign_target();else trader_ui.draw_target(target_name);}
+            if(target_relation>0&&!pda_open){if(target_name>=200)trader_ui.draw_regional_target(target_name-200);else if(target_name>=100)trader_ui.draw_population_target(target_name-100);else if(g_zone==1&&target_name==2)trader_ui.draw_population_target(4);else if(g_zone&&target_name==2)trader_ui.draw_campaign_target();else trader_ui.draw_target(target_name);}
 			if (!pda_open && inventory_ready && inventory.firearm())
 				inventory_ui.draw_weapon_ammo(inventory, reload_deadline != 0,settings.hud_scale/100.f);
 			if (objective != last_hud_objective)
@@ -7926,7 +8229,7 @@ int main(int argc,char**argv)
 			}
 		}
         if(ladder_motion.active()&&trader_ui_ready&&!any_dialog&&!inventory_open&&!pda_open&&!save_consumed_input)
-            trader_ui.draw_stash_prompt(3);
+            trader_ui.draw_stash_prompt(ladder_motion.automatic()?4:3);
         if(stash_action>=0&&trader_ui_ready&&!ladder_motion.active()&&!any_dialog&&!inventory_open&&!pda_open&&!save_consumed_input)
             trader_ui.draw_stash_prompt(unsigned(stash_action));
         if(near_exit&&!zone_confirmation.active()&&!save_consumed_input&&!inventory_open&&!pda_open&&!any_dialog&&!exchange_open())
@@ -7934,7 +8237,7 @@ int main(int argc,char**argv)
         if(settings.hints&&inventory_ready&&!save_consumed_input&&!inventory_open&&!pda_open&&!exchange_open()&&!any_dialog)
         {
             if(focused_loot>=0)inventory_ui.draw_hint(loot_container(unsigned(focused_loot)).kind==1?0:1);
-            
+
         }
         if (!menu_open && !inventory_open && !exchange_open() && inventory_ready && player_view && (!player_health || (player_hit_time && now - player_hit_time < 300000)))
 		{
@@ -8212,6 +8515,10 @@ int main(int argc,char**argv)
 	if(trader_scene_hint)glDeleteTextures(1,&trader_scene_hint);trader_scene_canvas.release();
 	trader_ui.release();
 	cordon_sky.release();
+ for(auto&bank:regional_visual)for(auto&part:bank){part.texture.release();part.indices.release();part.vertices.release();}
+ for(auto&creature:mutant_visual)for(auto&part:creature.parts){part.texture.release();part.indices.release();part.vertices.release();}
+ for(auto&part:barman_visual.parts){part.texture.release();part.indices.release();part.vertices.release();}
+ for(auto&part:documents_visual){part.texture.release();part.indices.release();part.vertices.release();}
 	debug_renderer.release();
 	Core._destroy();
 	sceKernelExitProcess(0);

@@ -14,7 +14,7 @@ unsigned open_ui_font(unsigned&lib){++fonts;lib=1;return fail_font?0:1;}
 void sceFontClose(unsigned){++closes;}void sceFontDoneLib(unsigned){}
 void glDeleteTextures(size_t count,const unsigned*ids){for(size_t i=0;i<count;++i)if(ids[i])assert(deleted.insert(ids[i]).second);}
 unsigned texture(){++uploads;return fail_upload?0:next_texture++;}
-struct TextImage{TextImage(int,int){};template<class...A>void line(A&&...){}unsigned upload(bool){return texture();}};
+struct TextImage{TextImage(int,int,bool=false){};template<class...A>void line(A&&...){}unsigned upload(bool){return texture();}};
 unsigned upload_centered_label(unsigned,const char*,unsigned){return texture();}
 const char* vita_text(const char*f,const char*){return f;}
 constexpr unsigned prompt_width=398,prompt_height=40;

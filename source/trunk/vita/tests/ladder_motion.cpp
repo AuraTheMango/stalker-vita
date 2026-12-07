@@ -31,6 +31,8 @@ int main(int argc,char**argv){
   for(unsigned i=0;i<60;++i)motion.update(1/fps,down?-1:1,false,true,false,1,1);
   assert(motion.pose().feet==paused.feet&&motion.pose().yaw==paused.yaw);
   motion.update(1/fps,0,false,true,true);
+  // Descending automatically approaches the rungs through the pipe bend.
+  for(unsigned i=0;i<unsigned(fps*20)&&motion.automatic();++i)motion.update(1/fps,0,false,true,true);
   const auto at=motion.progress();motion.update(.1f,0,false,true,true);assert(motion.progress()==at);
   for(unsigned i=0;i<unsigned(fps*2);++i)motion.update(1/fps,down?-1:1,false,true,true);
   const auto midway=motion.progress();
@@ -49,6 +51,38 @@ int main(int argc,char**argv){
   assert(finished&&!motion.active()&&VitaLadderMotion::distance(motion.pose().feet,exit)<.001f);
   printf("Ladder %s %.0ffps completed in %u ticks; safe checkpoint save/read passed\n",down?"down":"up",fps,ticks);
  }
+
+ // Complete the upper/lower pipe exit with the stick released, then regain real walking.
+ for(bool down:{false,true}){
+  VitaLadderMotion motion;assert(motion.begin(ground,down,down?motion.route.back():motion.route.front(),1.7f,0,1.57f));
+  bool crossed=false,finished=false;
+  for(unsigned i=0;i<1800&&!crossed;++i){
+   finished=motion.update(1/30.f,down?-1:1,false,true,true);
+   crossed=down?motion.progress()<motion.lower_rungs()-.02f:motion.progress()>motion.upper_exit_commit()+.02f;
+  }
+  assert(crossed&&!finished);
+  const auto pause=motion.pose();
+  for(unsigned i=0;i<90;++i)motion.update(1/30.f,0,false,true,false);
+  assert(motion.pose().feet==pause.feet);
+  for(unsigned i=0;i<1200&&!finished;++i)finished=motion.update(1/30.f,0,false,true,true);
+  assert(finished&&!motion.active());
+  if(!down){
+   const auto landing=motion.pose().feet;unsigned ways=0;
+   for(auto d:std::array<std::array<float,2>,4>{{{.5f,0},{-.5f,0},{0,.5f},{0,-.5f}}}){
+    float x=landing[0]+d[0],z=landing[2]+d[1],y=landing[1];bool contact=false;
+    assert(ground.walk_move(landing[0],landing[2],landing[1],x,y,z,contact,nullptr,.45f,1.8f));
+    if(((x-landing[0])*d[0]+(z-landing[2])*d[1])/.5f>.35f)++ways;
+   }
+   assert(ways==4);
+   printf("Upper exit: automatic finish with released stick; four standing walk directions free\n");
+   motion.suppress_prompt(1000000);
+   assert(!motion.offers(true,landing,-1.57f,1200000)); // cooldown even facing back.
+   assert(!motion.offers(true,landing,1.57f,2000000)); // facing the room.
+   assert(motion.offers(true,landing,-1.57f,2000000)); // deliberately facing the ladder.
+  }
+ }
+ // Saves from the previous build can still attach from the old upper landing.
+ VitaLadderMotion legacy;assert(legacy.begin(ground,true,{-78.f,-6.8732f,-70.86f},1.7f,-1.57f,1.57f));
  // Circle returns along the same physical path, without teleporting.
  VitaLadderMotion motion;assert(motion.begin(ground,false,motion.route.front(),1.7f,0,1.57f));
  for(unsigned i=0;i<120;++i)motion.update(1/30.f,1,false,true,true);

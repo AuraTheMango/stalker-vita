@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstring>
 #include <limits>
+#include <memory>
 #include <string>
 #include <sys/stat.h>
 #include <vector>
@@ -16,8 +17,10 @@
 namespace
 {
 	constexpr uint32_t magic = 0x53565453; // STVS
-	constexpr uint32_t version = 9;
-	constexpr size_t record_bytes = 27556;
+	constexpr uint32_t version = 11;
+	constexpr size_t record_bytes = 43824;
+ constexpr size_t version10_bytes=32644;
+ constexpr size_t version9_bytes=27556;
  constexpr size_t version8_bytes=23232;
  constexpr size_t version7_bytes=18600;
  constexpr unsigned base_item_count=23;
@@ -80,10 +83,13 @@ namespace
    if(state.garbage_road.health[i]>(i?2u:100u))return false;
    for(float v:state.garbage_road.position[i])if(!coordinate(v))return false;
   }
-  if(state.zone>=vita_zone_count||state.story>7||(state.story&&state.inventory.flash!=2))return false;
+  for(unsigned z=0;z<vita_zone_count;++z)if(!valid_vita_region(state.regions[z],z))return false;
+  if(!state.pda.valid()||!state.mutants.valid()||(state.pda.articles>>vita_item_count))return false;
+  if(state.inventory.items[24]!=(state.story==8?1u:0u))return false;
+  if(state.zone>=vita_zone_count||state.story>9||(state.story&&state.inventory.flash!=2))return false;
   for(const auto& memory:state.worlds)if(!memory.empty()){
-   VitaSaveState decoded;uint64_t generation=0;
-   if(memory.size()!=version5_bytes||!decode_record(memory,decoded,generation,true))return false;
+   auto decoded=std::make_unique<VitaSaveState>();uint64_t generation=0;
+   if(memory.size()!=version5_bytes||!decode_record(memory,*decoded,generation,true))return false;
   }
   return true;
  }
@@ -147,7 +153,7 @@ namespace
  std::vector<uint8_t> encode(const VitaSaveState& state,uint64_t generation){
   auto bytes=encode_base(state,generation);bytes.resize(version5_bytes-4);
   const auto word=[&](uint32_t n){for(unsigned shift=0;shift<32;shift+=8)bytes.push_back(uint8_t(n>>shift));};
-  bytes[4]=9;for(unsigned i=0;i<4;++i)bytes[16+i]=uint8_t(record_bytes>>(i*8));
+  bytes[4]=11;for(unsigned i=0;i<4;++i)bytes[16+i]=uint8_t(record_bytes>>(i*8));
   word(state.zone|(state.needs_landing?256u:0u));word(state.story);
   for(const auto&memory:state.worlds){
    word(memory.empty()?0:1);
@@ -160,14 +166,25 @@ namespace
   for(unsigned i=0;i<vita_garbage_population_count;++i){
    const auto&a=state.population.actors[i];const auto&c=state.population.loot[i];
    word(a.health);for(float f:a.position){uint32_t n;std::memcpy(&n,&f,4);word(n);}
-   word(c.kind);word(c.cash);for(unsigned n:c.items)word(n);
+   word(c.kind);word(c.cash);for(unsigned i=0;i<24;++i)word(c.items[i]);
+  }
+  word(uint32_t(state.pda.articles));word(uint32_t(state.pda.articles>>32));
+  for(unsigned n:{state.pda.hostile_kills,state.pda.friendly_kills,state.pda.mutant_kills,state.pda.shots,state.pda.hits,state.pda.rank_points,state.pda.count})word(n);
+  for(const auto&e:state.pda.events){word(e.id);word(e.seconds);}
+  word(state.mutants.initialized?1:0);
+  for(unsigned n:state.mutants.health)word(n);
+  for(const auto&p:state.mutants.position)for(float f:p){uint32_t n;std::memcpy(&n,&f,4);word(n);}
+  for(const auto&region:state.regions){
+   word(region.flags);
+   for(const auto&a:region.actors){word(a.health);for(float f:a.position){uint32_t n;std::memcpy(&n,&f,4);word(n);}}
+   for(const auto&c:region.loot){word(c.kind);word(c.cash);for(unsigned n:c.items)word(n);}
   }
   word(checksum(bytes));return bytes;
  }
  bool decode_record(const std::vector<uint8_t>& input,VitaSaveState& state,uint64_t& generation,bool memory)
  {
   const size_t count=input.size();
-  if(!(count==record_bytes||count==version8_bytes||count==version7_bytes||count==version6_bytes||count==version5_bytes||count==version4_bytes||count==version3_bytes||count==version2_bytes||count==legacy_bytes))return false;
+  if(!(count==record_bytes||count==version10_bytes||count==version9_bytes||count==version8_bytes||count==version7_bytes||count==version6_bytes||count==version5_bytes||count==version4_bytes||count==version3_bytes||count==version2_bytes||count==legacy_bytes))return false;
   auto bytes=input;
 		size_t offset = 0;
 		const auto word = [&]() {
@@ -184,7 +201,7 @@ namespace
 		};
 		if (word() != magic) return false;
 		const unsigned format=word();
-		if(!((format==version&&count==record_bytes)||(format==8&&count==version8_bytes)||(format==7&&count==version7_bytes)||(format==6&&count==version6_bytes)||(format==5&&count==version5_bytes)||(format==4&&count==version4_bytes)||(format==3&&count==version3_bytes)||(format==2&&count==version2_bytes)||(format==1&&count==legacy_bytes)))return false;
+		if(!((format==version&&count==record_bytes)||(format==10&&count==version10_bytes)||(format==9&&count==version9_bytes)||(format==8&&count==version8_bytes)||(format==7&&count==version7_bytes)||(format==6&&count==version6_bytes)||(format==5&&count==version5_bytes)||(format==4&&count==version4_bytes)||(format==3&&count==version3_bytes)||(format==2&&count==version2_bytes)||(format==1&&count==legacy_bytes)))return false;
 		if(memory&&format!=5)return false;
         const uint64_t low = word(), high = word();
 		generation = low | (high << 32);
@@ -243,7 +260,7 @@ namespace
   if(format>=6){
    const unsigned zone=word();if(zone&~0x1ffu)return false;
    state.zone=zone&255;state.needs_landing=zone&256;state.story=word();
-   for(unsigned i=0;i<(format>=8?vita_zone_count:3u);++i){
+   for(unsigned i=0;i<(format>=10?vita_zone_count:format>=8?4u:3u);++i){
     auto&snapshot=state.worlds[i];
     const unsigned present=word();if(present>1)return false;
     if(present)snapshot.assign(bytes.begin()+offset,bytes.begin()+offset+version5_bytes);
@@ -259,9 +276,27 @@ namespace
    for(unsigned i=0;i<vita_garbage_population_count;++i){
     auto&a=state.population.actors[i];auto&c=state.population.loot[i];
     a.health=word();for(float&f:a.position)f=real();
-    c.position=a.position;c.kind=word();c.cash=word();for(unsigned&n:c.items)n=word();
+    c.position=a.position;c.kind=word();c.cash=word();for(unsigned i=0;i<24;++i)c.items[i]=word();
    }
   }
+  state.pda={};state.mutants={};
+  if(format>=10){
+   const uint64_t lo=word(),hi=word();state.pda.articles=lo|(hi<<32);
+   state.pda.hostile_kills=word();state.pda.friendly_kills=word();state.pda.mutant_kills=word();
+   state.pda.shots=word();state.pda.hits=word();state.pda.rank_points=word();state.pda.count=word();
+   for(auto&e:state.pda.events){e.id=word();e.seconds=word();}
+   const unsigned initialized=word();if(initialized>1)return false;state.mutants.initialized=initialized;
+   for(unsigned&n:state.mutants.health)n=word();
+   for(auto&p:state.mutants.position)for(float&f:p)f=real();
+  }else for(unsigned i=0;i<vita_item_count;++i)if(item.items[i])state.pda.discover(i);
+  state.regions={};
+  if(format>=11)for(auto&region:state.regions){
+   region.flags=word();
+   for(auto&a:region.actors){a.health=word();for(float&f:a.position)f=real();}
+   for(unsigned i=0;i<vita_region_slots;++i){auto&c=region.loot[i];c.kind=word();c.cash=word();
+    c.position=region.actors[i].position;for(unsigned&n:c.items)n=word();}
+  }
+  item.items[24]=state.story==8?1:0;
   if(format>=8)item.items[23]=state.story>=7?1:0;
   if(offset+4!=count)return false;
   const uint32_t expected = word();
@@ -280,7 +315,8 @@ namespace
 
 	struct Saves
 	{
-		VitaSaveState states[2];
+		// Keep both generations off the 256 KiB Vita main-thread stack.
+        std::unique_ptr<VitaSaveState[]> states{new VitaSaveState[2]};
 		uint64_t generations[2] = {};
 		bool ready[2] = {};
 		int latest = -1;
@@ -328,9 +364,9 @@ bool write_vita_save(const char* directory, const VitaSaveState& state)
 	const bool flushed = std::fflush(file) == 0;
 	const bool closed = std::fclose(file) == 0;
 	if (!written || !flushed || !closed) return false;
-	VitaSaveState check;
+	auto check=std::make_unique<VitaSaveState>();
 	uint64_t generation = 0;
-	return read_record(path, check, generation) && generation == previous + 1;
+	return read_record(path, *check, generation) && generation == previous + 1;
 }
 
 
@@ -349,15 +385,16 @@ bool write_vita_slot(const char* directory,unsigned slot,const VitaSaveState& st
  if(slot>=vita_save_slots)return false;
  const auto path=slot_directory(directory,slot);
  if(slot&&mkdir(path.c_str(),0777)!=0&&errno!=EEXIST)return false;
- VitaSaveState copy=state;const auto now=std::time(nullptr);
- copy.saved_at=now>0?uint64_t(now):0;
- return write_vita_save(path.c_str(),copy);
+ auto copy=std::make_unique<VitaSaveState>(state);const auto now=std::time(nullptr);
+ copy->saved_at=now>0?uint64_t(now):0;
+ return write_vita_save(path.c_str(),*copy);
 }
 std::array<VitaSaveEntry,vita_save_slots> list_vita_saves(const char* directory){
  std::array<VitaSaveEntry,vita_save_slots> entries{};
  for(unsigned i=0;i<entries.size();++i){
   auto&e=entries[i];const auto path=slot_directory(directory,i);
-  e.exists=has_vita_save(path.c_str());VitaSaveState state;e.valid=read_vita_save(path.c_str(),state);
+  e.exists=has_vita_save(path.c_str());auto state_owner=std::make_unique<VitaSaveState>();
+  auto&state=*state_owner;e.valid=read_vita_save(path.c_str(),state);
   if(!e.valid)continue;
   e.saved_at=state.saved_at;e.play_seconds=state.play_seconds;e.flags=state.flags;e.flash=state.inventory.flash;e.zone=state.zone;e.story=state.story;
   if(!e.saved_at){struct stat info{};for(const char*name:{"/save_a.bin","/save_b.bin"})
@@ -390,29 +427,31 @@ unsigned next_vita_auto_slot(const char* directory){
 
 bool remember_vita_world(VitaSaveState& state){
  if(!valid(state))return false;
- auto local=state;local.worlds={};local.zone=local.story=0;local.needs_landing=false;
+ auto local_owner=std::make_unique<VitaSaveState>(state);auto&local=*local_owner;local.worlds={};local.zone=local.story=0;local.needs_landing=false;
  // The USB belongs to the Cordon quest. Other maps have independent combat flags.
  if(state.zone){local.inventory.flash=0;local.inventory.items[3]=0;}
  state.worlds[state.zone]=encode_base(local,1);return true;
 }
 bool change_vita_zone(const VitaSaveState& source,const VitaZoneExit& exit,VitaSaveState& target){
  if(exit.from!=source.zone||exit.to>=vita_zone_count||!vita_exit_allowed(exit,source.story))return false;
- VitaSaveState from=source;if(!remember_vita_world(from))return false;
- VitaSaveState next;
+ auto from_owner=std::make_unique<VitaSaveState>(source);auto&from=*from_owner;
+ if(!remember_vita_world(from))return false;
+ auto next_owner=std::make_unique<VitaSaveState>();auto&next=*next_owner;
  if(!from.worlds[exit.to].empty()){
   uint64_t gen=0;if(!decode_record(from.worlds[exit.to],next,gen,true))return false;
  }else{
   if(exit.to==0)return false; // Cordon is always visited before the other maps.
   next.flags=SaveSurface|SaveDoorUnlocked|SaveDoorOpen|SaveTraderConfirmed|SaveWolfMission|
    SaveScoutMet|SaveGroup|SaveScoutsArrived|SaveTraderIntro;
-  if(exit.to==3){next.flags&=~SaveGroup;next.scout_health.fill(0);}
-  next.guards.fill(2);next.npc_positions=true;
+  if(exit.to==3||exit.to==4){next.flags&=~SaveGroup;next.scout_health.fill(0);if(exit.to==4)next.scout_health[0]=100;}
+  next.guards.fill(exit.to==4?0:2);next.npc_positions=true;
   next.guard_positions=vita_campaign_zones[exit.to].enemies;
   for(unsigned i=0;i<3;++i){
    next.scouts[i]={1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1};
    for(unsigned j=0;j<3;++j)next.scouts[i][12+j]=vita_campaign_zones[exit.to].allies[i][j];
   }
  }
+ next.regions=source.regions;next.pda=source.pda;next.mutants=source.mutants;
  next.garbage_road=source.garbage_road;next.population=source.population;
  next.inventory=source.inventory;next.trader=source.trader;next.health=source.health;
  next.endurance=source.endurance;next.stance=0;next.survival_seconds=source.survival_seconds;

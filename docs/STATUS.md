@@ -1,24 +1,23 @@
-# Status — 0.0.29
+# Status — 0.0.29 / Vita revision 01.38
 
-The route covers the initial Sidorovich/Wolf/Nimble/USB story, Cordon, Garbage, Agroprom and Agroprom Underground through Strelok's stash and the Find Ghost objective. Area changes have confirmation and original loading screens. Inventory, trade, weapons, dialogue, HUD, options and save slots are present.
+The playable route covers Sidorovich/Wolf/Nimble/USB, Cordon, Garbage, Agroprom and its underground stash, the military document case, and delivery to the Barkeep at the Bar. The current campaign ends at the X18 briefing; the Ghost task remains a parallel unfinished objective. Area changes have confirmation and loading screens.
 
 ## Latest source snapshot
-- Garbage population includes Bes's group, additional bandits and Duty checkpoint actors. NPCs have patrol, noise investigation, reactions and cooperative combat behavior. This remains a limited encounter system, not full A-Life.
-- Original OGM cinematics are decoded directly from the player's archives with Theora/Vorbis/Ogg. No movie assets or converted movies are shipped in this repository. Audio buffer ownership/draining and the GSC logo's encoded green padding have fixes.
-- Sidorovich clips start from the original bind mesh. Trader and weapon pose banks allocate their final size once to avoid large transient growth.
-- Cordon structural texture selection and visibility priority for nearby vehicles/props have improvements.
-- Weapon presentation includes native draw/holster clips, looping idle/sprint and smooth aim transitions with GPU interpolation. Grenades retain native idle where no sprint clip exists.
-- The stash ladder has progressive traversal through the pipe: attach, hide weapon, move with the left stick, stop/reverse and return with Circle. A mid-ladder save resumes at the safe entry landing.
-- PDA tabs: Tasks, Map, Diary, Contacts, Ranking, Statistics and Encyclopedia. Map supports zoom/pan/recenter and original location/heading sprites with an independent fallback. Ranking is empty until score data exists; encyclopedia descriptions come from possessed items and recovered Strelok information.
+- Add the original military document case and Barkeep model/dialogues, one-time reward and briefing.
+- Add native bloodsucker/controller models, animations, sounds and bounded collision/line-of-sight combat. Their health and positions persist.
+- Add 45 actors at original spawn positions: 12 Cordon, nine Agroprom, 12 underground and 12 Bar. Preserve the existing 36 Garbage actors. Share visual banks, activate added simulation near the player and improve allied contact sharing and approach.
+- Use original Letterica/Graffiti Western bitmap fonts from the player's archives, with a system-font fallback. Align profile labels independently from reticle text and correct inventory headers.
+- Persist PDA discoveries, timed journal entries, cumulative combat statistics and a ranking of known contacts. This is not a global simulated A-Life leaderboard.
+- Retain native draw/holster/idle/sprint/aim interpolation and original-archive Theora/Vorbis cinematic playback.
+- Fix the ladder's upper exit and orientation/cooldown behavior; saves retain safe entry landings.
+- Fix a startup stack overflow while scanning saves: allocate generation buffers and validation/transition scratch states on the heap, reduce the main frame and check ARM compiler stack reports.
 
 ## Persistence
-Save format 9 is 27556 bytes and retains readers for formats 1–8. Four maps, progression and expanded encounter state are stored. Existing per-map memories retain the compact v5 representation. Settings remain format 3 (60 bytes). Presentation caches and navigation are transient.
+Save format 11 is 43824 bytes and retains readers for formats 1–10. Five maps, regional encounter state, mutants, PDA and progression are stored. Compact v5 per-map memories and settings v3 remain unchanged. Revision 01.38 reads the same formats as 01.37. Preserve saves when updating; older executables may not read the new format.
 
 ## Validation and limits
-Host sanitizer tests, original-resource tests and VitaSDK builds have been run locally. The public verification build uses generated artwork and silent PCM. Private fixture tests need the player's own original data.
+Host sanitizer tests, original-resource tests, bounded-stack reproduction and VitaSDK builds pass locally. The previous save code crashes on a 256 KiB test stack with the old main-frame reservation; the corrected scan/load/write/transition path passes. Stack reports enforce small save-path frames. This does not replace a hardware retest.
 
-Prior Vita feedback confirmed the basic stash route, area cancellation, recent rendering fixes and weapon draw/aim behavior. The latest holster/idle/sprint/ladder and PDA changes still need hardware confirmation; host simulations are not Vita FPS measurements. The target remains 30 FPS, with performance depending on location.
+Recent campaign, UI/population and the startup fix still require Vita confirmation. The target remains 30 FPS; host timing is not a Vita performance measurement. Later maps/campaign, complete A-Life/population/events and further UI/animation fidelity remain unfinished.
 
-The Ghost mission, later campaign/maps, full population/A-Life, underground mutants/controller, complete ranking and encyclopedic persistence, and further animation/UI fidelity remain unfinished. Contacts and diary pages reflect implemented progression rather than a complete simulation of all original PDA systems.
-
-Original fixtures, captures, dumps, logs, saves and private development VPKs are excluded from publication.
+The public verification build uses generated artwork and silent PCM. Original assets, fixtures, logs, captures, dumps, saves and private development VPKs are excluded.

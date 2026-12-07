@@ -6,6 +6,9 @@
 #include <cstdint>
 #include <vector>
 #include "vita_campaign.h"
+#include "vita_pda_history.h"
+#include "vita_underground.h"
+#include "vita_regional_population.h"
 #include "vita_garbage_road.h"
 #include "vita_garbage_population.h"
 
@@ -50,6 +53,9 @@ struct VitaSaveState
  std::array<VitaSavedAgent,9> agents{};
  VitaGarbageRoadState garbage_road;
  VitaGarbagePopulationState population;
+ std::array<VitaRegionState,vita_zone_count>regions{};
+ VitaPdaHistory pda;
+ VitaMutantState mutants;
  unsigned zone=0,story=0;
  bool needs_landing=false;
  // Complete v5 snapshots, heap-backed so ordinary frame state stays small.

@@ -150,3 +150,8 @@ struct VitaWeaponHudMesh
 
 bool read_vita_weapon_hud(const void* model, size_t model_size, bool pistol,
 	std::vector<VitaWeaponHudMesh>& parts, VitaWeaponClips& clips, unsigned kind=0, bool include_addons=false);
+
+enum class VitaCreatureClip:unsigned {Idle,Walk,Attack,Psy,Hit,Dead,Count};
+using VitaCreatureRanges=std::array<VitaNpcRange,size_t(VitaCreatureClip::Count)>;
+bool read_vita_creature_model(const void*model,size_t model_size,const void*motion,size_t motion_size,
+ unsigned kind,std::vector<VitaStalkerMesh>&parts,VitaCreatureRanges&ranges);

@@ -1,5 +1,16 @@
 # Changes
 
+## 0.0.29 — revisions 01.36–01.38
+- Extend the route with Agroprom's military document case, the Bar, native Barkeep dialogue and a one-time delivery reward, ending at the X18 briefing.
+- Add native underground bloodsucker/controller encounters with persistent health/positions.
+- Persist PDA discoveries, timed journal entries, cumulative statistics and known-contact ranking.
+- Add 45 regional actors and improve allied participation; preserve the existing Garbage population.
+- Load original bitmap UI fonts from archives, align profile labels and improve inventory/save headings.
+- Extend saves to v11 (43824 bytes), retaining v1–v10 readers.
+- Fix the stash ladder's top exit and reattachment conditions.
+- Fix a startup stack overflow during save scanning by moving large temporary states to heap ownership and reducing the main frame.
+- Add bounded-stack reproduction and ARM stack-budget checks. Hardware retesting remains pending.
+
 ## 0.0.29 — population, cinematics, animation and PDA
 - Add Garbage population/Bes/Duty encounters, patrols, reactions, investigation and cooperative combat.
 - Extend encounter persistence to save v9, retaining legacy readers.

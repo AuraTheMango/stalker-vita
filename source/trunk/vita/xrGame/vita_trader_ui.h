@@ -40,6 +40,7 @@ public:
 	void draw_flash(bool allegro, bool open, unsigned page) const;
 	void draw_objective(VitaHudObjective objective) const;
     void draw_target(unsigned name)const;
+    void draw_regional_target(unsigned name)const;
     bool set_campaign_page(const std::string&name,const std::string&text);
     bool set_campaign_objective(const char*text);
     void draw_campaign(bool open)const;
@@ -68,7 +69,7 @@ private:
 	VitaUiCanvas m_canvas;
     mutable bool m_campaign_active=false;
     std::array<GLuint,vita_zone_exits.size()> m_zone_prompts{};
-    std::array<GLuint,4> m_stash_prompts{};
+    std::array<GLuint,6> m_stash_prompts{};
     GLuint m_zone_locked=0,m_zone_white=0,m_zone_title=0,m_zone_choices=0;
     std::array<GLuint,vita_zone_count> m_zone_questions{};
     VitaUiPageCache<4> m_campaign_page_cache;
@@ -77,6 +78,7 @@ private:
     VitaUiPageCache<4> m_campaign_objective_cache;
     GLuint m_campaign_dialog=0,m_campaign_name=0,m_campaign_objective=0,m_campaign_prompt=0;
     GLuint m_trade_dialog=0,m_continue=0,m_leave=0,m_actor_name=0;
+    std::array<GLuint,6> m_profile_names{},m_regional_targets{};
     std::array<GLuint,6> m_target_names{};
     mutable unsigned m_face=0;
     mutable GLuint m_history=0;

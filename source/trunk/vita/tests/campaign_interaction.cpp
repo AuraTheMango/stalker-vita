@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 #include "vita_garbage_population.h"
+#include "vita_pda_history.h"
+VitaPdaHistory pda_history;unsigned played_seconds=123;
 constexpr unsigned SCE_CTRL_CIRCLE=1,SCE_CTRL_CROSS=2;
 void* g_boot_log=nullptr;
 void write_boot_log(void*,const char*){}
@@ -50,4 +52,14 @@ int main(){
  const auto cash=inventory.money();tick();tick();assert(inventory.money()==cash+2000&&campaign_story==3);
  tick();tick();assert(inventory.money()==cash+2000);
  population_focused=1;tick();tick();assert(population.flags&PopulationDutyTalked);
+ // Actual production branch: cancellation retains the quest case; full dialogue rewards once.
+ population_focused=-1;campaign_open=false;campaign_focused=true;g_zone=4;campaign_story=8;
+ assert(inventory.receive_institute_documents());
+ const auto before=inventory.money();tick();assert(campaign_open);
+ pressed=SCE_CTRL_CIRCLE;tick();assert(!campaign_open&&campaign_story==8&&inventory.count(VitaInventoryItem::InstituteDocuments));
+ pressed=0;tick();while(campaign_open)tick();
+ assert(campaign_story==9&&!inventory.count(VitaInventoryItem::InstituteDocuments)&&inventory.money()==before+10000);
+ assert(pda_history.events[0].id==10&&pda_history.events[0].seconds==123);
+ tick();while(campaign_open)tick();assert(inventory.money()==before+10000);
+
 }

@@ -18,8 +18,8 @@ class VitaTraderUI{
  void draw_panel(GLuint,int,float,float,bool,bool,float=456)const;
  bool show_prompts=false,m_campaign_active=false,campaign_road=false,campaign_information=false;Texture campaign_face{605},road_face{606};int campaign_population=-1;std::array<Texture,2>population_faces{Texture{607},Texture{608}};GLuint m_campaign_name=616;Texture talk_art{600};GLuint profiles=98,actor_portrait=97;
  std::array<Texture,4>faces{Texture{601},Texture{602},Texture{603},Texture{604}};
- std::array<GLuint,6>m_target_names{610,611,612,613,614,615};
- GLuint m_actor_name=620,m_continue=621,m_leave=622,m_history=0;unsigned m_face=0;Canvas m_canvas;
+ std::array<GLuint,6>m_target_names{610,611,612,613,614,615},m_profile_names{620,621,622,623,624,625};
+ GLuint m_actor_name=640,m_continue=641,m_leave=642,m_history=0;unsigned m_face=0;Canvas m_canvas;
 };
 #include "vita_dialog_draw.inc"
 int main(int argc,char**argv){
@@ -35,6 +35,14 @@ int main(int argc,char**argv){
  const Quad *actor=nullptr,*npc=nullptr;
  for(const auto&q:ui.m_canvas.quads){if(q.id==97)actor=&q;if(q.id==601)npc=&q;}
  assert(actor&&npc);
+ const Quad *actor_name=nullptr,*npc_name=nullptr;
+ for(const auto&q:ui.m_canvas.quads){if(q.id==640)actor_name=&q;if(q.id==620)npc_name=&q;}
+ assert(actor_name&&npc_name);
+ for(auto*q:{actor_name,npc_name})assert(q->u[0]==0&&q->u[1]==0&&q->u[2]==1&&q->u[3]==1);
+ assert(std::abs(actor_name->d[1]-npc_name->d[1])<.00001f);
+ assert(std::abs(actor_name->d[2]-npc_name->d[2])<.00001f);
+ assert(std::abs(actor_name->d[3]-npc_name->d[3])<.00001f);
+
  assert(std::abs(actor->d[1]-npc->d[1])<.00001f&&std::abs(actor->d[3]-npc->d[3])<.00001f);
 
  std::ofstream out(std::string(argv[1])+"/dialogue.csv");

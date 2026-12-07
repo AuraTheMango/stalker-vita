@@ -18,6 +18,7 @@ enum class VitaSound
 	AmbientWind = static_cast<int>(AllyVariants) + 9,
 	Bird1, Bird2, Crow1, Crow2,
     RifleShot,RifleReload,ShotgunReload,GrenadeExplosion,SilencedShot,
+	BloodsuckerAttack,BloodsuckerHit,BloodsuckerDeath,ControllerPrepare,ControllerAttack,ControllerHit,ControllerDeath,
 	Count
 };
 

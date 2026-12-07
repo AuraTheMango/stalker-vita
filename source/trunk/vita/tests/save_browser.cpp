@@ -27,7 +27,7 @@ struct TextImage{std::string value;TextImage(unsigned,unsigned){}
  void line(unsigned,const std::string&s,int,int,int){value+=s+"\n";}
  unsigned upload(bool){return new_texture(value);}
 };
-unsigned upload_centered_label(unsigned,const char*s,unsigned){return new_texture(s);}
+unsigned upload_centered_label(unsigned,const char*s,unsigned,bool=false){return new_texture(s);}
 struct Texture{unsigned id=0;unsigned handle()const{return id;}void release(){if(id)glDeleteTextures(1,&id);id=0;}};
 struct Quad{unsigned id;std::array<float,4>d,u;};
 struct Canvas{unsigned initializes=0;mutable std::vector<Quad>quads;bool initialize(){++initializes;return true;}void release(){}
@@ -64,13 +64,13 @@ int main(){
  const auto initial_fonts=fonts,initial_uploads=uploads;const auto names=ui.m_slot_names,rows=ui.m_rows,details=ui.m_details;
  assert(ui.initialize(true));assert(text[ui.m_title]=="Sauvegarder la partie"&&text[ui.m_buttons[0]]=="Sauvegarder");
  assert(prepare_vita_save_browser(ui));assert(ui.initialize(true));
- assert(fonts==initial_fonts&&uploads==initial_uploads&&loads==6&&scans==2&&ui.refreshed_slots()==0);
+ assert(fonts==initial_fonts&&uploads==initial_uploads&&loads==2+vita_zone_count&&scans==2&&ui.refreshed_slots()==0);
  assert(ui.m_canvas.initializes==1);
  catalog[1].exists=catalog[1].valid=true;catalog[1].saved_at=1795200000;catalog[1].zone=2;catalog[1].story=7;catalog[1].play_seconds=125;
  assert(prepare_vita_save_browser(ui));assert(ui.refreshed_slots()==1&&uploads==initial_uploads+2&&fonts==initial_fonts+1);
  assert(ui.m_slot_names==names&&ui.m_rows[0]==rows[0]&&ui.m_details[0]==details[0]);
  assert(ui.m_rows[1]!=rows[1]&&deleted.count(rows[1])&&deleted.count(details[1]));
- assert(text[ui.m_details[1]].find("Agroprom")!=std::string::npos&&text[ui.m_details[1]].find("Trouver Spectre")!=std::string::npos);
+ assert(text[ui.m_details[1]].find("Agroprom")!=std::string::npos&&text[ui.m_details[1]].find("Trouver les documents militaires")!=std::string::npos);
  // A failed changed-row allocation keeps the previous metadata and both old texture handles.
  const auto old_row=ui.m_rows[1],old_details=ui.m_details[1];const auto old_entry=ui.entries()[1];
  catalog[1].play_seconds+=60;fail_at=uploads+1;
@@ -82,6 +82,9 @@ int main(){
  catalog[1].exists=true;assert(prepare_vita_save_browser(ui));assert(text[ui.m_rows[1]].find("Illisible")!=std::string::npos);
  catalog[6].exists=catalog[6].valid=true;catalog[6].zone=3;catalog[6].story=6;
  assert(prepare_vita_save_browser(ui));assert(ui.refreshed_slots()==1&&text[ui.m_rows[6]].find("Auto 01")!=std::string::npos);
+ catalog[7].exists=catalog[7].valid=true;catalog[7].zone=4;catalog[7].story=8;
+ assert(prepare_vita_save_browser(ui));assert(text[ui.m_details[7]].find("Bar")!=std::string::npos);
+ assert(text[ui.m_details[7]].find("Apporter les documents")!=std::string::npos);
  const auto warmed_fonts=fonts,warmed_uploads=uploads;
  for(bool saving:{false,true,false,true})for(unsigned selection=0;selection<vita_save_slots;++selection)for(unsigned confirmation=0;confirmation<4;++confirmation){
   assert(ui.initialize(saving));ui.draw(graphics,menu,selection,confirmation);
@@ -91,9 +94,10 @@ int main(){
    assert(q.u[0]>=0&&q.u[1]>=0&&q.u[0]+q.u[2]<=1.001&&q.u[1]+q.u[3]<=1.001);
   }
  }
- assert(fonts==warmed_fonts&&uploads==warmed_uploads&&loads==6&&ui.m_canvas.initializes==1);
+ assert(fonts==warmed_fonts&&uploads==warmed_uploads&&loads==2+vita_zone_count&&ui.m_canvas.initializes==1);
  assert(ui.initialize(false));ui.draw(graphics,menu,6,0);
  bool preview=false;for(const auto&q:ui.m_canvas.quads)preview|=q.id==ui.previews[3].id;assert(preview);
+ ui.draw(graphics,menu,7,0);preview=false;for(const auto&q:ui.m_canvas.quads)preview|=q.id==ui.previews[4].id;assert(preview);
  ui.release();ui.release();menu.background.release();assert(deleted.size()==next_id-1);
  fail_font=true;assert(!ui.initialize(false));fail_font=false;assert(ui.initialize(false));ui.release();assert(deleted.size()==next_id-1);
  pgf_loaded=false;fail_module=true;assert(!ui.initialize(false));fail_module=false;

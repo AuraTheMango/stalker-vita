@@ -65,7 +65,7 @@ public:
    const float len=std::hypot(dx,dz);if(len<.05f)return;
    float x=a.position[0]+dx/len*speed*dt,z=a.position[2]+dz/len*speed*dt,y=a.position[1];
    ground.slide_move(a.position[0],a.position[2],y,x,z);
-   if(std::hypot(x-a.home[0],z-a.home[2])<10.f&&ground.height_at(x,z,y,.45f,.65f,y)){
+   if(std::hypot(x-a.home[0],z-a.home[2])<(a.gun==VitaNpcGun::Shotgun?20.f:24.f)&&ground.height_at(x,z,y,.45f,.65f,y)){
     a.walking=std::hypot(x-a.position[0],z-a.position[2])>.012f;
     if(a.walking){a.yaw=-std::atan2(x-a.position[0],z-a.position[2]);a.position={x,y,z};}
    }
@@ -159,6 +159,7 @@ public:
     a.next_shot=now+(short_burst?280000:a.gun==VitaNpcGun::Rifle?1500000:850000)+(i%3)*80000;
     const unsigned damage=(++a.shots+i)%3?(a.gun==VitaNpcGun::Shotgun&&nearest<14.f?10u:5u):0;
     events.push_back({false,i,a.target,damage,nearest});
+    if(group)ally_intel={a.position,now+4000000};
     if(damage&&group&&a.target>=0)notify_hit(true,unsigned(a.target),a.position,now);
     if(a.shots%(a.gun==VitaNpcGun::Shotgun?2u:a.gun==VitaNpcGun::Rifle?12u:8u)==0){a.reload_until=now+2700000;a.next_shot=a.reload_until;a.burst=0;}
    }

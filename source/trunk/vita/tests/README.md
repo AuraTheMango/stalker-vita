@@ -105,3 +105,12 @@ Onglets du PDA (0.0.29) :
 Marqueur du joueur PDA :
 - pda_map.cpp contrôle aussi les deux sprites de position/orientation, leur taille36, les UVs de découpe exacte60x60 dans les régions alignées64x64, l’ordre après l’objectif, les quatre orientations, les replis et le recentrage.
 - pda_marker_assets.cpp se compile avec vita_gl_texture.cpp et les stubsGL/horloge, puis prend la racine des ressources originales en argument. Il vérifie les vrais crops ui_common, leurs pixels visibles et le repli généré, ainsi que les libérations de textures. ASan/UBSan, aucune donnée propriétaire à publier.
+
+Sortie de l’échelle (26 novembre) :
+- ladder_motion.cpp couvre aussi la traction automatique avant la lèvre haute, le passage après relâchement, quatre directions de marche debout au nouveau palier, l’approche depuis la salle, les anciennes positions et le prompt orienté avec délai de réactivation.
+- ladder_release.cpp se compile avec vita_cform_ground.cpp ; argument = racine des ressources originales. En le compilant contre l’ancien header, le relâchement près du haut produit la sortie2 attendue (encore attaché). Le header corrigé termine le passage et produit0. Ce scénario ne remplace pas une validation matérielle du signalement utilisateur.
+
+## Campagne, mutants et PDA — 7 décembre 2026
+Les tests expansion.cpp, expansion_ground.cpp, underground.cpp et creatures.cpp couvrent la migration v9→v10, le roundtrip du Bar, les documents de quête, le journal et les connaissances, les modèles/animations et rangs originaux, ainsi que l'occlusion et le calendrier des attaques. Les fixtures commerciales restent locales et ne sont pas distribuées.
+Les lecteurs de sauvegarde 1–9 sont conservés ; l'enregistrement courant fait32644octets (format10). campaign_interaction compile les branches réelles de main.cpp et vérifie l'annulation/remise/reprise du Barman sans doubler la récompense. Les fixtures d'interface couvrent cinq cartes et25objets.
+Rapports privés et guide d'essai : test-results/campaign-underground-pda. VPK0.0.29 / APP_VER01.36 ; essai Vita encore attendu.

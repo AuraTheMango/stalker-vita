@@ -4,15 +4,18 @@ Unofficial, work-in-progress PlayStation Vita port of S.T.A.L.K.E.R.: Shadow of 
 
 [Documentation française](README.fr.md)
 
-**Current source snapshot: 0.0.29. This is an incomplete prototype, not a full-game release.**
-The current route covers parts of the Cordon, Garbage, Agroprom and Agroprom Underground, including Strelok's stash, with a limited set of encounters. The performance target is 30 FPS; performance and stability still depend on location and Vita hardware testing.
+**Current source snapshot: 0.0.29 / Vita revision 01.38. This is an incomplete prototype, not a full-game release.**
+The current route covers Cordon, Garbage, Agroprom, its underground stash and the Bar, through military document delivery and the X18 briefing, with a limited set of encounters. The performance target is 30 FPS; performance and stability still depend on location and Vita hardware testing.
 
 ## Included
 - Vita rendering, collision/movement, controls and audio code.
 - Inventory, trading, dialogue, HUD, options, saves and initial mission progression.
 - Upstream engine source subset required by this Vita build.
 - Host regression tests and build instructions.
-- Garbage population and tactical NPC behavior.
+- Garbage population plus 45 additional regional actors, tactical NPC behavior and allied participation.
+- Native underground mutants and persistent PDA journal/knowledge/statistics.
+- Original bitmap UI fonts and aligned profile labels.
+- Startup save-scanning stack-overflow fix with bounded-stack regression and ARM stack-budget checks.
 - Original-archive OGM/Theora/Vorbis playback with vendored, licensed Xiph decoders.
 - Weapon draw/holster/idle/sprint presentation and controlled stash-ladder traversal.
 - Seven PDA tabs, zoom/pan controls and original player location/heading markers.

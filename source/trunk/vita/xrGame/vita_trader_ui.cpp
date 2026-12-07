@@ -9,6 +9,7 @@
 #include <cstdio>
 #include "vita_locale.h"
 #include "vita_item_catalog.h"
+#include "vita_bitmap_font.h"
 #include "vita_hud_layout.h"
 
 #include <psp2/pgf.h>
@@ -44,10 +45,12 @@ unsigned codepoint(unsigned char byte)
 class TextImage
 {
 public:
-	TextImage(int width, int height) : m_width(width), m_height(height), m_alpha(width * height, 0) {}
+	TextImage(int width, int height,bool heading=false) : m_width(width), m_height(height), m_heading(heading), m_alpha(width * height, 0) {}
 
 	int line(SceFontHandle font, const std::string& text, int left, int baseline, int right)
 	{
+		const auto&native=vita_ui_fonts[m_heading&&vita_ui_fonts[1].ready()?1:0];
+        if(native.ready())return native.draw(text,left,baseline,right,m_alpha,m_width,m_height);
 		int pen = left;
 		std::istringstream words(text);
 		std::string word;
@@ -131,7 +134,7 @@ public:
 	}
 
 private:
-	int m_width, m_height;
+	int m_width, m_height;bool m_heading=false;
 	std::vector<uint8_t> m_alpha;
 };
 
@@ -162,6 +165,7 @@ SceFontHandle open_ui_font(SceFontLibHandle& library)
 
 int measure_text_width(SceFontHandle font, const char* text)
 {
+	if(vita_ui_fonts[0].ready())return vita_ui_fonts[0].measure(text);
 	int text_width = 0;
 	for (const auto* letter = reinterpret_cast<const unsigned char*>(text); *letter; ++letter)
 	{
@@ -172,10 +176,10 @@ int measure_text_width(SceFontHandle font, const char* text)
 	return text_width;
 }
 
-GLuint upload_centered_label(SceFontHandle font, const char* text, int width = 400)
+GLuint upload_centered_label(SceFontHandle font, const char* text, int width = 400,bool heading=false)
 {
-	const int text_width = measure_text_width(font, text);
-	TextImage image(width, 32);
+	const int text_width = heading&&vita_ui_fonts[1].ready()?vita_ui_fonts[1].measure(text):measure_text_width(font,text);
+	TextImage image(width,32,heading);
 	image.line(font, text, std::max(12, (width - text_width) / 2), 24, width - 12);
 	return image.upload(true);
 }
@@ -276,11 +280,14 @@ bool VitaTraderUI::initialize(const std::string& intro, const std::string (&repl
     merchant.line(font,vita_text("Commercer.","Let's trade."),28,153,760);
     merchant.line(font,vita_text("Au revoir.","Goodbye."),28,row0_end+29,760);
     m_trade_dialog=merchant.upload(true);
-    m_actor_name=upload_centered_label(font,vita_text("Le Tatou\xe9","Marked One"),240);
+    m_actor_name=upload_centered_label(font,vita_text("Le Marqu\xe9","Marked One"),200);
     m_continue=upload_centered_label(font,vita_text(vita_text("Continuer","Continue"),"Continue"),700);
     m_leave=upload_centered_label(font,vita_text(vita_text("Quitter","Quit"),"Leave"),700);
     const char* names[]={vita_text("Sidorovitch","Sidorovich"),vita_text(vita_text("Le Loup","Wolf"),"Wolf"),"Petruha",vita_text("Allegro","Nimble"),vita_text("Bandit","Bandit"),"Stalker"};
-    for(unsigned i=0;i<6;++i)m_target_names[i]=upload_centered_label(font,names[i],500);
+    for(unsigned i=0;i<6;++i){m_target_names[i]=upload_centered_label(font,names[i],500);m_profile_names[i]=upload_centered_label(font,names[i],200);}
+    const char*regional[]={vita_text("Soldat","Soldier"),vita_text("Stalker novice","Rookie stalker"),"Stalker",
+      vita_text("Membre du Devoir","Duty member"),vita_text("Le Chasseur","Hunter"),vita_text("Visiteur du Bar","Bar visitor")};
+    for(unsigned i=0;i<6;++i)m_regional_targets[i]=upload_centered_label(font,regional[i],500);
     m_prompt = prompt.upload();
 	m_dialog = panel.upload();
 	static const GLfloat quad[] = {0.f, 0.f, 0.f, 1.f, 1.f, 0.f, 1.f, 1.f};
@@ -299,7 +306,7 @@ bool VitaTraderUI::initialize(const std::string& intro, const std::string (&repl
 		static_assert(sizeof(titles) / sizeof(titles[0]) == static_cast<unsigned>(VitaHudObjective::Count) - 1);
 		for (unsigned i = 0; i < m_objectives.size(); ++i)
 		{
-			TextImage title(prompt_width, prompt_height);
+			TextImage title(prompt_width,prompt_height,true);
 			title.line(font, titles[i], 19, 28, 374);
 			m_objectives[i] = title.upload(true);
 		}
@@ -381,6 +388,11 @@ void VitaTraderUI::draw_scout(bool open, unsigned page, unsigned choice) const
 		choose ? choice_rows[choice] : -1.f, choose ? choice_rows[choice + 1] : -1.f, false, true);
 }
 
+void VitaTraderUI::draw_regional_target(unsigned name)const{
+ if(name>=m_regional_targets.size())return;
+ constexpr float uv[]={0,0,1,1},green[]={.55f,1,.4f,1};
+ m_canvas.begin();m_canvas.quad(m_regional_targets[name],{.34f,.55f,.32f,.045f},uv,green,1);m_canvas.end();
+}
 bool VitaTraderUI::flash_ready() const
 {
 	const auto loaded = [](GLuint texture) { return texture != 0; };
@@ -437,7 +449,7 @@ void VitaTraderUI::draw_panel(GLuint texture, int height, float top, float botto
         profile_quad(actor_portrait,actor_card.image(false),uv,white);
         profile_quad(m_actor_name,actor_card.name(false),uv,gold,1);
         if(m_campaign_active)profile_quad(m_campaign_name,npc_card.name(true),uv,gold,1);
-        else profile_quad(m_target_names[m_face],npc_card.name(true),{.25f,0,.5f,1},gold,1);
+        else profile_quad(m_profile_names[m_face],npc_card.name(true),uv,gold,1);
         const bool choices=top>=0;
         if(choices){
             // Original conversation history above, answers below; selected answer is green.
@@ -492,6 +504,8 @@ void VitaTraderUI::release()
 
     m_canvas.release();talk_art.release();for(auto& face:faces)face.release();
     glDeleteTextures(m_target_names.size(),m_target_names.data());m_target_names.fill(0);
+    glDeleteTextures(m_profile_names.size(),m_profile_names.data());m_profile_names.fill(0);
+    glDeleteTextures(m_regional_targets.size(),m_regional_targets.data());m_regional_targets.fill(0);
     for(GLuint* t:{&m_trade_dialog,&m_continue,&m_leave,&m_actor_name}){if(*t)glDeleteTextures(1,t);*t=0;}
     if (m_quad) glDeleteBuffers(1, &m_quad);
 	if (m_prompt) glDeleteTextures(1, &m_prompt);
@@ -708,7 +722,7 @@ bool VitaInventoryUI::initialize()
 
 	// Rasterize the inventory text at 1.5 times the display size for compact Vita labels.
 	constexpr float text_scale = 1.5f;
-	TextImage headings(1440, 816);
+	TextImage headings(1440, 816,true);
 	const auto label = [&](const char* text, float x, float y, float right) {
 		headings.line(font, text, static_cast<int>(x * text_scale),
 			static_cast<int>(y * text_scale), static_cast<int>(right * text_scale));
@@ -716,7 +730,7 @@ bool VitaInventoryUI::initialize()
 	label(vita_text("Nourriture","Satiety"),22,32,140);
     label(vita_text("Saignement","Bleeding"),190,32,320);
     label(vita_text("Poids","Weight"), 28, 190, 78);
-	label("kg / 50 kg", 128, 190, 292);
+	label("kg / 50 kg", 163, 190, 292);
 	label("Description", 371, 190, 650);
 	label(vita_text("Combi.","Outfit"), 734, 190, 920);
 	label(vita_text("Param\xe8" "tres","Parameters"), 816, 403, 932);
@@ -798,7 +812,9 @@ bool VitaInventoryUI::initialize()
     const char* exchange[]={vita_text("Vous","You"), vita_text("Sidorovitch","Sidorovich"), vita_text("Fouille","Search"), vita_text("Carr\xe9 : proposer   Croix : retirer   Triangle : \xe9" "changer   Rond : annuler","Square: offer   X: withdraw   Triangle: trade   Circle: cancel"),
         vita_text("Carr\xe9 : prendre   Triangle : tout prendre   Rond : fermer","Square: take   Triangle: take all   Circle: close"),
         vita_text("Directions : objet / panneau   L / R : quantit\xe9","Directions: item / panel   L / R: quantity"), vita_text("Poids / 60 kg","Weight / 60 kg"), vita_text("Solde du panier (RU)","Trade balance (RU)")};
-    for(unsigned i=0;i<8;++i){TextImage text(i==3||i==4||i==5?1400:420,40);
+    for(unsigned i=0;i<8;++i){
+        if(i<3){m_exchange_labels[i]=upload_centered_label(font,exchange[i],200);continue;}
+        TextImage text(i==3||i==4||i==5?1400:420,40);
         text.line(font,exchange[i],2,28,i==3||i==4||i==5?1398:418);m_exchange_labels[i]=text.upload(true);}
     const char* results[]={"", vita_text("Op\xe9ration effectu\xe9" "e","Transaction completed"), vita_text("Aucun objet propos\xe9","No item offered"), vita_text("Fonds insuffisants","Not enough money"),
         vita_text("Le marchand manque d'argent","Trader cannot afford this"), vita_text("Sac trop lourd ou pile pleine","Too heavy or stack full"), vita_text("Stock indisponible","Out of stock"), vita_text("\xc9" "change impossible","Cannot trade")};
@@ -993,8 +1009,8 @@ void VitaInventoryUI::draw_exchange(const VitaInventory& inv,const VitaLootConta
  profile_quad(trade_art.handle(),npc_card.frame(),{813.f/1024,0,210.f/1024,150.f/1024});
  if(!loot)profile_quad(merchant_portrait,npc_card.image(true),uv);
  profile_quad(actor_portrait.handle(),actor_card.image(false),uv);
- profile_quad(m_exchange_labels[0],actor_card.name(false),{0,0,.6f,1},1);
- profile_quad(m_exchange_labels[loot?2:1],npc_card.name(true),{0,0,.6f,1},1);
+ profile_quad(m_exchange_labels[0],actor_card.name(false),uv,1);
+ profile_quad(m_exchange_labels[loot?2:1],npc_card.name(true),uv,1);
  // Money belongs to the original bag money fields, below the profile cards.
  const auto cash=[&](unsigned value,float left){unsigned digits=1;for(unsigned n=value;n>=10;n/=10)++digits;
   const float scale=std::min(.75f,92.f/(12*digits+8));
@@ -1306,7 +1322,7 @@ bool VitaOptionsMenu::refresh(const VitaSettings& settings)
  glDeleteTextures(m_labels.size(),m_labels.data());m_labels.fill(0);
  glDeleteTextures(m_tabs.size(),m_tabs.data());m_tabs.fill(0);
  for(GLuint* t:{&m_title,&m_hint,&m_restart,&m_controls}){if(*t)glDeleteTextures(1,t);*t=0;}
- m_title=upload_centered_label(font,"Options",600);
+ m_title=upload_centered_label(font,"Options",600,true);
  m_hint=upload_centered_label(font,vita_text("L / R : cat\xe9gorie    Directions : choisir / modifier    Rond : retour",
  "L / R: category    Directions: select / change    Circle: back"),900);
  m_restart=upload_centered_label(font,vita_text("Langue et MSAA : relancer pour appliquer.",
@@ -1379,8 +1395,8 @@ bool VitaSaveUI::initialize(bool saving)
  if(pgf<0)pgf=sceSysmoduleLoadModule(SCE_SYSMODULE_PGF);
  if(pgf<0||!m_canvas.initialize())return false;
  SceFontLibHandle library{};const auto font=open_ui_font(library);if(!font)return false;
- m_titles[0]=upload_centered_label(font,vita_text("Charger une partie","Load game"),500);
- m_titles[1]=upload_centered_label(font,vita_text("Sauvegarder la partie","Save game"),500);
+ m_titles[0]=upload_centered_label(font,vita_text("Charger une partie","Load game"),500,true);
+ m_titles[1]=upload_centered_label(font,vita_text("Sauvegarder la partie","Save game"),500,true);
  m_actions[0]=upload_centered_label(font,vita_text("Charger","Load"),200);
  m_actions[1]=upload_centered_label(font,vita_text("Sauvegarder","Save"),200);
  m_hint=upload_centered_label(font,vita_text("Directions : choisir    Croix : valider    Carr\xe9 : supprimer    Rond : retour",
@@ -1419,9 +1435,9 @@ bool VitaSaveUI::refresh(const std::array<VitaSaveEntry,vita_save_slots>& entrie
   std::snprintf(text,sizeof(text),"%s %02u   %s",i<vita_manual_slots?vita_text("Manuelle","Manual"):vita_text("Auto","Auto"),
    i<vita_manual_slots?i+1:i-vita_manual_slots+1,e.valid?date:e.exists?vita_text("Illisible","Invalid"):vita_text("Vide","Empty"));
   TextImage row(640,32);row.line(font,text,2,24,635);const GLuint next_row=row.upload(true);
-  const char*objective=e.story>=7?vita_text("Trouver Spectre","Find Ghost"):e.story?(e.zone==0?vita_text("Rejoindre la D\xe9" "charge","Reach the Garbage"):
+  const char*objective=e.story>=9?vita_text("Trouver la seconde cl\xe9 de X18","Find the second key to X18"):e.story>=8?vita_text("Apporter les documents au Barman","Bring documents to the Barkeep"):e.story>=7?vita_text("Trouver les documents militaires","Find the military documents"):e.story?(e.zone==0?vita_text("Rejoindre la D\xe9" "charge","Reach the Garbage"):
    e.zone==1?(e.story>=3?vita_text("Rejoindre Agroprom","Reach Agroprom"):e.story>=2?vita_text("Parler \xe0 Seriy","Talk to Seriy"):vita_text("Aider Seriy","Help Seriy")):
-   e.story>=7?vita_text("Trouver Spectre","Find Ghost"):
+   e.story>=9?vita_text("Trouver la seconde cl\xe9 de X18","Find the second key to X18"):e.story>=8?vita_text("Apporter les documents au Barman","Bring documents to the Barkeep"):e.story>=7?vita_text("Trouver les documents militaires","Find the military documents"):
    e.story>=6?vita_text("Trouver les informations de Strelok","Find Strelok's information"):
    e.story>=5?vita_text("Trouver la planque de Strelok","Find Strelok\'s stash"):e.story>=4?vita_text("Parler \xe0 la Taupe","Talk to Mole"):vita_text("Aider la Taupe","Help Mole")):e.flash==2?vita_text("Retour chez Sidorovitch termin\xe9","Returned to Sidorovich"):
    e.flags&SaveFarmCleared?vita_text("Ramener la cl\xe9 USB","Return the flash drive"):
@@ -1522,12 +1538,13 @@ bool VitaTraderUI::set_campaign_page(const std::string&name,const std::string&te
   const char*labels[]={vita_text("Carr\xe9 : monter vers la planque","Square: climb to the stash"),
    vita_text("Carr\xe9 : redescendre","Square: climb down"),
    vita_text("Carr\xe9 : prendre la cl\xe9 USB","Square: take the USB drive"),
-   vita_text("Stick haut/bas | Rond : retour","Stick up/down | Circle: return")};
+   vita_text("Stick haut/bas | Rond : retour","Stick up/down | Circle: return"),
+   vita_text("Passage vers le palier...","Moving to the landing..."),vita_text("Carr\xe9 : prendre les documents","Square: take the documents")};
   for(unsigned i=0;i<m_stash_prompts.size();++i){TextImage label(prompt_width,prompt_height);label.line(font,labels[i],12,28,380);m_stash_prompts[i]=label.upload(true);}
  }
  TextImage body(800,360);body.line(font,text,16,32,780);
  VitaUiPageCache<4>::Page page;page.name=name;page.text=text;
- page.textures[0]=body.upload(true);page.textures[1]=upload_centered_label(font,name.c_str(),250);
+ page.textures[0]=body.upload(true);page.textures[1]=upload_centered_label(font,name.c_str(),200);
  TextImage prompt(prompt_width,prompt_height);prompt.line(font,vita_text("Carr\xe9 : parler","Square: talk"),19,28,374);
  page.textures[2]=prompt.upload(true);
  sceFontClose(font);sceFontDoneLib(library);
